@@ -1,0 +1,1302 @@
+[
+  {
+    "id": "AKABEKO",
+    "name": "Akabeko",
+    "tier": "common",
+    "description": "Your first Attack each combat deals 8 additional damage.",
+    "flavor": "\"Muuu~\""
+  },
+  {
+    "id": "ANCHOR",
+    "name": "Anchor",
+    "tier": "common",
+    "description": "Start each combat with 10 Block.",
+    "flavor": "Holding this miniature trinket, you feel heavier and more stable."
+  },
+  {
+    "id": "ANCIENT_TEA_SET",
+    "name": "Ancient Tea Set",
+    "tier": "common",
+    "description": "Whenever you enter a Rest Site, start the next combat with [E] [E].",
+    "flavor": "The key to a refreshing night's rest."
+  },
+  {
+    "id": "ART_OF_WAR",
+    "name": "Art of War",
+    "tier": "common",
+    "description": "If you do not play any Attacks during your turn, gain an additional [E] next turn.",
+    "flavor": "This ancient manuscript contains wisdom from a past age."
+  },
+  {
+    "id": "ASTROLABE",
+    "name": "Astrolabe",
+    "tier": "boss",
+    "description": "Upon pickup, Transform 3 cards, then Upgrade them.",
+    "flavor": "A tool to glean invaluable knowledge from the stars."
+  },
+  {
+    "id": "BAG_OF_MARBLES",
+    "name": "Bag of Marbles",
+    "tier": "common",
+    "description": "At the start of each combat, apply 1 Vulnerable to ALL enemies.",
+    "flavor": "A once popular toy in the City. Useful for throwing enemies off balance."
+  },
+  {
+    "id": "BAG_OF_PREPARATION",
+    "name": "Bag of Preparation",
+    "tier": "common",
+    "description": "At the start of each combat, draw 2 additional cards.",
+    "flavor": "Oversized adventurer's pack. Has many pockets and straps."
+  },
+  {
+    "id": "BIRD_FACED_URN",
+    "name": "Bird-Faced Urn",
+    "tier": "rare",
+    "description": "Whenever you play a Power card, heal 2 HP.",
+    "flavor": "This urn shows the crow god Mazaleth looking mischievous."
+  },
+  {
+    "id": "BLACK_BLOOD",
+    "name": "Black Blood",
+    "tier": "boss",
+    "character": "ironclad",
+    "description": "Replaces Burning Blood. At the end of combat, heal 12 HP.",
+    "flavor": "The rage grows darker."
+  },
+  {
+    "id": "BLACK_STAR",
+    "name": "Black Star",
+    "tier": "boss",
+    "description": "Elites drop an additional relic when defeated.",
+    "flavor": "Originally discovered in the town of the serpent, beside a solitary candle."
+  },
+  {
+    "id": "BLOODY_IDOL",
+    "name": "Bloody Idol",
+    "tier": "special",
+    "description": "Whenever you gain Gold, heal 5 HP.",
+    "flavor": "The idol now weeps a constant stream of blood."
+  },
+  {
+    "id": "BLOOD_VIAL",
+    "name": "Blood Vial",
+    "tier": "common",
+    "description": "At the start of each combat, heal 2 HP.",
+    "flavor": "A vial containing the blood of a pure and elder vampire."
+  },
+  {
+    "id": "BLUE_CANDLE",
+    "name": "Blue Candle",
+    "tier": "uncommon",
+    "description": "Unplayable Curse cards can now be played.\nWhenever you play a Curse, lose 1 HP and Exhaust it.",
+    "flavor": "The flame ignites when shrouded in darkness."
+  },
+  {
+    "id": "BOOT",
+    "name": "The Boot",
+    "tier": "common",
+    "description": "Whenever you would deal 4 or less unblocked attack damage, increase it to 5.",
+    "flavor": "When wound up, the boot grows larger in size."
+  },
+  {
+    "id": "BOTTLED_FLAME",
+    "name": "Bottled Flame",
+    "tier": "uncommon",
+    "description": "Upon pickup, choose an Attack. Start each combat with this card in your hand.",
+    "flavor": "Inside the bottle resides a flame that eternally burns."
+  },
+  {
+    "id": "BOTTLED_LIGHTNING",
+    "name": "Bottled Lightning",
+    "tier": "uncommon",
+    "description": "Upon pickup, choose a Skill. Start each combat with this card in your hand.",
+    "flavor": "Peering into the swirling maelstrom, you see a part of yourself staring back."
+  },
+  {
+    "id": "BOTTLED_TORNADO",
+    "name": "Bottled Tornado",
+    "tier": "uncommon",
+    "description": "Upon pickup, choose a Power card. Start each combat with this card in your hand.",
+    "flavor": "The bottle gently hums and whirs."
+  },
+  {
+    "id": "BRIMSTONE",
+    "name": "Brimstone",
+    "tier": "shop",
+    "character": "ironclad",
+    "description": "At the start of your turn, gain 2 Strength and ALL enemies gain 1 Strength.",
+    "flavor": "Emanates an infernal heat."
+  },
+  {
+    "id": "BRONZE_SCALES",
+    "name": "Bronze Scales",
+    "tier": "common",
+    "description": "Start each combat with 3 Thorns.",
+    "flavor": "The sharp scales of the Guardian. Rearranges itself to protect its user."
+  },
+  {
+    "id": "BURNING_BLOOD",
+    "name": "Burning Blood",
+    "tier": "starter",
+    "character": "ironclad",
+    "description": "At the end of combat, heal 6 HP.",
+    "flavor": "Your body's own blood burns with an undying rage."
+  },
+  {
+    "id": "BUSTED_CROWN",
+    "name": "Busted Crown",
+    "tier": "boss",
+    "description": "Gain [E] at the start of your turn. Future card rewards have 2 less cards to choose from.",
+    "flavor": "The Champ's crown... or a pale imitation?"
+  },
+  {
+    "id": "CABLES",
+    "name": "Gold-Plated Cables",
+    "tier": "uncommon",
+    "character": "defect",
+    "description": "Your rightmost Orb triggers its passive an additional time.",
+    "flavor": "\"Interesting! Even automatons are affected by placebo.\" - Ranwid"
+  },
+  {
+    "id": "CALIPERS",
+    "name": "Calipers",
+    "tier": "rare",
+    "description": "At the start of your turn, lose 15 Block rather than all of your Block.",
+    "flavor": "\"Mechanical precision leads to greatness\" - The Architect"
+  },
+  {
+    "id": "CALLING_BELL",
+    "name": "Calling Bell",
+    "tier": "boss",
+    "description": "Upon pickup, obtain a unique Curse and 3 relics.",
+    "flavor": "This dark iron bell rang 3 times when you found it, but now stays silent."
+  },
+  {
+    "id": "CAPTAINSWHEEL",
+    "name": "Captain's Wheel",
+    "tier": "rare",
+    "description": "At the start of your 3rd turn, gain 18 Block.",
+    "flavor": "Wooden trinket carved with delicate precision. A name is carved into it but the language is foreign."
+  },
+  {
+    "id": "CAULDRON",
+    "name": "Cauldron",
+    "tier": "shop",
+    "description": "Upon pickup, brews 5 random potions.",
+    "flavor": "The Merchant is actually a rather skilled potion brewer. Buy 4 get 1 free."
+  },
+  {
+    "id": "CENTENNIAL_PUZZLE",
+    "name": "Centennial Puzzle",
+    "tier": "common",
+    "description": "The first time you lose HP each combat, draw 3 cards.",
+    "flavor": "Upon solving the puzzle, you feel a powerful warmth in your chest."
+  },
+  {
+    "id": "CERAMICFISH",
+    "name": "Ceramic Fish",
+    "tier": "common",
+    "description": "Whenever you add a card to your deck, gain 9 Gold.",
+    "flavor": "Meticulously painted, these fish were revered to bring great fortune."
+  },
+  {
+    "id": "CHAMPION_BELT",
+    "name": "Champion Belt",
+    "tier": "rare",
+    "character": "ironclad",
+    "description": "Whenever you apply Vulnerable, apply 1 Weak.",
+    "flavor": "Only the greatest may wear this belt."
+  },
+  {
+    "id": "CHARON_S_ASHES",
+    "name": "Charon's Ashes",
+    "tier": "rare",
+    "character": "ironclad",
+    "description": "Whenever you Exhaust a card, deal 3 damage to ALL enemies.",
+    "flavor": "Charon was said to be the god of rebirth, eternally dying and reviving in a burst of flame."
+  },
+  {
+    "id": "CHEMICAL_X",
+    "name": "Chemical X",
+    "tier": "shop",
+    "description": "The effects of your cost X cards are increased by 2",
+    "flavor": "WARNING: Do not combine with sugar, spice, and everything nice."
+  },
+  {
+    "id": "CIRCLET",
+    "name": "Circlet",
+    "tier": "special",
+    "description": "Collect as many as you can.",
+    "flavor": "You ran out of relics to find. Impressive!"
+  },
+  {
+    "id": "CLOAKCLASP",
+    "name": "Cloak Clasp",
+    "tier": "rare",
+    "character": "watcher",
+    "description": "At the end of your turn, gain 1 Block for each card in your hand.",
+    "flavor": "A simple but sturdy design."
+  },
+  {
+    "id": "CLOCKWORKSOUVENIR",
+    "name": "Clockwork Souvenir",
+    "tier": "shop",
+    "description": "Start each combat with 1 Artifact.",
+    "flavor": "\"So many intricate gears.\""
+  },
+  {
+    "id": "COFFEE_DRIPPER",
+    "name": "Coffee Dripper",
+    "tier": "boss",
+    "description": "Gain [E] at the start of your turn. You can no longer Rest at Rest Sites.",
+    "flavor": "\"Yes, another cup please. Back to work. Back to work!\" - The Architect"
+  },
+  {
+    "id": "CRACKED_CORE",
+    "name": "Cracked Core",
+    "tier": "starter",
+    "character": "defect",
+    "description": "At the start of each combat, Channel 1 Lightning.",
+    "flavor": "The mysterious life force which powers the Automatons within the Spire. It appears to be cracked."
+  },
+  {
+    "id": "CULTISTMASK",
+    "name": "Cultist Headpiece",
+    "tier": "special",
+    "description": "You feel more talkative.",
+    "flavor": "Part of the Flock!"
+  },
+  {
+    "id": "CURSED_KEY",
+    "name": "Cursed Key",
+    "tier": "boss",
+    "description": "Gain [E] at the start of your turn. Whenever you open a non-boss chest, obtain a Curse.",
+    "flavor": "You can feel the malicious energy emanating from the key. Power comes at a price."
+  },
+  {
+    "id": "DAMARU",
+    "name": "Damaru",
+    "tier": "common",
+    "character": "watcher",
+    "description": "At the start of your turn, gain 1 Mantra.",
+    "flavor": "The sound of the small drum keeps your mind awake, revealing a path forward."
+  },
+  {
+    "id": "DARKSTONE_PERIAPT",
+    "name": "Darkstone Periapt",
+    "tier": "uncommon",
+    "description": "Whenever you obtain a Curse, increase your Max HP by 6.",
+    "flavor": "The stone draws power from dark energy, converting it into vitality for the wearer."
+  },
+  {
+    "id": "DATADISK",
+    "name": "Data Disk",
+    "tier": "common",
+    "character": "defect",
+    "description": "Start each combat with 1 Focus.",
+    "flavor": "This disk contains precious data on birds and snakes."
+  },
+  {
+    "id": "DEAD_BRANCH",
+    "name": "Dead Branch",
+    "tier": "rare",
+    "description": "Whenever you Exhaust a card, add a random card into your hand.",
+    "flavor": "The branch of a tree from a forgotten era."
+  },
+  {
+    "id": "DOLLYSMIRROR",
+    "name": "Dolly's Mirror",
+    "tier": "shop",
+    "description": "Upon pickup, obtain an additional copy of a card in your deck.",
+    "flavor": "\"I look funny in this.\""
+  },
+  {
+    "id": "DREAM_CATCHER",
+    "name": "Dream Catcher",
+    "tier": "common",
+    "description": "Whenever you Rest, you may add a card into your deck.",
+    "flavor": "The northern tribes would often use dream catchers at night, believing they led to self improvement."
+  },
+  {
+    "id": "DU_VU_DOLL",
+    "name": "Du-Vu Doll",
+    "tier": "rare",
+    "description": "For each Curse in your deck, start each combat with 1 Strength.",
+    "flavor": "A doll devised to gain strength from malicious energy."
+  },
+  {
+    "id": "ECTOPLASM",
+    "name": "Ectoplasm",
+    "tier": "boss",
+    "description": "Gain [E] at the start of your turn. You can no longer gain Gold.",
+    "flavor": "This blob of slime and energy seems to pulse with life."
+  },
+  {
+    "id": "EMOTION_CHIP",
+    "name": "Emotion Chip",
+    "tier": "rare",
+    "character": "defect",
+    "description": "If you lost HP during the previous turn, trigger the passive ability of all Orbs at the start of your turn.",
+    "flavor": "...<3...?"
+  },
+  {
+    "id": "EMPTY_CAGE",
+    "name": "Empty Cage",
+    "tier": "boss",
+    "description": "Upon pickup, remove 2 cards from your deck.",
+    "flavor": "\"How unusual to cage that which you worship.\" - Ranwid"
+  },
+  {
+    "id": "ENCHIRIDION",
+    "name": "Enchiridion",
+    "tier": "special",
+    "description": "At the start of each combat, add a random Power card into your hand. It costs 0 for that turn.",
+    "flavor": "The legendary journal of an ancient lich."
+  },
+  {
+    "id": "ETERNAL_FEATHER",
+    "name": "Eternal Feather",
+    "tier": "uncommon",
+    "description": "For every 5 cards in your deck, heal 3 HP whenever you enter a Rest Site.",
+    "flavor": "This feather appears to be completely indestructible. What bird does this possibly come from?"
+  },
+  {
+    "id": "FACEOFCLERIC",
+    "name": "Face Of Cleric",
+    "tier": "special",
+    "description": "At the end of combat, raise your Max HP by 1.",
+    "flavor": "Everyone loves Cleric."
+  },
+  {
+    "id": "FOSSILIZEDHELIX",
+    "name": "Fossilized Helix",
+    "tier": "rare",
+    "description": "Prevent the first time you would lose HP each combat.",
+    "flavor": "Seemingly indestructible, you wonder what kind of creature this belonged to."
+  },
+  {
+    "id": "FROZENCORE",
+    "name": "Frozen Core",
+    "tier": "boss",
+    "character": "defect",
+    "description": "Replaces Cracked Core. If you end your turn with any empty Orb slots, Channel 1 Frost.",
+    "flavor": "The crack in your core has been filled with a pulsating cold energy."
+  },
+  {
+    "id": "FROZEN_EGG_2",
+    "name": "Frozen Egg",
+    "tier": "uncommon",
+    "description": "Whenever you add a Power card into your deck, Upgrade it.",
+    "flavor": "The egg lies inert and frozen, never to hatch."
+  },
+  {
+    "id": "FROZEN_EYE",
+    "name": "Frozen Eye",
+    "tier": "shop",
+    "description": "When viewing your Draw Pile, the cards are now shown in order.",
+    "flavor": "Staring into the eye, you see a glimpse of your future."
+  },
+  {
+    "id": "FUSION_HAMMER",
+    "name": "Fusion Hammer",
+    "tier": "boss",
+    "description": "Gain [E] at the start of your turn. You can no longer Smith at Rest Sites.",
+    "flavor": "Once wielded, the owner can never let go."
+  },
+  {
+    "id": "GAMBLING_CHIP",
+    "name": "Gambling Chip",
+    "tier": "rare",
+    "description": "At the start of each combat, discard any number of cards, then draw that many cards.",
+    "flavor": "You can see a small inscription on one side. It reads: \"Bear's Lucky Chip!\""
+  },
+  {
+    "id": "GINGER",
+    "name": "Ginger",
+    "tier": "rare",
+    "description": "You can no longer become Weakened.",
+    "flavor": "A potent tool in many tonics."
+  },
+  {
+    "id": "GIRYA",
+    "name": "Girya",
+    "tier": "rare",
+    "description": "You can now gain Strength at Rest Sites (up to 3 times).",
+    "flavor": "This Girya is unfathomably heavy. You could train with this to get significantly stronger."
+  },
+  {
+    "id": "GOLDENEYE",
+    "name": "Golden Eye",
+    "tier": "rare",
+    "character": "watcher",
+    "description": "Whenever you Scry, Scry 2 additional cards.",
+    "flavor": "See into the minds of those nearby, predicting their future moves."
+  },
+  {
+    "id": "GOLDEN_IDOL",
+    "name": "Golden Idol",
+    "tier": "special",
+    "description": "Enemies drop 25% more Gold.",
+    "flavor": "Made of solid gold, you feel richer just holding it."
+  },
+  {
+    "id": "GREMLINMASK",
+    "name": "Gremlin Visage",
+    "tier": "special",
+    "description": "Start each combat with 1 Weak.",
+    "flavor": "Time to run."
+  },
+  {
+    "id": "GREMLIN_HORN",
+    "name": "Gremlin Horn",
+    "tier": "uncommon",
+    "description": "Whenever an enemy dies, gain [E] and draw 1 card.",
+    "flavor": "\"Gremlin Nobs are capable of growing until the day they die. Remarkable.\" - Ranwid"
+  },
+  {
+    "id": "HANDDRILL",
+    "name": "Hand Drill",
+    "tier": "shop",
+    "description": "Whenever you break an enemy's Block, apply 2 Vulnerable.",
+    "flavor": "\"Spirals are dangerous.\""
+  },
+  {
+    "id": "HAPPY_FLOWER",
+    "name": "Happy Flower",
+    "tier": "common",
+    "description": "Every 3 turns, gain [E].",
+    "flavor": "This unceasingly joyous plant is a popular novelty item among nobles."
+  },
+  {
+    "id": "HOLYWATER",
+    "name": "Holy Water",
+    "tier": "boss",
+    "character": "watcher",
+    "description": "Replaces Pure Water. At the start of each combat, add 3 Miracles into your hand.",
+    "flavor": "Collected from a time before the Spire."
+  },
+  {
+    "id": "HORNCLEAT",
+    "name": "Horn Cleat",
+    "tier": "uncommon",
+    "description": "At the start of your 2nd turn, gain 14 Block.",
+    "flavor": "Pleasant to hold in the hand. What was it for?"
+  },
+  {
+    "id": "HOVERINGKITE",
+    "name": "Hovering Kite",
+    "tier": "boss",
+    "character": "silent",
+    "description": "The first time you discard a card each turn, gain [E].",
+    "flavor": "The Kite floats around you in battle, propelled by a mysterious force."
+  },
+  {
+    "id": "ICE_CREAM",
+    "name": "Ice Cream",
+    "tier": "rare",
+    "description": "Energy is now conserved between turns.",
+    "flavor": "\"Delicious!\""
+  },
+  {
+    "id": "INCENSE_BURNER",
+    "name": "Incense Burner",
+    "tier": "rare",
+    "description": "Every 6 turns, gain 1 Intangible.",
+    "flavor": "The smoke imbues its owner with the spirit of the burned."
+  },
+  {
+    "id": "INKBOTTLE",
+    "name": "Ink Bottle",
+    "tier": "uncommon",
+    "description": "Whenever you play 10 cards, draw 1 card.",
+    "flavor": "Once exhausted, appears to refill itself in a different color."
+  },
+  {
+    "id": "INSERTER",
+    "name": "Inserter",
+    "tier": "boss",
+    "character": "defect",
+    "description": "Every 2 turns, gain 1 Orb slot.",
+    "flavor": "Push. Pull. Stack. Repeat."
+  },
+  {
+    "id": "JUZU_BRACELET",
+    "name": "Juzu Bracelet",
+    "tier": "common",
+    "description": "Normal enemy combats are no longer encountered in ? rooms.",
+    "flavor": "A ward against the unknown."
+  },
+  {
+    "id": "KUNAI",
+    "name": "Kunai",
+    "tier": "uncommon",
+    "description": "Every time you play 3 Attacks in a single turn, gain 1 Dexterity.",
+    "flavor": "A blade favored by assassins for its lethality at range."
+  },
+  {
+    "id": "LANTERN",
+    "name": "Lantern",
+    "tier": "common",
+    "description": "Start each combat with an additional [E]",
+    "flavor": "An eerie lantern which illuminates only for the wielder."
+  },
+  {
+    "id": "LEE_S_WAFFLE",
+    "name": "Lee's Waffle",
+    "tier": "shop",
+    "description": "Upon pickup, raise your Max HP by 7 and heal all of your HP.",
+    "flavor": "\"Tastiest treat you will find in all the Spire! Baked today just for you.\""
+  },
+  {
+    "id": "LETTER_OPENER",
+    "name": "Letter Opener",
+    "tier": "uncommon",
+    "description": "Every time you play 3 Skills in a single turn, deal 5 damage to ALL enemies.",
+    "flavor": "Unnaturally sharp."
+  },
+  {
+    "id": "LIZARD_TAIL",
+    "name": "Lizard Tail",
+    "tier": "rare",
+    "description": "When you would die, heal to 50% of your Max HP instead (works once).",
+    "flavor": "A fake tail to trick enemies during combat."
+  },
+  {
+    "id": "MAGIC_FLOWER",
+    "name": "Magic Flower",
+    "tier": "rare",
+    "character": "ironclad",
+    "description": "Healing is 50% more effective during combat.",
+    "flavor": "A flower long thought extinct, somehow preserved in perfect condition."
+  },
+  {
+    "id": "MANGO",
+    "name": "Mango",
+    "tier": "rare",
+    "description": "Upon pickup, raise your Max HP by 14.",
+    "flavor": "The most coveted forgotten fruit. Impeccably preserved with no signs of Spireblight."
+  },
+  {
+    "id": "MARK_OF_PAIN",
+    "name": "Mark of Pain",
+    "tier": "boss",
+    "character": "ironclad",
+    "description": "Gain [R] at the start of your turn. At the start of combat, shuffle 2 Wounds into your draw pile.",
+    "flavor": "This brand was used by the northern tribes to signify warriors who had mastered pain in battle."
+  },
+  {
+    "id": "MARK_OF_THE_BLOOM",
+    "name": "Mark of the Bloom",
+    "tier": "special",
+    "description": "You can no longer heal.",
+    "flavor": "In the Beyond, thoughts and reality are one."
+  },
+  {
+    "id": "MATRYOSHKA",
+    "name": "Matryoshka",
+    "tier": "uncommon",
+    "description": "The next 2 non-Boss chests you open contain 2 Relics.",
+    "flavor": "A stackable set of painted dolls. The paint depicts an unknown bird with white eyes and blue feathers."
+  },
+  {
+    "id": "MAWBANK",
+    "name": "Maw Bank",
+    "tier": "common",
+    "description": "Whenever you climb a floor, gain 12 Gold. No longer works when you spend any Gold at a shop.",
+    "flavor": "Surprisingly popular, despite maw attacks being a regular occurrence."
+  },
+  {
+    "id": "MEALTICKET",
+    "name": "Meal Ticket",
+    "tier": "common",
+    "description": "Whenever you enter a shop, heal 15 HP.",
+    "flavor": "\"Complimentary meatballs with every visit!\""
+  },
+  {
+    "id": "MEAT_ON_THE_BONE",
+    "name": "Meat on the Bone",
+    "tier": "uncommon",
+    "description": "If your HP is at or below 50% at the end of combat, heal 12 HP.",
+    "flavor": "The meat keeps replenishing, never seeming to fully run out."
+  },
+  {
+    "id": "MEDICAL_KIT",
+    "name": "Medical Kit",
+    "tier": "shop",
+    "description": "Unplayable Status cards can now be played. Whenever you play a Status card, Exhaust it.",
+    "flavor": "\"Has everything you need! Anti-itch, anti-burn, anti-venom, and more!\""
+  },
+  {
+    "id": "MELANGE",
+    "name": "Melange",
+    "tier": "shop",
+    "character": "watcher",
+    "description": "Whenever you shuffle your draw pile, Scry 3 .",
+    "flavor": "Mysterious sands from an unknown origin. Smells of cinnamon."
+  },
+  {
+    "id": "MEMBERSHIP_CARD",
+    "name": "Membership Card",
+    "tier": "shop",
+    "description": "50% discount on all products!",
+    "flavor": "\"Bonus membership offer for my most valuable customers!\""
+  },
+  {
+    "id": "MERCURY_HOURGLASS",
+    "name": "Mercury Hourglass",
+    "tier": "uncommon",
+    "description": "At the start of your turn, deal 3 damage to ALL enemies.",
+    "flavor": "An enchanted hourglass that endlessly drips."
+  },
+  {
+    "id": "MOLTEN_EGG_2",
+    "name": "Molten Egg",
+    "tier": "uncommon",
+    "description": "Whenever you add an Attack into your deck, Upgrade it.",
+    "flavor": "The egg of a Phoenix. It glows red hot with a simmering lava."
+  },
+  {
+    "id": "MUMMIFIED_HAND",
+    "name": "Mummified Hand",
+    "tier": "uncommon",
+    "description": "Whenever you play a Power card, a random card in your hand costs 0 that turn.",
+    "flavor": "Frequently twitches, especially when your pulse is high."
+  },
+  {
+    "id": "MUTAGENICSTRENGTH",
+    "name": "Mutagenic Strength",
+    "tier": "special",
+    "description": "Start each combat with 3 Strength. At the end of your first turn, lose 3 Strength.",
+    "flavor": "\"The results seem fleeting, triggering when the subject is in danger.\" - Unknown"
+  },
+  {
+    "id": "NECRONOMICON",
+    "name": "Necronomicon",
+    "tier": "special",
+    "description": "The first Attack played each turn that costs 2 or more is played twice. Upon pickup, obtain a special Curse.",
+    "flavor": "Only a fool would try and harness this evil power. At night your dreams are haunted by images of the book devouring your mind."
+  },
+  {
+    "id": "NEOWSBLESSING",
+    "name": "Neow's Lament",
+    "tier": "special",
+    "description": "Enemies in your first 3 combats will have 1 HP.",
+    "flavor": "The blessing of lamentation bestowed by Neow."
+  },
+  {
+    "id": "NILRY_S_CODEX",
+    "name": "Nilry's Codex",
+    "tier": "special",
+    "description": "At the end of your turn, you may shuffle 1 of 3 random cards into your draw pile.",
+    "flavor": "Crafted by the infamous game master himself. Said to expand one's mind."
+  },
+  {
+    "id": "NINJA_SCROLL",
+    "name": "Ninja Scroll",
+    "tier": "uncommon",
+    "character": "silent",
+    "description": "At the start of each combat, add 3 Shivs into your hand.",
+    "flavor": "Contains the secrets of assassination."
+  },
+  {
+    "id": "NLOTHSMASK",
+    "name": "N'loth's Hungry Face",
+    "tier": "special",
+    "description": "The next non-Boss chest you open is empty.",
+    "flavor": "You feel hungry."
+  },
+  {
+    "id": "NLOTH_S_GIFT",
+    "name": "N'loth's Gift",
+    "tier": "special",
+    "description": "Triple the chance of finding Rare cards from combat rewards.",
+    "flavor": "The strange gift from N'loth. Whenever you try and unwrap it, another wrapped box of the same size lies within."
+  },
+  {
+    "id": "NUCLEAR_BATTERY",
+    "name": "Nuclear Battery",
+    "tier": "boss",
+    "character": "defect",
+    "description": "At the start of each combat, Channel 1 Plasma.",
+    "flavor": "Ooooh..."
+  },
+  {
+    "id": "NUNCHAKU",
+    "name": "Nunchaku",
+    "tier": "common",
+    "description": "Every time you play 10 Attacks, gain [E].",
+    "flavor": "A good training tool. Improves the posture and agility of the wielder."
+  },
+  {
+    "id": "ODDLY_SMOOTH_STONE",
+    "name": "Oddly Smooth Stone",
+    "tier": "common",
+    "description": "Start each combat with 1 Dexterity.",
+    "flavor": "You have never seen something so smooth and pristine. This must be the work of the Ancients."
+  },
+  {
+    "id": "ODD_MUSHROOM",
+    "name": "Odd Mushroom",
+    "tier": "special",
+    "description": "When Vulnerable, take 25% more attack damage rather than 50%.",
+    "flavor": "\"After consuming trichella parastius I felt larger and less... susceptible.\" - Ranwid"
+  },
+  {
+    "id": "OLD_COIN",
+    "name": "Old Coin",
+    "tier": "rare",
+    "description": "Upon pickup, gain 300 Gold.",
+    "flavor": "Unique coins are highly valued by merchants for their historical value and rare metallic composition."
+  },
+  {
+    "id": "OMAMORI",
+    "name": "Omamori",
+    "tier": "common",
+    "description": "Negate the next 2 Curses you obtain.",
+    "flavor": "A common charm for staving off vile spirits. This one seems to possess a spark of divine energy."
+  },
+  {
+    "id": "ORANGEPELLETS",
+    "name": "Orange Pellets",
+    "tier": "shop",
+    "description": "Whenever you play a Power, Attack, and Skill in the same turn, remove all of your debuffs.",
+    "flavor": "\"Made from various fungi found throughout the Spire, they will stave off any affliction.\""
+  },
+  {
+    "id": "ORICHALCUM",
+    "name": "Orichalcum",
+    "tier": "common",
+    "description": "If you end your turn without Block, gain 6 Block.",
+    "flavor": "A green tinted metal of an unknown origin. Seemingly indestructible."
+  },
+  {
+    "id": "ORNAMENTAL_FAN",
+    "name": "Ornamental Fan",
+    "tier": "uncommon",
+    "description": "Every time you play 3 Attacks in a single turn, gain 4 Block.",
+    "flavor": "The fan seems to extend and harden as blood is spilled."
+  },
+  {
+    "id": "ORRERY",
+    "name": "Orrery",
+    "tier": "shop",
+    "description": "Upon pickup, choose and add 5 cards to your deck.",
+    "flavor": "\"Once you understand the universe...\" - Zoroth"
+  },
+  {
+    "id": "PANDORA_S_BOX",
+    "name": "Pandora's Box",
+    "tier": "boss",
+    "description": "Upon pickup, Transform all Strike and Defend cards.",
+    "flavor": "You have a bad feeling about opening this."
+  },
+  {
+    "id": "PANTOGRAPH",
+    "name": "Pantograph",
+    "tier": "uncommon",
+    "description": "At the start of Boss combats, heal 25 HP.",
+    "flavor": "\"Solid foundations are not accidental. Tools for planning are a must.\" - The Architect"
+  },
+  {
+    "id": "PAPER_CRANE",
+    "name": "Paper Krane",
+    "tier": "uncommon",
+    "character": "silent",
+    "description": "Enemies with Weak deal 40% less damage rather than 25%.",
+    "flavor": "An origami of a creature from a past age."
+  },
+  {
+    "id": "PAPER_FROG",
+    "name": "Paper Phrog",
+    "tier": "uncommon",
+    "character": "ironclad",
+    "description": "Enemies with Vulnerable take 75% more damage rather than 50%.",
+    "flavor": "The paper continually folds and unfolds itself into the shape of a small creature."
+  },
+  {
+    "id": "PEACE_PIPE",
+    "name": "Peace Pipe",
+    "tier": "rare",
+    "description": "You can now remove cards from your deck at Rest Sites.",
+    "flavor": "Clears the mind and cleanses the soul."
+  },
+  {
+    "id": "PEAR",
+    "name": "Pear",
+    "tier": "uncommon",
+    "description": "Upon pickup, raise your Max HP by 10.",
+    "flavor": "A common fruit before the Spireblight."
+  },
+  {
+    "id": "PEN_NIB",
+    "name": "Pen Nib",
+    "tier": "common",
+    "description": "Every 10th Attack you play deals double damage.",
+    "flavor": "Holding the nib, you can see everyone ever slain by a previous owner of the pen. A violent history."
+  },
+  {
+    "id": "PHILOSOPHER_S_STONE",
+    "name": "Philosopher's Stone",
+    "tier": "boss",
+    "description": "Gain [E] at the start of your turn. ALL enemies start combat with 1 Strength.",
+    "flavor": "Raw energy emanates from the stone, empowering all nearby."
+  },
+  {
+    "id": "POCKETWATCH",
+    "name": "Pocketwatch",
+    "tier": "rare",
+    "description": "Whenever you play 3 or less cards during your turn, draw 3 additional cards at the start of your next turn.",
+    "flavor": "The hands seem stuck on the 3 o'clock position."
+  },
+  {
+    "id": "POTION_BELT",
+    "name": "Potion Belt",
+    "tier": "common",
+    "description": "Upon pickup, gain 2 Potion slots.",
+    "flavor": "I can hold more Potions using this belt!"
+  },
+  {
+    "id": "PRAYER_WHEEL",
+    "name": "Prayer Wheel",
+    "tier": "rare",
+    "description": "Normal enemies drop an additional card reward.",
+    "flavor": "The wheel continues to spin, never stopping."
+  },
+  {
+    "id": "PRESERVEDINSECT",
+    "name": "Preserved Insect",
+    "tier": "common",
+    "description": "Enemies in Elite combats have 25 % less HP.",
+    "flavor": "The insect seems to create a shrinking aura that targets particularly large enemies."
+  },
+  {
+    "id": "PRISMATICSHARD",
+    "name": "Prismatic Shard",
+    "tier": "shop",
+    "description": "Combat reward screens now contain Colorless cards and cards from other colors.",
+    "flavor": "Looking through the shard, you are able to see entirely new perspectives."
+  },
+  {
+    "id": "PUREWATER",
+    "name": "Pure Water",
+    "tier": "starter",
+    "character": "watcher",
+    "description": "At the start of each combat, add a Miracle into your hand.",
+    "flavor": "Filtered through fine sand and free of impurities."
+  },
+  {
+    "id": "QUESTION_CARD",
+    "name": "Question Card",
+    "tier": "uncommon",
+    "description": "Future card rewards have 1 additional card to choose from.",
+    "flavor": "\"Those with more choices minimize the downside to chaos.\" - Kublai the Great"
+  },
+  {
+    "id": "RED_CIRCLET",
+    "name": "Red Circlet",
+    "tier": "special",
+    "description": "Looks very pretty.",
+    "flavor": "You ran out of relics. Impressive!"
+  },
+  {
+    "id": "RED_MASK",
+    "name": "Red Mask",
+    "tier": "special",
+    "description": "At the start of each combat, apply 1 Weak to ALL enemies.",
+    "flavor": "This very stylish looking mask belongs to the leader of the Red Mask Bandits. Technically that makes you the leader now?"
+  },
+  {
+    "id": "RED_SKULL",
+    "name": "Red Skull",
+    "tier": "common",
+    "character": "ironclad",
+    "description": "While your HP is at or below 50%, you have 3 additional Strength.",
+    "flavor": "A small skull covered in ornamental paint."
+  },
+  {
+    "id": "REGAL_PILLOW",
+    "name": "Regal Pillow",
+    "tier": "common",
+    "description": "Whenever you Rest, heal an additional 15 HP.",
+    "flavor": "Now you can get a proper night's rest."
+  },
+  {
+    "id": "RING_OF_THE_SERPENT",
+    "name": "Ring of the Serpent",
+    "tier": "boss",
+    "character": "silent",
+    "description": "Replaces Ring of the Snake. At the start of your turn, draw 1 additional card.",
+    "flavor": "Your ring has morphed and changed forms."
+  },
+  {
+    "id": "RING_OF_THE_SNAKE",
+    "name": "Ring of the Snake",
+    "tier": "starter",
+    "character": "silent",
+    "description": "At the start of each combat, draw 2 additional cards.",
+    "flavor": "Made from a fossilized snake. Represents great skill as a huntress."
+  },
+  {
+    "id": "RUNIC_CAPACITOR",
+    "name": "Runic Capacitor",
+    "tier": "shop",
+    "character": "defect",
+    "description": "Start each combat with 3 additional Orb slots.",
+    "flavor": "More is better."
+  },
+  {
+    "id": "RUNIC_CUBE",
+    "name": "Runic Cube",
+    "tier": "boss",
+    "character": "ironclad",
+    "description": "Whenever you lose HP, draw 1 card.",
+    "flavor": "The runes are indecipherable."
+  },
+  {
+    "id": "RUNIC_DOME",
+    "name": "Runic Dome",
+    "tier": "boss",
+    "description": "Gain [E] at the start of your turn. You can no longer see enemy Intents.",
+    "flavor": "The runes are indecipherable."
+  },
+  {
+    "id": "RUNIC_PYRAMID",
+    "name": "Runic Pyramid",
+    "tier": "boss",
+    "description": "At the end of your turn, you no longer discard your hand.",
+    "flavor": "The runes are indecipherable."
+  },
+  {
+    "id": "SACREDBARK",
+    "name": "Sacred Bark",
+    "tier": "boss",
+    "description": "Double the effectiveness of potions.",
+    "flavor": "A bark rumored to originate from the World tree."
+  },
+  {
+    "id": "SELF_FORMING_CLAY",
+    "name": "Self-Forming Clay",
+    "tier": "uncommon",
+    "character": "ironclad",
+    "description": "Whenever you lose HP, gain 3 Block next turn.",
+    "flavor": "\"Most curious! It appears to form itself loosely on my thoughts! Tele-clay?\" - Ranwid"
+  },
+  {
+    "id": "SHOVEL",
+    "name": "Shovel",
+    "tier": "rare",
+    "description": "You can now Dig for relics at Rest Sites.",
+    "flavor": "The Spire houses all number of relics from past civilizations and powerful adventurers lost to time. Time to go dig them up!"
+  },
+  {
+    "id": "SHURIKEN",
+    "name": "Shuriken",
+    "tier": "uncommon",
+    "description": "Every time you play 3 Attacks in a single turn, gain 1 Strength.",
+    "flavor": "Lightweight throwing weapons. Recommend going for the eyes."
+  },
+  {
+    "id": "SINGING_BOWL",
+    "name": "Singing Bowl",
+    "tier": "uncommon",
+    "description": "When adding cards into your deck, you may raise your Max HP by 2 instead.",
+    "flavor": "This well-used artifact rings out with a beautiful melody when struck."
+  },
+  {
+    "id": "SLAVERSCOLLAR",
+    "name": "Slaver's Collar",
+    "tier": "boss",
+    "description": "Gain [E] at the start of your turn during Boss and Elite combats.",
+    "flavor": "Rusty miserable chains."
+  },
+  {
+    "id": "SLING",
+    "name": "Sling of Courage",
+    "tier": "shop",
+    "description": "Start each Elite combat with 2 Strength.",
+    "flavor": "\"A handy tool for dealing with particularly tough opponents.\""
+  },
+  {
+    "id": "SMILING_MASK",
+    "name": "Smiling Mask",
+    "tier": "common",
+    "description": "The Merchant's card removal service now always costs 50 Gold.",
+    "flavor": "Mask worn by the Merchant. He must have spares..."
+  },
+  {
+    "id": "SNAKE_SKULL",
+    "name": "Snecko Skull",
+    "tier": "common",
+    "character": "silent",
+    "description": "Whenever you apply Poison, apply an additional 1 Poison.",
+    "flavor": "A snecko skull in pristine condition. Mysteriously clean and smooth, dirt and grime fall off inexplicably."
+  },
+  {
+    "id": "SNECKO_EYE",
+    "name": "Snecko Eye",
+    "tier": "boss",
+    "description": "At the start of your turn, draw 2 additional cards. Start each combat Confused.",
+    "flavor": "An eye of a fallen snecko. Much larger than you imagined."
+  },
+  {
+    "id": "SOZU",
+    "name": "Sozu",
+    "tier": "boss",
+    "description": "Gain [E] at the start of your turn. You can no longer obtain Potions.",
+    "flavor": "You notice that magical liquids seem to lose their properties when near this relic."
+  },
+  {
+    "id": "SPIRIT_POOP",
+    "name": "Spirit Poop",
+    "tier": "special",
+    "description": "It's unpleasant.",
+    "flavor": "The charred remains of your offering to the spirits."
+  },
+  {
+    "id": "SSSERPENTHEAD",
+    "name": "Ssserpent Head",
+    "tier": "special",
+    "description": "Whenever you enter a ? room, gain 50 Gold.",
+    "flavor": "The most fulfilling of lives is that in which you can buy anything!"
+  },
+  {
+    "id": "STONECALENDAR",
+    "name": "Stone Calendar",
+    "tier": "rare",
+    "description": "At the end of turn 7 , deal 52 damage to ALL enemies.",
+    "flavor": "The passage of time is imperceptible in the Spire."
+  },
+  {
+    "id": "STRANGE_SPOON",
+    "name": "Strange Spoon",
+    "tier": "shop",
+    "description": "Cards which Exhaust when played will instead discard 50% of the time.",
+    "flavor": "Staring at the spoon, it appears to bend and twist around before your eyes."
+  },
+  {
+    "id": "STRAWBERRY",
+    "name": "Strawberry",
+    "tier": "common",
+    "description": "Upon pickup, raise your Max HP by 7.",
+    "flavor": "\"Delicious! Haven't seen any of these since the blight.\" - Ranwid"
+  },
+  {
+    "id": "STRIKEDUMMY",
+    "name": "Strike Dummy",
+    "tier": "uncommon",
+    "description": "Cards containing Strike deal 3 additional damage.",
+    "flavor": "It's beat up."
+  },
+  {
+    "id": "SUNDIAL",
+    "name": "Sundial",
+    "tier": "uncommon",
+    "description": "Every 3 times you shuffle your draw pile, gain [E] [E].",
+    "flavor": "\"Early man's foolish obsession with time caused them to look to the sky for guidance, hoping for something permanent.\" - Zoroth"
+  },
+  {
+    "id": "SYMBIOTIC_VIRUS",
+    "name": "Symbiotic Virus",
+    "tier": "uncommon",
+    "character": "defect",
+    "description": "At the start of each combat, Channel 1 Dark.",
+    "flavor": "A little bit of bad can do a lot of good..."
+  },
+  {
+    "id": "TEARDROPLOCKET",
+    "name": "Teardrop Locket",
+    "tier": "uncommon",
+    "character": "watcher",
+    "description": "Start each combat in Calm.",
+    "flavor": "Its owner blind, its contents unseen."
+  },
+  {
+    "id": "THEABACUS",
+    "name": "The Abacus",
+    "tier": "shop",
+    "description": "Whenever you shuffle your draw pile, gain 6 Block.",
+    "flavor": "\"One...Two...Three...\""
+  },
+  {
+    "id": "THE_COURIER",
+    "name": "The Courier",
+    "tier": "uncommon",
+    "description": "The Merchant restocks cards, relics, and potions. All prices are reduced by 20%.",
+    "flavor": "The Merchant's personal pet!"
+  },
+  {
+    "id": "THE_SPECIMEN",
+    "name": "The Specimen",
+    "tier": "rare",
+    "character": "silent",
+    "description": "Whenever an enemy dies, transfer any Poison it has to a random enemy.",
+    "flavor": "\"Fascinating! I found a mutated creature demonstrating astounding toxic properties. Storing a sample for later examination.\" - Ranwid"
+  },
+  {
+    "id": "THREAD_AND_NEEDLE",
+    "name": "Thread and Needle",
+    "tier": "rare",
+    "description": "Start each combat with 4 Plated Armor.",
+    "flavor": "Wrapping the magical thread around your body, you feel harder to the touch."
+  },
+  {
+    "id": "TINGSHA",
+    "name": "Tingsha",
+    "tier": "rare",
+    "character": "silent",
+    "description": "Whenever you discard a card during your turn, deal 3 damage to a random enemy.",
+    "flavor": "The sound this instrument generates seems to be capable of reverberating to painful levels of volume."
+  },
+  {
+    "id": "TINY_CHEST",
+    "name": "Tiny Chest",
+    "tier": "common",
+    "description": "Every 4th ? room is a Treasure room.",
+    "flavor": "\"A fine prototype.\" - The Architect"
+  },
+  {
+    "id": "TINY_HOUSE",
+    "name": "Tiny House",
+    "tier": "boss",
+    "description": "Upon pickup, obtain 1 potion.\nGain 50 Gold.\nRaise your Max HP by 5 .\nObtain 1 card.\nUpgrade 1 random card.",
+    "flavor": "\"A near perfect implementation of miniaturization. My finest work to date, but still not adequate.\" - The Architect"
+  },
+  {
+    "id": "TOOLBOX",
+    "name": "Toolbox",
+    "tier": "shop",
+    "description": "At the start of each combat, choose 1 of 3 random Colorless cards and add the chosen card into your hand.",
+    "flavor": "A tool for every job."
+  },
+  {
+    "id": "TORII",
+    "name": "Torii",
+    "tier": "rare",
+    "description": "Whenever you would receive 5 or less unblocked attack damage, reduce it to 1.",
+    "flavor": "Holding the small Torii, you feel a sense of calm and safety drift through your mind."
+  },
+  {
+    "id": "TOUGH_BANDAGES",
+    "name": "Tough Bandages",
+    "tier": "rare",
+    "character": "silent",
+    "description": "Whenever you discard a card during your turn, gain 3 Block.",
+    "flavor": "Loss gives strength."
+  },
+  {
+    "id": "TOXIC_EGG_2",
+    "name": "Toxic Egg",
+    "tier": "uncommon",
+    "description": "Whenever you add a Skill into your deck, Upgrade it.",
+    "flavor": "\"What a marvelous discovery! This appears to be the inert egg of some magical creature. Who or what created this?\" - Ranwid"
+  },
+  {
+    "id": "TOY_ORNITHOPTER",
+    "name": "Toy Ornithopter",
+    "tier": "common",
+    "description": "Whenever you use a potion, heal 5 HP.",
+    "flavor": "\"This little toy is the perfect companion for the lone adventurer!\""
+  },
+  {
+    "id": "TUNGSTENROD",
+    "name": "Tungsten Rod",
+    "tier": "rare",
+    "description": "Whenever you would lose HP, lose 1 less.",
+    "flavor": "It's very very heavy."
+  },
+  {
+    "id": "TURNIP",
+    "name": "Turnip",
+    "tier": "rare",
+    "description": "You can no longer become Frail.",
+    "flavor": "Best with Ginger."
+  },
+  {
+    "id": "TWISTEDFUNNEL",
+    "name": "Twisted Funnel",
+    "tier": "shop",
+    "character": "silent",
+    "description": "At the start of each combat, apply 4 Poison to ALL enemies.",
+    "flavor": "\"I wouldn't drink out of it.\""
+  },
+  {
+    "id": "UNCEASING_TOP",
+    "name": "Unceasing Top",
+    "tier": "rare",
+    "description": "Whenever you have no cards in hand during your turn, draw a card.",
+    "flavor": "The top continues to spin effortlessly as if you were in a dream."
+  },
+  {
+    "id": "VAJRA",
+    "name": "Vajra",
+    "tier": "common",
+    "description": "Start each combat with 1 Strength.",
+    "flavor": "An ornamental relic given to warriors displaying glory in battle."
+  },
+  {
+    "id": "VELVET_CHOKER",
+    "name": "Velvet Choker",
+    "tier": "boss",
+    "description": "Gain [E] at the start of your turn. You cannot play more than 6 cards per turn.",
+    "flavor": "\"Immense power, but too limited.\" - Kublai the Great"
+  },
+  {
+    "id": "VIOLETLOTUS",
+    "name": "Violet Lotus",
+    "tier": "boss",
+    "character": "watcher",
+    "description": "Whenever you exit Calm, gain an additional [E].",
+    "flavor": "The old texts describe that the surface of \"mana pools\" were littered with these flowers."
+  },
+  {
+    "id": "WARPEDTONGS",
+    "name": "Warped Tongs",
+    "tier": "special",
+    "description": "At the start of your turn, Upgrade a random card in your hand for the rest of combat.",
+    "flavor": "The cursed tongs emit a strong desire to return to where they were stolen from."
+  },
+  {
+    "id": "WAR_PAINT",
+    "name": "War Paint",
+    "tier": "common",
+    "description": "Upon pickup, Upgrade 2 random Skills.",
+    "flavor": "In the past, Ironclads would create wards using enchanted war paint before charging into battle."
+  },
+  {
+    "id": "WHETSTONE",
+    "name": "Whetstone",
+    "tier": "common",
+    "description": "Upon pickup, Upgrade 2 random Attacks.",
+    "flavor": "\"Flesh never beats steel.\" - Kublai the Great"
+  },
+  {
+    "id": "WHITE_BEAST_STATUE",
+    "name": "White Beast Statue",
+    "tier": "uncommon",
+    "description": "Potions always appear in combat rewards.",
+    "flavor": "A small white statue of a creature you have never seen before."
+  },
+  {
+    "id": "WINGEDGREAVES",
+    "name": "Wing Boots",
+    "tier": "rare",
+    "description": "You may ignore paths when choosing the next room to travel to 3 times.",
+    "flavor": "Stylish."
+  },
+  {
+    "id": "WRISTBLADE",
+    "name": "Wrist Blade",
+    "tier": "boss",
+    "character": "silent",
+    "description": "Attacks that cost 0 deal 4 additional damage.",
+    "flavor": "Handy for assassinations."
+  },
+  {
+    "id": "YANG",
+    "name": "Duality",
+    "tier": "uncommon",
+    "character": "watcher",
+    "description": "Whenever you play an Attack, gain 1 temporary Dexterity.",
+    "flavor": "\"And the sun was extinguished forever, as if curtains fell before it.\" - Zoroth"
+  }
+]

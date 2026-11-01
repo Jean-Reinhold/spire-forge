@@ -1,0 +1,84 @@
+[
+  {
+    "id": "ironclad",
+    "name": "Ironclad",
+    "hp": 80,
+    "energy": 3,
+    "starting_relic": "BURNING_BLOOD",
+    "starting_deck": [
+      "STRIKE_R",
+      "STRIKE_R",
+      "STRIKE_R",
+      "STRIKE_R",
+      "STRIKE_R",
+      "DEFEND_R",
+      "DEFEND_R",
+      "DEFEND_R",
+      "DEFEND_R",
+      "BASH"
+    ],
+    "description": "The remaining soldier of the Ironclads.\nSold his soul to harness demonic energies."
+  },
+  {
+    "id": "silent",
+    "name": "Silent",
+    "hp": 70,
+    "energy": 3,
+    "starting_relic": "RING_OF_THE_SNAKE",
+    "starting_deck": [
+      "STRIKE_G",
+      "STRIKE_G",
+      "STRIKE_G",
+      "STRIKE_G",
+      "STRIKE_G",
+      "DEFEND_G",
+      "DEFEND_G",
+      "DEFEND_G",
+      "DEFEND_G",
+      "DEFEND_G",
+      "SURVIVOR",
+      "NEUTRALIZE"
+    ],
+    "description": "A deadly huntress from the foglands.\nEradicates foes with daggers and poisons."
+  },
+  {
+    "id": "defect",
+    "name": "Defect",
+    "hp": 75,
+    "energy": 3,
+    "starting_relic": "CRACKED_CORE",
+    "starting_deck": [
+      "STRIKE_B",
+      "STRIKE_B",
+      "STRIKE_B",
+      "STRIKE_B",
+      "DEFEND_B",
+      "DEFEND_B",
+      "DEFEND_B",
+      "DEFEND_B",
+      "ZAP",
+      "DUALCAST"
+    ],
+    "description": "A combat automaton which became self-aware.\nAncient technology allows the manipulation of Orbs."
+  },
+  {
+    "id": "watcher",
+    "name": "Watcher",
+    "hp": 72,
+    "energy": 3,
+    "starting_relic": "PUREWATER",
+    "starting_deck": [
+      "STRIKE_P",
+      "STRIKE_P",
+      "STRIKE_P",
+      "STRIKE_P",
+      "DEFEND_P",
+      "DEFEND_P",
+      "DEFEND_P",
+      "DEFEND_P",
+      "ERUPTION",
+      "VIGILANCE"
+    ],
+    "description": "A blind ascetic who has come to \"Evaluate\" the Spire.\nMaster of the divine Stances."
+  }
+]

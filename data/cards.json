@@ -1,0 +1,5636 @@
+[
+  {
+    "id": "ACCURACY",
+    "name": "Accuracy",
+    "character": "silent",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Shivs deal 4 additional damage.",
+    "magic_number": 4,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "Shivs deal 6 additional damage."
+    }
+  },
+  {
+    "id": "ACROBATICS",
+    "name": "Acrobatics",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "none",
+    "description": "Draw 3 cards.\nDiscard 1 card.",
+    "magic_number": 3,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Draw 4 cards.\nDiscard 1 card."
+    }
+  },
+  {
+    "id": "ADAPTATION",
+    "name": "Rushdown",
+    "character": "watcher",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Whenever you enter Wrath, draw 2 cards.",
+    "magic_number": 2,
+    "upgrade": {
+      "cost": 0,
+      "description": "Whenever you enter Wrath, draw 2 cards."
+    }
+  },
+  {
+    "id": "ADRENALINE",
+    "name": "Adrenaline",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "self",
+    "description": "Gain [G].\nDraw 2 cards.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "description": "Gain [G] [G].\nDraw 2 cards.\nExhaust."
+    }
+  },
+  {
+    "id": "AFTER_IMAGE",
+    "name": "After Image",
+    "character": "silent",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "description": "Whenever you play a card, gain 1 Block.",
+    "innate": true,
+    "upgrade": {
+      "description": "Innate.\nWhenever you play a card, gain 1 Block."
+    }
+  },
+  {
+    "id": "AGGREGATE",
+    "name": "Aggregate",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain [B] for every 4 cards in your draw pile.",
+    "magic_number": 4,
+    "upgrade": {
+      "magic_number": -1,
+      "description": "Gain [B] for every 3 cards in your draw pile."
+    }
+  },
+  {
+    "id": "ALL_FOR_ONE",
+    "name": "All for One",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Deal 10 damage.\nPut all cost 0 cards from your discard pile into your hand.",
+    "damage": 10,
+    "upgrade": {
+      "damage": 4,
+      "description": "Deal 14 damage.\nPut all cost 0 cards from your discard pile into your hand."
+    }
+  },
+  {
+    "id": "ALL_OUT_ATTACK",
+    "name": "All-Out Attack",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "all_enemies",
+    "description": "Deal 10 damage to ALL enemies.\nDiscard 1 card at random.",
+    "damage": 10,
+    "upgrade": {
+      "damage": 4,
+      "description": "Deal 14 damage to ALL enemies.\nDiscard 1 card at random."
+    }
+  },
+  {
+    "id": "ALPHA",
+    "name": "Alpha",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "none",
+    "description": "Shuffle a Beta into your draw pile.\nExhaust.",
+    "exhaust": true,
+    "innate": true,
+    "upgrade": {
+      "description": "Innate.\nShuffle a Beta into your draw pile.\nExhaust."
+    }
+  },
+  {
+    "id": "AMPLIFY",
+    "name": "Amplify",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "description": "This turn, your next Power card is played twice.",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "This turn, your next 2 Power cards are played twice."
+    }
+  },
+  {
+    "id": "ANGER",
+    "name": "Anger",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Deal 6 damage.\nAdd a copy of this card into your discard pile.",
+    "damage": 6,
+    "upgrade": {
+      "damage": 2,
+      "description": "Deal 8 damage.\nAdd a copy of this card into your discard pile."
+    }
+  },
+  {
+    "id": "APOTHEOSIS",
+    "name": "Apotheosis",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "none",
+    "description": "Upgrade ALL your cards for the rest of combat.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "cost": 1,
+      "description": "Upgrade ALL your cards for the rest of combat.\nExhaust."
+    }
+  },
+  {
+    "id": "ARMAMENTS",
+    "name": "Armaments",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 5 Block.\nUpgrade a card in your hand for the rest of combat.",
+    "block": 5,
+    "upgrade": {
+      "description": "Gain 5 Block.\nUpgrade all cards in your hand for the rest of combat."
+    }
+  },
+  {
+    "id": "ASCENDERSBANE",
+    "name": "Ascender's Bane",
+    "character": "curse",
+    "type": "curse",
+    "rarity": "special",
+    "cost": "unplayable",
+    "target": "none",
+    "description": "Unplayable.\nEthereal.\nCannot be removed from your deck.",
+    "ethereal": true
+  },
+  {
+    "id": "AUTO_SHIELDS",
+    "name": "Auto-Shields",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "If you have no Block, gain 11 Block.",
+    "block": 11,
+    "upgrade": {
+      "block": 4,
+      "description": "If you have no Block, gain 15 Block."
+    }
+  },
+  {
+    "id": "A_THOUSAND_CUTS",
+    "name": "A Thousand Cuts",
+    "character": "silent",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "description": "Whenever you play a card, deal 1 damage to ALL enemies.",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Whenever you play a card, deal 2 damage to ALL enemies."
+    }
+  },
+  {
+    "id": "BACKFLIP",
+    "name": "Backflip",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 5 Block.\nDraw 2 cards.",
+    "block": 5,
+    "upgrade": {
+      "block": 3,
+      "description": "Gain 8 Block.\nDraw 2 cards."
+    }
+  },
+  {
+    "id": "BACKSTAB",
+    "name": "Backstab",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Innate.\nDeal 11 damage.\nExhaust.",
+    "damage": 11,
+    "exhaust": true,
+    "innate": true,
+    "upgrade": {
+      "damage": 4,
+      "description": "Innate.\nDeal 15 damage.\nExhaust."
+    }
+  },
+  {
+    "id": "BALL_LIGHTNING",
+    "name": "Ball Lightning",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 7 damage. Channel 1 Lightning.",
+    "damage": 7,
+    "magic_number": 1,
+    "hit_count": 1,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 10 damage. Channel 1 Lightning."
+    }
+  },
+  {
+    "id": "BANDAGE_UP",
+    "name": "Bandage Up",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "description": "Heal 4 HP.\nExhaust.",
+    "magic_number": 4,
+    "exhaust": true,
+    "tags": [
+      "healing"
+    ],
+    "upgrade": {
+      "magic_number": 2,
+      "description": "Heal 6 HP.\nExhaust."
+    }
+  },
+  {
+    "id": "BANE",
+    "name": "Bane",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 7 damage.\nIf the enemy has Poison, deal 7 damage again.",
+    "damage": 7,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 10 damage.\nIf the enemy has Poison, deal 10 damage again."
+    }
+  },
+  {
+    "id": "BARRAGE",
+    "name": "Barrage",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 4 damage for each Channeled Orb.",
+    "damage": 4,
+    "upgrade": {
+      "damage": 2,
+      "description": "Deal 6 damage for each Channeled Orb."
+    }
+  },
+  {
+    "id": "BARRICADE",
+    "name": "Barricade",
+    "character": "ironclad",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "description": "Block is not removed at the start of your turn.",
+    "upgrade": {
+      "cost": 2,
+      "description": "Block is not removed at the start of your turn."
+    }
+  },
+  {
+    "id": "BASH",
+    "name": "Bash",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "basic",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Deal 8 damage.\nApply 2 Vulnerable.",
+    "damage": 8,
+    "magic_number": 2,
+    "upgrade": {
+      "damage": 2,
+      "magic_number": 1,
+      "description": "Deal 10 damage.\nApply 3 Vulnerable."
+    }
+  },
+  {
+    "id": "BATTLEHYMN",
+    "name": "Battle Hymn",
+    "character": "watcher",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "At the start of each turn, add a Smite into your hand.",
+    "magic_number": 1,
+    "innate": true,
+    "upgrade": {
+      "description": "Innate.\nAt the start of each turn, add a Smite into your hand."
+    }
+  },
+  {
+    "id": "BATTLE_TRANCE",
+    "name": "Battle Trance",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "none",
+    "description": "Draw 3 cards.\nYou cannot draw additional cards this turn.",
+    "magic_number": 3,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Draw 4 cards.\nYou cannot draw additional cards this turn."
+    }
+  },
+  {
+    "id": "BEAM_CELL",
+    "name": "Beam Cell",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Deal 3 damage.\nApply 1 Vulnerable.",
+    "damage": 3,
+    "magic_number": 1,
+    "upgrade": {
+      "damage": 1,
+      "magic_number": 1,
+      "description": "Deal 4 damage.\nApply 2 Vulnerable."
+    }
+  },
+  {
+    "id": "BERSERK",
+    "name": "Berserk",
+    "character": "ironclad",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "self",
+    "description": "Gain 2 Vulnerable.\nAt the start of your turn, gain [R].",
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": -1,
+      "description": "Gain 1 Vulnerable.\nAt the start of your turn, gain [R]."
+    }
+  },
+  {
+    "id": "BETA",
+    "name": "Beta",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "special",
+    "cost": 2,
+    "target": "none",
+    "description": "Shuffle an Omega into your draw pile.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "cost": 1,
+      "description": "Shuffle an Omega into your draw pile.\nExhaust."
+    }
+  },
+  {
+    "id": "BIASED_COGNITION",
+    "name": "Biased Cognition",
+    "character": "defect",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 4 Focus.\nAt the start of your turn, lose 1 Focus.",
+    "magic_number": 4,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Gain 5 Focus.\nAt the start of your turn, lose 1 Focus."
+    }
+  },
+  {
+    "id": "BITE",
+    "name": "Bite",
+    "character": "colorless",
+    "type": "attack",
+    "rarity": "special",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 7 damage.\nHeal 2 HP.",
+    "damage": 7,
+    "magic_number": 2,
+    "tags": [
+      "healing"
+    ],
+    "upgrade": {
+      "damage": 1,
+      "magic_number": 1,
+      "description": "Deal 8 damage.\nHeal 3 HP."
+    }
+  },
+  {
+    "id": "BLADE_DANCE",
+    "name": "Blade Dance",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "none",
+    "description": "Add 3 Shivs into your hand.",
+    "magic_number": 3,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Add 4 Shivs into your hand."
+    }
+  },
+  {
+    "id": "BLASPHEMY",
+    "name": "Blasphemy",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "description": "Enter Divinity.\nDie next turn.\nExhaust.",
+    "exhaust": true,
+    "retain": true,
+    "upgrade": {
+      "description": "Retain.\nEnter Divinity.\nDie next turn.\nExhaust."
+    }
+  },
+  {
+    "id": "BLIND",
+    "name": "Blind",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Apply 2 Weak.",
+    "magic_number": 2,
+    "upgrade": {
+      "description": "Apply 2 Weak to ALL enemies."
+    }
+  },
+  {
+    "id": "BLIZZARD",
+    "name": "Blizzard",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "all_enemies",
+    "description": "Deal damage equal to 2 times the number of Frost Channeled this combat to ALL enemies.",
+    "damage": 0,
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Deal damage equal to 3 times the number of Frost Channeled this combat to ALL enemies."
+    }
+  },
+  {
+    "id": "BLOODLETTING",
+    "name": "Bloodletting",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "description": "Lose 3 HP.\nGain [R] [R].",
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Lose 3 HP.\nGain [R] [R] [R]."
+    }
+  },
+  {
+    "id": "BLOOD_FOR_BLOOD",
+    "name": "Blood for Blood",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 4,
+    "target": "enemy",
+    "description": "Costs 1 less [R]\nfor each time you lose HP this combat.\nDeal 18 damage.",
+    "damage": 18,
+    "upgrade": {
+      "cost": 3,
+      "damage": 4,
+      "description": "Costs 1 less [R]\nfor each time you lose HP this combat.\nDeal 22 damage."
+    }
+  },
+  {
+    "id": "BLUDGEON",
+    "name": "Bludgeon",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "enemy",
+    "description": "Deal 32 damage.",
+    "damage": 32,
+    "upgrade": {
+      "damage": 10,
+      "description": "Deal 42 damage."
+    }
+  },
+  {
+    "id": "BLUR",
+    "name": "Blur",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 5 Block.\nBlock is not removed at the start of your next turn.",
+    "block": 5,
+    "upgrade": {
+      "block": 3,
+      "description": "Gain 8 Block.\nBlock is not removed at the start of your next turn."
+    }
+  },
+  {
+    "id": "BODY_SLAM",
+    "name": "Body Slam",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal damage equal to your Block.",
+    "damage": 0,
+    "upgrade": {
+      "cost": 0,
+      "description": "Deal damage equal to your Block."
+    }
+  },
+  {
+    "id": "BOOTSEQUENCE",
+    "name": "Boot Sequence",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "description": "Innate.\nGain 10 Block.\nExhaust.",
+    "block": 10,
+    "exhaust": true,
+    "innate": true,
+    "upgrade": {
+      "block": 3,
+      "description": "Innate.\nGain 13 Block.\nExhaust."
+    }
+  },
+  {
+    "id": "BOUNCING_FLASK",
+    "name": "Bouncing Flask",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "all_enemies",
+    "description": "Apply 3 Poison to a random enemy 3 times.",
+    "magic_number": 3,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Apply 3 Poison to a random enemy 4 times."
+    }
+  },
+  {
+    "id": "BOWLINGBASH",
+    "name": "Bowling Bash",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 7 damage for each enemy in combat.",
+    "damage": 7,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 10 damage for each enemy in combat."
+    }
+  },
+  {
+    "id": "BRILLIANCE",
+    "name": "Brilliance",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 12 damage.\nDeals additional damage equal to Mantra gained this combat.",
+    "damage": 12,
+    "magic_number": 0,
+    "upgrade": {
+      "damage": 4,
+      "description": "Deal 16 damage.\nDeals additional damage equal to Mantra gained this combat."
+    }
+  },
+  {
+    "id": "BRUTALITY",
+    "name": "Brutality",
+    "character": "ironclad",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "self",
+    "description": "At the start of your turn, lose 1 HP and draw 1 card.",
+    "innate": true,
+    "upgrade": {
+      "description": "Innate.\nAt the start of your turn, lose 1 HP and draw 1 card."
+    }
+  },
+  {
+    "id": "BUFFER",
+    "name": "Buffer",
+    "character": "defect",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "description": "Prevent the next time you would lose HP.",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Prevent the next 2 times you would lose HP."
+    }
+  },
+  {
+    "id": "BULLET_TIME",
+    "name": "Bullet Time",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "none",
+    "description": "You cannot draw additional cards this turn. Reduce the cost of all cards in your hand to 0 this turn.",
+    "upgrade": {
+      "cost": 2,
+      "description": "You cannot draw additional cards this turn. Reduce the cost of all cards in your hand to 0 this turn."
+    }
+  },
+  {
+    "id": "BURN",
+    "name": "Burn",
+    "character": "colorless",
+    "type": "status",
+    "rarity": "common",
+    "cost": "unplayable",
+    "target": "none",
+    "description": "Unplayable.\nAt the end of your turn, take 2 damage.",
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "Unplayable.\nAt the end of your turn, take 4 damage."
+    }
+  },
+  {
+    "id": "BURNING_PACT",
+    "name": "Burning Pact",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "none",
+    "description": "Exhaust 1 card.\nDraw 2 cards.",
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Exhaust 1 card.\nDraw 3 cards."
+    }
+  },
+  {
+    "id": "BURST",
+    "name": "Burst",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "description": "This turn, your next Skill is played twice.",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "This turn, your next 2 Skills are played twice."
+    }
+  },
+  {
+    "id": "CALCULATED_GAMBLE",
+    "name": "Calculated Gamble",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "none",
+    "description": "Discard your hand,\nthen draw that many cards.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "description": "Discard your hand,\nthen draw that many cards."
+    }
+  },
+  {
+    "id": "CALTROPS",
+    "name": "Caltrops",
+    "character": "silent",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Whenever you are attacked, deal 3 damage back.",
+    "magic_number": 3,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "Whenever you are attacked, deal 5 damage back."
+    }
+  },
+  {
+    "id": "CAPACITOR",
+    "name": "Capacitor",
+    "character": "defect",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 2 Orb slots.",
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Gain 3 Orb slots."
+    }
+  },
+  {
+    "id": "CARNAGE",
+    "name": "Carnage",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Ethereal.\nDeal 20 damage.",
+    "damage": 20,
+    "ethereal": true,
+    "upgrade": {
+      "damage": 8,
+      "description": "Ethereal.\nDeal 28 damage."
+    }
+  },
+  {
+    "id": "CARVEREALITY",
+    "name": "Carve Reality",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 6 damage.\nAdd a Smite into your hand.",
+    "damage": 6,
+    "upgrade": {
+      "damage": 4,
+      "description": "Deal 10 damage.\nAdd a Smite into your hand."
+    }
+  },
+  {
+    "id": "CATALYST",
+    "name": "Catalyst",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Double the enemy's Poison.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "description": "Triple the enemy's Poison.\nExhaust."
+    }
+  },
+  {
+    "id": "CHAOS",
+    "name": "Chaos",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Channel 1 random Orb.",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Channel 2 random Orbs."
+    }
+  },
+  {
+    "id": "CHILL",
+    "name": "Chill",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "description": "Channel 1 Frost for each enemy in combat.\nExhaust.",
+    "magic_number": 1,
+    "exhaust": true,
+    "innate": true,
+    "upgrade": {
+      "description": "Innate.\nChannel 1 Frost for each enemy in combat.\nExhaust."
+    }
+  },
+  {
+    "id": "CHOKE",
+    "name": "Choke",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Deal 12 damage.\nWhenever you play a card this turn, the enemy loses 3 HP.",
+    "damage": 12,
+    "magic_number": 3,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "Deal 12 damage.\nWhenever you play a card this turn, the enemy loses 5 HP."
+    }
+  },
+  {
+    "id": "CHRYSALIS",
+    "name": "Chrysalis",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "none",
+    "description": "Shuffle 3 random Skills into your draw pile. They cost 0 this combat.\nExhaust.",
+    "magic_number": 3,
+    "hit_count": 3,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "Shuffle 5 random Skills into your draw pile. They cost 0 this combat.\nExhaust."
+    }
+  },
+  {
+    "id": "CLASH",
+    "name": "Clash",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Can only be played if every card in your hand is an Attack.\nDeal 14 damage.",
+    "damage": 14,
+    "upgrade": {
+      "damage": 4,
+      "description": "Can only be played if every card in your hand is an Attack.\nDeal 18 damage."
+    }
+  },
+  {
+    "id": "CLEARTHEMIND",
+    "name": "Tranquility",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "Retain.\nEnter Calm.\nExhaust.",
+    "exhaust": true,
+    "retain": true,
+    "upgrade": {
+      "cost": 0,
+      "description": "Retain.\nEnter Calm.\nExhaust."
+    }
+  },
+  {
+    "id": "CLEAVE",
+    "name": "Cleave",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "all_enemies",
+    "description": "Deal 8 damage to ALL enemies.",
+    "damage": 8,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 11 damage to ALL enemies."
+    }
+  },
+  {
+    "id": "CLOAK_AND_DAGGER",
+    "name": "Cloak and Dagger",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 6 Block.\nAdd 1 Shiv into your hand.",
+    "block": 6,
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Gain 6 Block.\nAdd 2 Shivs into your hand."
+    }
+  },
+  {
+    "id": "CLOTHESLINE",
+    "name": "Clothesline",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Deal 12 damage.\nApply 2 Weak.",
+    "damage": 12,
+    "magic_number": 2,
+    "upgrade": {
+      "damage": 2,
+      "magic_number": 1,
+      "description": "Deal 14 damage.\nApply 3 Weak."
+    }
+  },
+  {
+    "id": "CLUMSY",
+    "name": "Clumsy",
+    "character": "curse",
+    "type": "curse",
+    "rarity": "curse",
+    "cost": "unplayable",
+    "target": "none",
+    "description": "Unplayable.\nEthereal.",
+    "ethereal": true
+  },
+  {
+    "id": "COLD_SNAP",
+    "name": "Cold Snap",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 6 damage. Channel 1 Frost.",
+    "damage": 6,
+    "magic_number": 1,
+    "hit_count": 1,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 9 damage. Channel 1 Frost."
+    }
+  },
+  {
+    "id": "COLLECT",
+    "name": "Collect",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": "x",
+    "target": "self",
+    "description": "Put a Miracle+ into your hand at the start of your next X turns.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "description": "Put a Miracle+ into your hand at the start of your next X+1 turns.\nExhaust."
+    }
+  },
+  {
+    "id": "COMBUST",
+    "name": "Combust",
+    "character": "ironclad",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "At the end of your turn, lose 1 HP and deal 5 damage to ALL enemies.",
+    "magic_number": 5,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "At the end of your turn, lose 1 HP and deal 7 damage to ALL enemies."
+    }
+  },
+  {
+    "id": "COMPILE_DRIVER",
+    "name": "Compile Driver",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 7 damage.\nDraw 1 card for each unique Orb you have.",
+    "damage": 7,
+    "magic_number": 1,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 10 damage.\nDraw 1 card for each unique Orb you have."
+    }
+  },
+  {
+    "id": "CONCENTRATE",
+    "name": "Concentrate",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "description": "Discard 3 cards.\nGain [G] [G].",
+    "magic_number": 3,
+    "upgrade": {
+      "magic_number": -1,
+      "description": "Discard 2 cards.\nGain [G] [G]."
+    }
+  },
+  {
+    "id": "CONCLUDE",
+    "name": "Conclude",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "all_enemies",
+    "description": "Deal 12 damage to ALL enemies.\nEnd your turn.",
+    "damage": 12,
+    "upgrade": {
+      "damage": 4,
+      "description": "Deal 16 damage to ALL enemies.\nEnd your turn."
+    }
+  },
+  {
+    "id": "CONJUREBLADE",
+    "name": "Conjure Blade",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": "x",
+    "target": "self",
+    "description": "Shuffle an Expunger into your draw pile.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "description": "Shuffle an Expunger with X+1 into your draw pile.\nExhaust."
+    }
+  },
+  {
+    "id": "CONSECRATE",
+    "name": "Consecrate",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 0,
+    "target": "all_enemies",
+    "description": "Deal 5 damage to ALL enemies.",
+    "damage": 5,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 8 damage to ALL enemies."
+    }
+  },
+  {
+    "id": "CONSERVE_BATTERY",
+    "name": "Charge Battery",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 7 Block.\nNext turn, gain [B].",
+    "block": 7,
+    "upgrade": {
+      "block": 3,
+      "description": "Gain 10 Block.\nNext turn, gain [B]."
+    }
+  },
+  {
+    "id": "CONSUME",
+    "name": "Consume",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "description": "Gain 2 Focus.\nLose 1 Orb slot.",
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Gain 3 Focus.\nLose 1 Orb slot."
+    }
+  },
+  {
+    "id": "COOLHEADED",
+    "name": "Coolheaded",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "Channel 1 Frost.\nDraw 1 card.",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Channel 1 Frost.\nDraw 2 cards."
+    }
+  },
+  {
+    "id": "CORE_SURGE",
+    "name": "Core Surge",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 11 damage.\nGain 1 Artifact.\nExhaust.",
+    "damage": 11,
+    "magic_number": 1,
+    "exhaust": true,
+    "upgrade": {
+      "damage": 4,
+      "description": "Deal 15 damage.\nGain 1 Artifact.\nExhaust."
+    }
+  },
+  {
+    "id": "CORPSE_EXPLOSION",
+    "name": "Corpse Explosion",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Apply 6 Poison.\nWhen the enemy dies, deal damage equal to its Max HP to ALL enemies.",
+    "magic_number": 6,
+    "upgrade": {
+      "magic_number": 3,
+      "description": "Apply 9 Poison.\nWhen the enemy dies, deal damage equal to its Max HP to ALL enemies."
+    }
+  },
+  {
+    "id": "CORRUPTION",
+    "name": "Corruption",
+    "character": "ironclad",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "description": "Skills cost 0.\nWhenever you play a Skill, Exhaust it.",
+    "magic_number": 3,
+    "upgrade": {
+      "cost": 2,
+      "description": "Skills cost 0.\nWhenever you play a Skill, Exhaust it."
+    }
+  },
+  {
+    "id": "CREATIVE_AI",
+    "name": "Creative AI",
+    "character": "defect",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "description": "At the start of your turn, add a random Power card into your hand.",
+    "magic_number": 1,
+    "upgrade": {
+      "cost": 2,
+      "description": "At the start of your turn, add a random Power card into your hand."
+    }
+  },
+  {
+    "id": "CRESCENDO",
+    "name": "Crescendo",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "Retain.\nEnter Wrath.\nExhaust.",
+    "exhaust": true,
+    "retain": true,
+    "upgrade": {
+      "cost": 0,
+      "description": "Retain.\nEnter Wrath.\nExhaust."
+    }
+  },
+  {
+    "id": "CRIPPLING_POISON",
+    "name": "Crippling Cloud",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "all_enemies",
+    "description": "Apply 4 Poison and 2 Weak to ALL enemies.\nExhaust.",
+    "magic_number": 4,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 3,
+      "description": "Apply 7 Poison and 2 Weak to ALL enemies.\nExhaust."
+    }
+  },
+  {
+    "id": "CRUSHJOINTS",
+    "name": "Crush Joints",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 8 damage.\nIf the last card played this combat was a Skill, apply 1 Vulnerable.",
+    "damage": 8,
+    "magic_number": 1,
+    "upgrade": {
+      "damage": 2,
+      "magic_number": 1,
+      "description": "Deal 10 damage.\nIf the last card played this combat was a Skill, apply 2 Vulnerable."
+    }
+  },
+  {
+    "id": "CURSEOFTHEBELL",
+    "name": "Curse of the Bell",
+    "character": "curse",
+    "type": "curse",
+    "rarity": "special",
+    "cost": "unplayable",
+    "target": "none",
+    "description": "Unplayable.\nCannot be removed from your deck."
+  },
+  {
+    "id": "CUTTHROUGHFATE",
+    "name": "Cut Through Fate",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 7 damage.\nScry 2.\nDraw 1 card.",
+    "damage": 7,
+    "magic_number": 2,
+    "upgrade": {
+      "damage": 2,
+      "magic_number": 1,
+      "description": "Deal 9 damage.\nScry 3.\nDraw 1 card."
+    }
+  },
+  {
+    "id": "DAGGER_SPRAY",
+    "name": "Dagger Spray",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "all_enemies",
+    "description": "Deal 4 damage to ALL enemies twice.",
+    "damage": 4,
+    "upgrade": {
+      "damage": 2,
+      "description": "Deal 6 damage to ALL enemies twice."
+    }
+  },
+  {
+    "id": "DAGGER_THROW",
+    "name": "Dagger Throw",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 9 damage.\nDraw 1 card.\nDiscard 1 card.",
+    "damage": 9,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 12 damage.\nDraw 1 card.\nDiscard 1 card."
+    }
+  },
+  {
+    "id": "DARKNESS",
+    "name": "Darkness",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Channel 1 Dark.",
+    "magic_number": 1,
+    "upgrade": {
+      "description": "Channel 1 Dark.\nTrigger the passive ability of all Dark orbs."
+    }
+  },
+  {
+    "id": "DARK_EMBRACE",
+    "name": "Dark Embrace",
+    "character": "ironclad",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "description": "Whenever a card is Exhausted,\ndraw 1 card.",
+    "upgrade": {
+      "cost": 1,
+      "description": "Whenever a card is Exhausted,\ndraw 1 card."
+    }
+  },
+  {
+    "id": "DARK_SHACKLES",
+    "name": "Dark Shackles",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Enemy loses 9 Strength this turn.\nExhaust.",
+    "magic_number": 9,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 6,
+      "description": "Enemy loses 15 Strength this turn.\nExhaust."
+    }
+  },
+  {
+    "id": "DASH",
+    "name": "Dash",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Gain 10 Block.\nDeal 10 damage.",
+    "damage": 10,
+    "block": 10,
+    "upgrade": {
+      "damage": 3,
+      "block": 3,
+      "description": "Gain 13 Block.\nDeal 13 damage."
+    }
+  },
+  {
+    "id": "DAZED",
+    "name": "Dazed",
+    "character": "colorless",
+    "type": "status",
+    "rarity": "common",
+    "cost": "unplayable",
+    "target": "none",
+    "description": "Unplayable.\nEthereal.",
+    "ethereal": true
+  },
+  {
+    "id": "DEADLY_POISON",
+    "name": "Deadly Poison",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Apply 5 Poison.",
+    "magic_number": 5,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "Apply 7 Poison."
+    }
+  },
+  {
+    "id": "DECAY",
+    "name": "Decay",
+    "character": "curse",
+    "type": "curse",
+    "rarity": "curse",
+    "cost": "unplayable",
+    "target": "none",
+    "description": "Unplayable.\nAt the end of your turn, take 2 damage."
+  },
+  {
+    "id": "DECEIVEREALITY",
+    "name": "Deceive Reality",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 4 Block.\nAdd a Safety into\nyour hand.",
+    "block": 4,
+    "upgrade": {
+      "block": 3,
+      "description": "Gain 7 Block.\nAdd a Safety into\nyour hand."
+    }
+  },
+  {
+    "id": "DEEP_BREATH",
+    "name": "Deep Breath",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "description": "Shuffle your discard pile into your draw pile.\nDraw 1 card.",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Shuffle your discard pile into your draw pile.\nDraw 2 cards."
+    }
+  },
+  {
+    "id": "DEFEND_B",
+    "name": "Defend",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 5 Block.",
+    "block": 5,
+    "tags": [
+      "starter_defend"
+    ],
+    "upgrade": {
+      "block": 3,
+      "description": "Gain 8 Block."
+    }
+  },
+  {
+    "id": "DEFEND_G",
+    "name": "Defend",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 5 Block.",
+    "block": 5,
+    "tags": [
+      "starter_defend"
+    ],
+    "upgrade": {
+      "block": 3,
+      "description": "Gain 8 Block."
+    }
+  },
+  {
+    "id": "DEFEND_P",
+    "name": "Defend",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 5 Block.",
+    "block": 5,
+    "tags": [
+      "starter_defend"
+    ],
+    "upgrade": {
+      "block": 3,
+      "description": "Gain 8 Block."
+    }
+  },
+  {
+    "id": "DEFEND_R",
+    "name": "Defend",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 5 Block.",
+    "block": 5,
+    "tags": [
+      "starter_defend"
+    ],
+    "upgrade": {
+      "block": 3,
+      "description": "Gain 8 Block."
+    }
+  },
+  {
+    "id": "DEFLECT",
+    "name": "Deflect",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 0,
+    "target": "self",
+    "description": "Gain 4 Block.",
+    "block": 4,
+    "upgrade": {
+      "block": 3,
+      "description": "Gain 7 Block."
+    }
+  },
+  {
+    "id": "DEFRAGMENT",
+    "name": "Defragment",
+    "character": "defect",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 1 Focus.",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Gain 2 Focus."
+    }
+  },
+  {
+    "id": "DEMON_FORM",
+    "name": "Demon Form",
+    "character": "ironclad",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "none",
+    "description": "At the start of your turn, gain 2 Strength.",
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "At the start of your turn, gain 3 Strength."
+    }
+  },
+  {
+    "id": "DEUSEXMACHINA",
+    "name": "Deus Ex Machina",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": "unplayable",
+    "target": "self",
+    "description": "Unplayable.\nWhen you draw this card, add 2 Miracles to your hand and Exhaust.",
+    "magic_number": 2,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Unplayable.\nWhen you draw this card, add 3 Miracles to your hand and Exhaust."
+    }
+  },
+  {
+    "id": "DEVAFORM",
+    "name": "Deva Form",
+    "character": "watcher",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "description": "Ethereal.\nAt the start of your turn, gain [W]\nand increase this gain by 1.",
+    "magic_number": 1,
+    "ethereal": true,
+    "upgrade": {
+      "description": "At the start of your turn, gain [W]\nand increase this gain by 1."
+    }
+  },
+  {
+    "id": "DEVOTION",
+    "name": "Devotion",
+    "character": "watcher",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "none",
+    "description": "At the start of your turn, gain 2 Mantra.",
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "At the start of your turn, gain 3 Mantra."
+    }
+  },
+  {
+    "id": "DIE_DIE_DIE",
+    "name": "Die Die Die",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "all_enemies",
+    "description": "Deal 13 damage to ALL enemies.\nExhaust.",
+    "damage": 13,
+    "exhaust": true,
+    "upgrade": {
+      "damage": 4,
+      "description": "Deal 17 damage to ALL enemies.\nExhaust."
+    }
+  },
+  {
+    "id": "DISARM",
+    "name": "Disarm",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Enemy loses 2 Strength.\nExhaust.",
+    "magic_number": 2,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Enemy loses 3 Strength.\nExhaust."
+    }
+  },
+  {
+    "id": "DISCOVERY",
+    "name": "Discovery",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Choose 1 of 3 random cards to add into your hand. It costs 0 this turn.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "description": "Choose 1 of 3 random cards to add into your hand. It costs 0 this turn."
+    }
+  },
+  {
+    "id": "DISTRACTION",
+    "name": "Distraction",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "none",
+    "description": "Add a random Skill into your hand.\nIt costs 0 this turn.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "cost": 0,
+      "description": "Add a random Skill into your hand.\nIt costs 0 this turn.\nExhaust."
+    }
+  },
+  {
+    "id": "DODGE_AND_ROLL",
+    "name": "Dodge and Roll",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 4 Block.\nNext turn, gain 4 Block.",
+    "block": 4,
+    "upgrade": {
+      "block": 2,
+      "description": "Gain 6 Block.\nNext turn, gain 6 Block."
+    }
+  },
+  {
+    "id": "DOOM_AND_GLOOM",
+    "name": "Doom and Gloom",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "all_enemies",
+    "description": "Deal 10 damage to ALL enemies.\nChannel 1 Dark.",
+    "damage": 10,
+    "magic_number": 1,
+    "upgrade": {
+      "damage": 4,
+      "description": "Deal 14 damage to ALL enemies.\nChannel 1 Dark."
+    }
+  },
+  {
+    "id": "DOPPELGANGER",
+    "name": "Doppelganger",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": "x",
+    "target": "self",
+    "description": "Next turn, draw X cards and gain X [G].\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "description": "Next turn, draw X+1 cards and gain X+1 [G].\nExhaust."
+    }
+  },
+  {
+    "id": "DOUBLE_ENERGY",
+    "name": "Double Energy",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Double your Energy.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "cost": 0,
+      "description": "Double your Energy.\nExhaust."
+    }
+  },
+  {
+    "id": "DOUBLE_TAP",
+    "name": "Double Tap",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "description": "This turn, your next Attack is played twice.",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "This turn, your next 2 Attacks are played twice."
+    }
+  },
+  {
+    "id": "DOUBT",
+    "name": "Doubt",
+    "character": "curse",
+    "type": "curse",
+    "rarity": "curse",
+    "cost": "unplayable",
+    "target": "none",
+    "description": "Unplayable.\nAt the end of your turn, gain 1 Weak."
+  },
+  {
+    "id": "DRAMATIC_ENTRANCE",
+    "name": "Dramatic Entrance",
+    "character": "colorless",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "all_enemies",
+    "description": "Innate.\nDeal 8 damage to ALL enemies.\nExhaust.",
+    "damage": 8,
+    "exhaust": true,
+    "innate": true,
+    "upgrade": {
+      "damage": 4,
+      "description": "Innate.\nDeal 12 damage to ALL enemies.\nExhaust."
+    }
+  },
+  {
+    "id": "DROPKICK",
+    "name": "Dropkick",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 5 damage.\nIf the enemy has Vulnerable,\ngain [R] and\ndraw 1 card.",
+    "damage": 5,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 8 damage.\nIf the enemy has Vulnerable,\ngain [R] and\ndraw 1 card."
+    }
+  },
+  {
+    "id": "DUALCAST",
+    "name": "Dualcast",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "none",
+    "description": "Evoke your next Orb twice.",
+    "upgrade": {
+      "cost": 0,
+      "description": "Evoke your next Orb twice."
+    }
+  },
+  {
+    "id": "DUAL_WIELD",
+    "name": "Dual Wield",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "none",
+    "description": "Choose an Attack or Power card. Add a copy of that card into your hand.",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Choose an Attack or Power card. Add 2 copies of that card into your hand."
+    }
+  },
+  {
+    "id": "ECHO_FORM",
+    "name": "Echo Form",
+    "character": "defect",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "description": "Ethereal.\nThe first card you play each turn is played twice.",
+    "ethereal": true,
+    "upgrade": {
+      "description": "The first card you play each turn is played twice."
+    }
+  },
+  {
+    "id": "ELECTRODYNAMICS",
+    "name": "Electrodynamics",
+    "character": "defect",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "description": "Lightning now hits ALL enemies.\nChannel 2 Lightning.",
+    "magic_number": 2,
+    "hit_count": 2,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Lightning now hits ALL enemies.\nChannel 3 Lightning."
+    }
+  },
+  {
+    "id": "EMPTYBODY",
+    "name": "Empty Body",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 7 Block.\nExit your Stance.",
+    "block": 7,
+    "tags": [
+      "empty"
+    ],
+    "upgrade": {
+      "block": 3,
+      "description": "Gain 10 Block.\nExit your Stance."
+    }
+  },
+  {
+    "id": "EMPTYFIST",
+    "name": "Empty Fist",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 9 damage.\nExit your Stance.",
+    "damage": 9,
+    "tags": [
+      "empty"
+    ],
+    "upgrade": {
+      "damage": 5,
+      "description": "Deal 14 damage.\nExit your Stance."
+    }
+  },
+  {
+    "id": "EMPTYMIND",
+    "name": "Empty Mind",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Draw 2 cards.\nExit your Stance.",
+    "magic_number": 2,
+    "tags": [
+      "empty"
+    ],
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Draw 3 cards.\nExit your Stance."
+    }
+  },
+  {
+    "id": "ENDLESS_AGONY",
+    "name": "Endless Agony",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Deal 4 damage.\nWhenever you draw this card, add a copy of it into your hand.\nExhaust.",
+    "damage": 4,
+    "exhaust": true,
+    "upgrade": {
+      "damage": 2,
+      "description": "Deal 6 damage.\nWhenever you draw this card, add a copy of it into your hand.\nExhaust."
+    }
+  },
+  {
+    "id": "ENLIGHTENMENT",
+    "name": "Enlightenment",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "description": "Reduce the cost of all cards in your hand to 1 this turn.",
+    "upgrade": {
+      "description": "Reduce the cost of all cards in your hand to 1 this combat."
+    }
+  },
+  {
+    "id": "ENTRENCH",
+    "name": "Entrench",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "description": "Double your Block.",
+    "upgrade": {
+      "cost": 1,
+      "description": "Double your Block."
+    }
+  },
+  {
+    "id": "ENVENOM",
+    "name": "Envenom",
+    "character": "silent",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "description": "Whenever an Attack deals unblocked damage, apply 1 Poison.",
+    "upgrade": {
+      "cost": 1,
+      "description": "Whenever an Attack deals unblocked damage, apply 1 Poison."
+    }
+  },
+  {
+    "id": "ERUPTION",
+    "name": "Eruption",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "basic",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Deal 9 damage.\nEnter Wrath.",
+    "damage": 9,
+    "upgrade": {
+      "cost": 1,
+      "description": "Deal 9 damage.\nEnter Wrath."
+    }
+  },
+  {
+    "id": "ESCAPE_PLAN",
+    "name": "Escape Plan",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "description": "Draw 1 card.\nIf you draw a Skill, gain 3 Block.",
+    "block": 3,
+    "upgrade": {
+      "block": 2,
+      "description": "Draw 1 card.\nIf you draw a Skill, gain 5 Block."
+    }
+  },
+  {
+    "id": "ESTABLISHMENT",
+    "name": "Establishment",
+    "character": "watcher",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "description": "Whenever a card is Retained, reduce its cost by 1 this combat.",
+    "magic_number": 1,
+    "innate": true,
+    "upgrade": {
+      "description": "Innate.\nWhenever a card is Retained, reduce its cost by 1 this combat."
+    }
+  },
+  {
+    "id": "EVALUATE",
+    "name": "Evaluate",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 6 Block.\nShuffle an Insight into your draw pile.",
+    "block": 6,
+    "upgrade": {
+      "block": 4,
+      "description": "Gain 10 Block.\nShuffle an Insight into your draw pile."
+    }
+  },
+  {
+    "id": "EVISCERATE",
+    "name": "Eviscerate",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 3,
+    "target": "enemy",
+    "description": "Costs 1 less [G]\nfor each card discarded this turn.\nDeal 7 damage 3 times.",
+    "damage": 7,
+    "upgrade": {
+      "damage": 2,
+      "description": "Costs 1 less [G]\nfor each card discarded this turn.\nDeal 9 damage 3 times."
+    }
+  },
+  {
+    "id": "EVOLVE",
+    "name": "Evolve",
+    "character": "ironclad",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Whenever you draw a Status card, draw 1 card.",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Whenever you draw a Status card, draw 2 cards."
+    }
+  },
+  {
+    "id": "EXHUME",
+    "name": "Exhume",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "none",
+    "description": "Put a card from your exhaust pile into your hand.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "cost": 0,
+      "description": "Put a card from your exhaust pile into your hand.\nExhaust."
+    }
+  },
+  {
+    "id": "EXPERTISE",
+    "name": "Expertise",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Draw cards until you have 6 in your hand.",
+    "magic_number": 6,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Draw cards until you have 7 in your hand."
+    }
+  },
+  {
+    "id": "EXPUNGER",
+    "name": "Expunger",
+    "character": "colorless",
+    "type": "attack",
+    "rarity": "special",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 9 damage X times.",
+    "damage": 9,
+    "upgrade": {
+      "damage": 6,
+      "description": "Deal 15 damage X times."
+    }
+  },
+  {
+    "id": "FASTING2",
+    "name": "Fasting",
+    "character": "watcher",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "description": "Gain 3 Strength.\nGain 3 Dexterity.\nGain 1 less [W] at the start of each turn.",
+    "magic_number": 3,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Gain 4 Strength.\nGain 4 Dexterity.\nGain 1 less [W] at the start of each turn."
+    }
+  },
+  {
+    "id": "FEARNOEVIL",
+    "name": "Fear No Evil",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 8 damage.\nIf the enemy intends to Attack, enter Calm.",
+    "damage": 8,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 11 damage.\nIf the enemy intends to Attack, enter Calm."
+    }
+  },
+  {
+    "id": "FEED",
+    "name": "Feed",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 10 damage.\nIf Fatal, raise your Max HP by 3. Exhaust.",
+    "damage": 10,
+    "magic_number": 3,
+    "exhaust": true,
+    "tags": [
+      "healing"
+    ],
+    "upgrade": {
+      "damage": 2,
+      "magic_number": 1,
+      "description": "Deal 12 damage.\nIf Fatal, raise your Max HP by 4. Exhaust."
+    }
+  },
+  {
+    "id": "FEEL_NO_PAIN",
+    "name": "Feel No Pain",
+    "character": "ironclad",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Whenever a card is Exhausted,\ngain 3 Block.",
+    "magic_number": 3,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Whenever a card is Exhausted,\ngain 4 Block."
+    }
+  },
+  {
+    "id": "FIEND_FIRE",
+    "name": "Fiend Fire",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Exhaust your hand.\nDeal 7 damage for each card Exhausted.\nExhaust.",
+    "damage": 7,
+    "exhaust": true,
+    "upgrade": {
+      "damage": 3,
+      "description": "Exhaust your hand.\nDeal 10 damage for each card Exhausted.\nExhaust."
+    }
+  },
+  {
+    "id": "FINESSE",
+    "name": "Finesse",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "description": "Gain 2 Block.\nDraw 1 card.",
+    "block": 2,
+    "upgrade": {
+      "block": 2,
+      "description": "Gain 4 Block.\nDraw 1 card."
+    }
+  },
+  {
+    "id": "FINISHER",
+    "name": "Finisher",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 6 damage for each Attack played this turn.",
+    "damage": 6,
+    "upgrade": {
+      "damage": 2,
+      "description": "Deal 8 damage for each Attack played this turn."
+    }
+  },
+  {
+    "id": "FIRE_BREATHING",
+    "name": "Fire Breathing",
+    "character": "ironclad",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Whenever you draw a Status or Curse card, deal 6 damage to ALL enemies.",
+    "magic_number": 6,
+    "upgrade": {
+      "magic_number": 4,
+      "description": "Whenever you draw a Status or Curse card, deal 10 damage to ALL enemies."
+    }
+  },
+  {
+    "id": "FISSION",
+    "name": "Fission",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "none",
+    "description": "Remove all your Orbs. Gain [B] and draw 1 card for each Orb removed.\nExhaust.",
+    "magic_number": 1,
+    "exhaust": true,
+    "upgrade": {
+      "description": "Evoke all your Orbs. Gain [B] and draw 1 card for each Orb Evoked.\nExhaust."
+    }
+  },
+  {
+    "id": "FLAME_BARRIER",
+    "name": "Flame Barrier",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "description": "Gain 12 Block.\nWhenever you are attacked this turn, deal 4 damage back.",
+    "block": 12,
+    "magic_number": 4,
+    "upgrade": {
+      "block": 4,
+      "magic_number": 2,
+      "description": "Gain 16 Block.\nWhenever you are attacked this turn, deal 6 damage back."
+    }
+  },
+  {
+    "id": "FLASH_OF_STEEL",
+    "name": "Flash of Steel",
+    "character": "colorless",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Deal 3 damage.\nDraw 1 card.",
+    "damage": 3,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 6 damage.\nDraw 1 card."
+    }
+  },
+  {
+    "id": "FLECHETTES",
+    "name": "Flechettes",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 4 damage for each Skill in your hand.",
+    "damage": 4,
+    "upgrade": {
+      "damage": 2,
+      "description": "Deal 6 damage for each Skill in your hand."
+    }
+  },
+  {
+    "id": "FLEX",
+    "name": "Flex",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 0,
+    "target": "self",
+    "description": "Gain 2 Strength.\nAt the end of this turn, lose 2 Strength.",
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "Gain 4 Strength.\nAt the end of this turn, lose 4 Strength."
+    }
+  },
+  {
+    "id": "FLURRYOFBLOWS",
+    "name": "Flurry of Blows",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Deal 4 damage.\nWhenever you change Stances, return this from the discard pile to your hand.",
+    "damage": 4,
+    "upgrade": {
+      "damage": 2,
+      "description": "Deal 6 damage.\nWhenever you change Stances, return this from the discard pile to your hand."
+    }
+  },
+  {
+    "id": "FLYINGSLEEVES",
+    "name": "Flying Sleeves",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Retain.\nDeal 4 damage twice.",
+    "damage": 4,
+    "retain": true,
+    "upgrade": {
+      "damage": 2,
+      "description": "Retain.\nDeal 6 damage twice."
+    }
+  },
+  {
+    "id": "FLYING_KNEE",
+    "name": "Flying Knee",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 8 damage.\nNext turn, gain [G].",
+    "damage": 8,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 11 damage.\nNext turn, gain [G]."
+    }
+  },
+  {
+    "id": "FOLLOWUP",
+    "name": "Follow-Up",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 7 damage.\nIf the last card played this combat was an Attack, gain [W].",
+    "damage": 7,
+    "upgrade": {
+      "damage": 4,
+      "description": "Deal 11 damage.\nIf the last card played this combat was an Attack, gain [W]."
+    }
+  },
+  {
+    "id": "FOOTWORK",
+    "name": "Footwork",
+    "character": "silent",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 2 Dexterity.",
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Gain 3 Dexterity."
+    }
+  },
+  {
+    "id": "FORCE_FIELD",
+    "name": "Force Field",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 4,
+    "target": "self",
+    "description": "Costs 1 less [B] for each Power card played this combat.\nGain 12 Block.",
+    "block": 12,
+    "upgrade": {
+      "block": 4,
+      "description": "Costs 1 less [B] for each Power card played this combat.\nGain 16 Block."
+    }
+  },
+  {
+    "id": "FOREIGNINFLUENCE",
+    "name": "Foreign Influence",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "none",
+    "description": "Choose 1 of 3 Attacks of any color to add into your hand.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "description": "Choose 1 of 3 Attacks of any color to add into your hand.\nIt costs 0 this turn.\nExhaust."
+    }
+  },
+  {
+    "id": "FORETHOUGHT",
+    "name": "Forethought",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "none",
+    "description": "Put a card from your hand to the bottom of your draw pile. It costs 0 until played.",
+    "upgrade": {
+      "description": "Put any number of cards from your hand to the bottom of your draw pile. They cost 0 until played."
+    }
+  },
+  {
+    "id": "FTL",
+    "name": "FTL",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Deal 5 damage. If you have played less than 3 cards this turn, draw 1 card.",
+    "damage": 5,
+    "magic_number": 3,
+    "upgrade": {
+      "damage": 1,
+      "magic_number": 1,
+      "description": "Deal 6 damage. If you have played less than 4 cards this turn, draw 1 card."
+    }
+  },
+  {
+    "id": "FUSION",
+    "name": "Fusion",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "description": "Channel 1 Plasma.",
+    "magic_number": 1,
+    "hit_count": 1,
+    "upgrade": {
+      "cost": 1,
+      "description": "Channel 1 Plasma."
+    }
+  },
+  {
+    "id": "GASH",
+    "name": "Claw",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Deal 3 damage.\nIncrease the damage of ALL Claw cards by 2 this combat.",
+    "damage": 3,
+    "magic_number": 2,
+    "upgrade": {
+      "damage": 2,
+      "description": "Deal 5 damage.\nIncrease the damage of ALL Claw cards by 2 this combat."
+    }
+  },
+  {
+    "id": "GENETIC_ALGORITHM",
+    "name": "Genetic Algorithm",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 1 Block. Permanently increase this card's Block by 2.\nExhaust.",
+    "block": 1,
+    "magic_number": 2,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Gain 1 Block. Permanently increase this card's Block by 3.\nExhaust."
+    }
+  },
+  {
+    "id": "GHOSTLY",
+    "name": "Apparition",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "special",
+    "cost": 1,
+    "target": "self",
+    "description": "Ethereal.\nGain 1 Intangible.\nExhaust.",
+    "exhaust": true,
+    "ethereal": true,
+    "upgrade": {
+      "description": "Gain 1 Intangible.\nExhaust."
+    }
+  },
+  {
+    "id": "GHOSTLY_ARMOR",
+    "name": "Ghostly Armor",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Ethereal.\nGain 10 Block.",
+    "block": 10,
+    "ethereal": true,
+    "upgrade": {
+      "block": 3,
+      "description": "Ethereal.\nGain 13 Block."
+    }
+  },
+  {
+    "id": "GLACIER",
+    "name": "Glacier",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "description": "Gain 7 Block.\nChannel 2 Frost.",
+    "block": 7,
+    "magic_number": 2,
+    "hit_count": 2,
+    "upgrade": {
+      "block": 3,
+      "description": "Gain 10 Block.\nChannel 2 Frost."
+    }
+  },
+  {
+    "id": "GLASS_KNIFE",
+    "name": "Glass Knife",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 8 damage twice. Decrease the damage of this card by 2 this combat.",
+    "damage": 8,
+    "upgrade": {
+      "damage": 4,
+      "description": "Deal 12 damage twice. Decrease the damage of this card by 2 this combat."
+    }
+  },
+  {
+    "id": "GOOD_INSTINCTS",
+    "name": "Good Instincts",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "description": "Gain 6 Block.",
+    "block": 6,
+    "upgrade": {
+      "block": 3,
+      "description": "Gain 9 Block."
+    }
+  },
+  {
+    "id": "GO_FOR_THE_EYES",
+    "name": "Go for the Eyes",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Deal 3 damage.\nIf the enemy intends to attack, apply 1 Weak.",
+    "damage": 3,
+    "magic_number": 1,
+    "upgrade": {
+      "damage": 1,
+      "magic_number": 1,
+      "description": "Deal 4 damage.\nIf the enemy intends to attack, apply 2 Weak."
+    }
+  },
+  {
+    "id": "GRAND_FINALE",
+    "name": "Grand Finale",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "all_enemies",
+    "description": "Can only be played if there are no cards in your draw pile.\nDeal 50 damage to ALL enemies.",
+    "damage": 50,
+    "upgrade": {
+      "damage": 10,
+      "description": "Can only be played if there are no cards in your draw pile.\nDeal 60 damage to ALL enemies."
+    }
+  },
+  {
+    "id": "HALT",
+    "name": "Halt",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 0,
+    "target": "self",
+    "description": "Gain 3 Block.\nIf you are in Wrath, gain 9 additional Block.",
+    "block": 3,
+    "magic_number": 9,
+    "upgrade": {
+      "block": 1,
+      "description": "Gain 4 Block.\nIf you are in Wrath, gain 14 additional Block."
+    }
+  },
+  {
+    "id": "HANDOFGREED",
+    "name": "Hand of Greed",
+    "character": "colorless",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Deal 20 damage.\nIf Fatal, gain 20 Gold.",
+    "damage": 20,
+    "magic_number": 20,
+    "upgrade": {
+      "damage": 5,
+      "magic_number": 5,
+      "description": "Deal 25 damage.\nIf Fatal, gain 25 Gold."
+    }
+  },
+  {
+    "id": "HAVOC",
+    "name": "Havoc",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "none",
+    "description": "Play the top card of your draw pile and Exhaust it.",
+    "upgrade": {
+      "cost": 0,
+      "description": "Play the top card of your draw pile and Exhaust it."
+    }
+  },
+  {
+    "id": "HEADBUTT",
+    "name": "Headbutt",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 9 damage.\nPut a card from your discard pile on top of your draw pile.",
+    "damage": 9,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 12 damage.\nPut a card from your discard pile on top of your draw pile."
+    }
+  },
+  {
+    "id": "HEATSINKS",
+    "name": "Heatsinks",
+    "character": "defect",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Whenever you play a Power card, draw 1 card.",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Whenever you play a Power card, draw 2 cards."
+    }
+  },
+  {
+    "id": "HEAVY_BLADE",
+    "name": "Heavy Blade",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Deal 14 damage.\nStrength affects this card 3 times.",
+    "damage": 14,
+    "magic_number": 3,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "Deal 14 damage.\nStrength affects this card 5 times."
+    }
+  },
+  {
+    "id": "HEEL_HOOK",
+    "name": "Heel Hook",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 5 damage.\nIf the enemy has Weak,\ngain [G] and\ndraw 1 card.",
+    "damage": 5,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 8 damage.\nIf the enemy has Weak,\ngain [G] and\ndraw 1 card."
+    }
+  },
+  {
+    "id": "HELLO_WORLD",
+    "name": "Hello World",
+    "character": "defect",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "At the start of your turn, add a random Common card into your hand.",
+    "innate": true,
+    "upgrade": {
+      "description": "Innate.\nAt the start of your turn, add a random Common card into your hand."
+    }
+  },
+  {
+    "id": "HEMOKINESIS",
+    "name": "Hemokinesis",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Lose 2 HP.\nDeal 15 damage.",
+    "damage": 15,
+    "magic_number": 2,
+    "upgrade": {
+      "damage": 5,
+      "description": "Lose 2 HP.\nDeal 20 damage."
+    }
+  },
+  {
+    "id": "HOLOGRAM",
+    "name": "Hologram",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 3 Block.\nPut a card from your discard pile into your hand.\nExhaust.",
+    "block": 3,
+    "exhaust": true,
+    "upgrade": {
+      "block": 2,
+      "description": "Gain 5 Block.\nPut a card from your discard pile into your hand."
+    }
+  },
+  {
+    "id": "HYPERBEAM",
+    "name": "Hyperbeam",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "all_enemies",
+    "description": "Deal 26 damage to ALL enemies.\nLose 3 Focus.",
+    "damage": 26,
+    "magic_number": 3,
+    "upgrade": {
+      "damage": 8,
+      "description": "Deal 34 damage to ALL enemies.\nLose 3 Focus."
+    }
+  },
+  {
+    "id": "IMMOLATE",
+    "name": "Immolate",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "all_enemies",
+    "description": "Deal 21 damage to ALL enemies.\nAdd a Burn into your discard pile.",
+    "damage": 21,
+    "upgrade": {
+      "damage": 7,
+      "description": "Deal 28 damage to ALL enemies.\nAdd a Burn into your discard pile."
+    }
+  },
+  {
+    "id": "IMPATIENCE",
+    "name": "Impatience",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "none",
+    "description": "If you have no Attacks in your hand, draw 2 cards.",
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "If you have no Attacks in your hand, draw 3 cards."
+    }
+  },
+  {
+    "id": "IMPERVIOUS",
+    "name": "Impervious",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "description": "Gain 30 Block.\nExhaust.",
+    "block": 30,
+    "exhaust": true,
+    "upgrade": {
+      "block": 10,
+      "description": "Gain 40 Block.\nExhaust."
+    }
+  },
+  {
+    "id": "INDIGNATION",
+    "name": "Indignation",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "none",
+    "description": "If you are in Wrath, apply 3 Vulnerable to ALL enemies, otherwise enter Wrath.",
+    "magic_number": 3,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "If you are in Wrath, apply 5 Vulnerable to ALL enemies, otherwise enter Wrath."
+    }
+  },
+  {
+    "id": "INFERNAL_BLADE",
+    "name": "Infernal Blade",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "none",
+    "description": "Add a random Attack into your hand.\nIt costs 0 this turn.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "cost": 0,
+      "description": "Add a random Attack into your hand.\nIt costs 0 this turn.\nExhaust."
+    }
+  },
+  {
+    "id": "INFINITE_BLADES",
+    "name": "Infinite Blades",
+    "character": "silent",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "At the start of your turn, add a Shiv into your hand.",
+    "innate": true,
+    "upgrade": {
+      "description": "Innate.\nAt the start of your turn, add a Shiv into your hand."
+    }
+  },
+  {
+    "id": "INFLAME",
+    "name": "Inflame",
+    "character": "ironclad",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 2 Strength.",
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Gain 3 Strength."
+    }
+  },
+  {
+    "id": "INJURY",
+    "name": "Injury",
+    "character": "curse",
+    "type": "curse",
+    "rarity": "curse",
+    "cost": "unplayable",
+    "target": "none",
+    "description": "Unplayable."
+  },
+  {
+    "id": "INNERPEACE",
+    "name": "Inner Peace",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "If you are in Calm, draw 3 cards, otherwise enter Calm.",
+    "magic_number": 3,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "If you are in Calm, draw 4 cards, otherwise enter Calm."
+    }
+  },
+  {
+    "id": "INSIGHT",
+    "name": "Insight",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "description": "Retain.\nDraw 2 cards.\nExhaust.",
+    "magic_number": 2,
+    "exhaust": true,
+    "retain": true,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Retain.\nDraw 3 cards.\nExhaust."
+    }
+  },
+  {
+    "id": "INTIMIDATE",
+    "name": "Intimidate",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "all_enemies",
+    "description": "Apply 1 Weak to ALL enemies.\nExhaust.",
+    "magic_number": 1,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Apply 2 Weak to ALL enemies.\nExhaust."
+    }
+  },
+  {
+    "id": "IRON_WAVE",
+    "name": "Iron Wave",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Gain 5 Block.\nDeal 5 damage.",
+    "damage": 5,
+    "block": 5,
+    "upgrade": {
+      "damage": 2,
+      "block": 2,
+      "description": "Gain 7 Block.\nDeal 7 damage."
+    }
+  },
+  {
+    "id": "JACK_OF_ALL_TRADES",
+    "name": "Jack of All Trades",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "none",
+    "description": "Add 1 random Colorless card into your hand.\nExhaust.",
+    "magic_number": 1,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Add 2 random Colorless cards into your hand.\nExhaust."
+    }
+  },
+  {
+    "id": "JUDGEMENT",
+    "name": "Judgment",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "enemy",
+    "description": "If the enemy has 30 or less HP, set their\nHP to 0.",
+    "magic_number": 30,
+    "upgrade": {
+      "magic_number": 10,
+      "description": "If the enemy has 40 or less HP, set their\nHP to 0."
+    }
+  },
+  {
+    "id": "JUGGERNAUT",
+    "name": "Juggernaut",
+    "character": "ironclad",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "description": "Whenever you gain Block, deal 5 damage to a random enemy.",
+    "magic_number": 5,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "Whenever you gain Block, deal 7 damage to a random enemy."
+    }
+  },
+  {
+    "id": "JUSTLUCKY",
+    "name": "Just Lucky",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Scry 1.\nGain 2 Block.\nDeal 3 damage.",
+    "damage": 3,
+    "block": 2,
+    "magic_number": 1,
+    "upgrade": {
+      "damage": 1,
+      "block": 1,
+      "magic_number": 1,
+      "description": "Scry 2.\nGain 3 Block.\nDeal 4 damage."
+    }
+  },
+  {
+    "id": "J_A_X",
+    "name": "J.A.X.",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "special",
+    "cost": 0,
+    "target": "self",
+    "description": "Lose 3 HP.\nGain 2 Strength.",
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Lose 3 HP.\nGain 3 Strength."
+    }
+  },
+  {
+    "id": "LEAP",
+    "name": "Leap",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 9 Block.",
+    "block": 9,
+    "upgrade": {
+      "block": 3,
+      "description": "Gain 12 Block."
+    }
+  },
+  {
+    "id": "LEG_SWEEP",
+    "name": "Leg Sweep",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Apply 2 Weak.\nGain 11 Block.",
+    "block": 11,
+    "magic_number": 2,
+    "upgrade": {
+      "block": 3,
+      "magic_number": 1,
+      "description": "Apply 3 Weak.\nGain 14 Block."
+    }
+  },
+  {
+    "id": "LESSONLEARNED",
+    "name": "Lesson Learned",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Deal 10 damage.\nIf Fatal, Upgrade a random card in your deck.\nExhaust.",
+    "damage": 10,
+    "exhaust": true,
+    "tags": [
+      "healing"
+    ],
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 13 damage.\nIf Fatal, Upgrade a random card in your deck.\nExhaust."
+    }
+  },
+  {
+    "id": "LIKEWATER",
+    "name": "Like Water",
+    "character": "watcher",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "none",
+    "description": "At the end of your turn, if you are in Calm, gain 5 Block.",
+    "magic_number": 5,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "At the end of your turn, if you are in Calm, gain 7 Block."
+    }
+  },
+  {
+    "id": "LIMIT_BREAK",
+    "name": "Limit Break",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "description": "Double your Strength.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "description": "Double your Strength."
+    }
+  },
+  {
+    "id": "LOCKON",
+    "name": "Bullseye",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 8 damage.\nApply 2 Lock-On.",
+    "damage": 8,
+    "magic_number": 2,
+    "upgrade": {
+      "damage": 3,
+      "magic_number": 1,
+      "description": "Deal 11 damage.\nApply 3 Lock-On."
+    }
+  },
+  {
+    "id": "LOOP",
+    "name": "Loop",
+    "character": "defect",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "At the start of your turn, trigger the passive ability of your next Orb.",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "At the start of your turn, trigger the passive ability of your next Orb 2 times."
+    }
+  },
+  {
+    "id": "MACHINE_LEARNING",
+    "name": "Machine Learning",
+    "character": "defect",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "description": "At the start of your turn, draw 1 additional card.",
+    "magic_number": 1,
+    "innate": true,
+    "upgrade": {
+      "description": "Innate.\nAt the start of your turn, draw 1 additional card."
+    }
+  },
+  {
+    "id": "MADNESS",
+    "name": "Madness",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Reduce the cost of a random card in your hand to 0 this combat.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "cost": 0,
+      "description": "Reduce the cost of a random card in your hand to 0 this combat.\nExhaust."
+    }
+  },
+  {
+    "id": "MAGNETISM",
+    "name": "Magnetism",
+    "character": "colorless",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "description": "At the start of your turn, add a random Colorless card into your hand.",
+    "magic_number": 1,
+    "upgrade": {
+      "cost": 1,
+      "description": "At the start of your turn, add a random Colorless card into your hand."
+    }
+  },
+  {
+    "id": "MALAISE",
+    "name": "Malaise",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": "x",
+    "target": "enemy",
+    "description": "Enemy loses X Strength. Apply X Weak.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "description": "Enemy loses X+1 Strength. Apply X+1 Weak.\nExhaust."
+    }
+  },
+  {
+    "id": "MASTERFUL_STAB",
+    "name": "Masterful Stab",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Costs 1 additional [G]\nfor each time you lose HP this combat.\nDeal 12 damage.",
+    "damage": 12,
+    "upgrade": {
+      "damage": 4,
+      "description": "Costs 1 additional [G]\nfor each time you lose HP this combat.\nDeal 16 damage."
+    }
+  },
+  {
+    "id": "MASTERREALITY",
+    "name": "Master Reality",
+    "character": "watcher",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "description": "Whenever a card is created during combat, Upgrade it.",
+    "upgrade": {
+      "cost": 0,
+      "description": "Whenever a card is created during combat, Upgrade it."
+    }
+  },
+  {
+    "id": "MASTER_OF_STRATEGY",
+    "name": "Master of Strategy",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "none",
+    "description": "Draw 3 cards.\nExhaust.",
+    "magic_number": 3,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Draw 4 cards.\nExhaust."
+    }
+  },
+  {
+    "id": "MAYHEM",
+    "name": "Mayhem",
+    "character": "colorless",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "description": "At the start of your turn, play the top card of your draw pile.",
+    "magic_number": 1,
+    "upgrade": {
+      "cost": 1,
+      "description": "At the start of your turn, play the top card of your draw pile."
+    }
+  },
+  {
+    "id": "MEDITATE",
+    "name": "Meditate",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "none",
+    "description": "Put a card from your discard pile into your hand and Retain it.\nEnter Calm.\nEnd your turn.",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Put 2 cards from your discard pile into your hand and Retain them.\nEnter Calm.\nEnd your turn."
+    }
+  },
+  {
+    "id": "MELTER",
+    "name": "Melter",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Remove all Block from the enemy.\nDeal 10 damage.",
+    "damage": 10,
+    "upgrade": {
+      "damage": 4,
+      "description": "Remove all Block from the enemy.\nDeal 14 damage."
+    }
+  },
+  {
+    "id": "MENTALFORTRESS",
+    "name": "Mental Fortress",
+    "character": "watcher",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Whenever you change Stances, gain 4 Block.",
+    "magic_number": 4,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "Whenever you change Stances, gain 6 Block."
+    }
+  },
+  {
+    "id": "METALLICIZE",
+    "name": "Metallicize",
+    "character": "ironclad",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "At the end of your turn, gain 3 Block.",
+    "magic_number": 3,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "At the end of your turn, gain 4 Block."
+    }
+  },
+  {
+    "id": "METAMORPHOSIS",
+    "name": "Metamorphosis",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "none",
+    "description": "Shuffle 3 random Attacks into your draw pile. They cost 0 this combat.\nExhaust.",
+    "magic_number": 3,
+    "hit_count": 3,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "Shuffle 5 random Attacks into your draw pile. They cost 0 this combat.\nExhaust."
+    }
+  },
+  {
+    "id": "METEOR_STRIKE",
+    "name": "Meteor Strike",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 5,
+    "target": "enemy",
+    "description": "Deal 24 damage.\nChannel 3 Plasma.",
+    "damage": 24,
+    "magic_number": 3,
+    "hit_count": 3,
+    "tags": [
+      "strike"
+    ],
+    "upgrade": {
+      "damage": 6,
+      "description": "Deal 30 damage.\nChannel 3 Plasma."
+    }
+  },
+  {
+    "id": "MIND_BLAST",
+    "name": "Mind Blast",
+    "character": "colorless",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Innate.\nDeal damage equal to the number of cards in your draw pile.",
+    "damage": 0,
+    "innate": true,
+    "upgrade": {
+      "cost": 1,
+      "description": "Innate.\nDeal damage equal to the number of cards in your draw pile."
+    }
+  },
+  {
+    "id": "MIRACLE",
+    "name": "Miracle",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "description": "Retain.\nGain [W].\nExhaust.",
+    "magic_number": 1,
+    "exhaust": true,
+    "retain": true,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Retain.\nGain [W] [W].\nExhaust."
+    }
+  },
+  {
+    "id": "MULTI_CAST",
+    "name": "Multi-Cast",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": "x",
+    "target": "none",
+    "description": "Evoke your next Orb X times.",
+    "upgrade": {
+      "description": "Evoke your next Orb X+1 times."
+    }
+  },
+  {
+    "id": "NECRONOMICURSE",
+    "name": "Necronomicurse",
+    "character": "curse",
+    "type": "curse",
+    "rarity": "special",
+    "cost": "unplayable",
+    "target": "none",
+    "description": "Unplayable.\nThere is no escape from this Curse."
+  },
+  {
+    "id": "NEUTRALIZE",
+    "name": "Neutralize",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "basic",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Deal 3 damage.\nApply 1 Weak.",
+    "damage": 3,
+    "magic_number": 1,
+    "upgrade": {
+      "damage": 1,
+      "magic_number": 1,
+      "description": "Deal 4 damage.\nApply 2 Weak."
+    }
+  },
+  {
+    "id": "NIGHT_TERROR",
+    "name": "Nightmare",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "none",
+    "description": "Choose a card.\nNext turn, add 3 copies of that card into your hand. Exhaust.",
+    "magic_number": 3,
+    "exhaust": true,
+    "upgrade": {
+      "cost": 2,
+      "description": "Choose a card.\nNext turn, add 3 copies of that card into your hand. Exhaust."
+    }
+  },
+  {
+    "id": "NIRVANA",
+    "name": "Nirvana",
+    "character": "watcher",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Whenever you Scry, gain 3 Block.",
+    "magic_number": 3,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Whenever you Scry, gain 4 Block."
+    }
+  },
+  {
+    "id": "NORMALITY",
+    "name": "Normality",
+    "character": "curse",
+    "type": "curse",
+    "rarity": "curse",
+    "cost": "unplayable",
+    "target": "none",
+    "description": "Unplayable.\nWhile in hand, you cannot play more than 3 cards this turn."
+  },
+  {
+    "id": "NOXIOUS_FUMES",
+    "name": "Noxious Fumes",
+    "character": "silent",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "At the start of your turn, apply 2 Poison to ALL enemies.",
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "At the start of your turn, apply 3 Poison to ALL enemies."
+    }
+  },
+  {
+    "id": "OFFERING",
+    "name": "Offering",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "self",
+    "description": "Lose 6 HP.\nGain [R] [R].\nDraw 3 cards.\nExhaust.",
+    "magic_number": 3,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "Lose 6 HP.\nGain [R] [R].\nDraw 5 cards.\nExhaust."
+    }
+  },
+  {
+    "id": "OMEGA",
+    "name": "Omega",
+    "character": "colorless",
+    "type": "power",
+    "rarity": "special",
+    "cost": 3,
+    "target": "self",
+    "description": "At the end of your turn, deal 50 damage to ALL enemies.",
+    "magic_number": 50,
+    "upgrade": {
+      "magic_number": 10,
+      "description": "At the end of your turn, deal 60 damage to ALL enemies."
+    }
+  },
+  {
+    "id": "OMNISCIENCE",
+    "name": "Omniscience",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "none",
+    "description": "Choose a card in your draw pile.\nPlay the chosen card twice and exhaust it.\nExhaust.",
+    "magic_number": 2,
+    "exhaust": true,
+    "upgrade": {
+      "cost": 3,
+      "description": "Choose a card in your draw pile.\nPlay the chosen card twice and exhaust it.\nExhaust."
+    }
+  },
+  {
+    "id": "OUTMANEUVER",
+    "name": "Outmaneuver",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "none",
+    "description": "Next turn,\ngain [G] [G].",
+    "upgrade": {
+      "description": "Next turn,\ngain [G] [G] [G]."
+    }
+  },
+  {
+    "id": "PAIN",
+    "name": "Pain",
+    "character": "curse",
+    "type": "curse",
+    "rarity": "curse",
+    "cost": "unplayable",
+    "target": "none",
+    "description": "Unplayable.\nWhile in hand,\nlose 1 HP whenever you play another card."
+  },
+  {
+    "id": "PANACEA",
+    "name": "Panacea",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "description": "Gain 1 Artifact.\nExhaust.",
+    "magic_number": 1,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Gain 2 Artifact.\nExhaust."
+    }
+  },
+  {
+    "id": "PANACHE",
+    "name": "Panache",
+    "character": "colorless",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "self",
+    "description": "Every time you play 5 cards in a single turn, deal 10 damage to ALL enemies.",
+    "magic_number": 10,
+    "upgrade": {
+      "magic_number": 4,
+      "description": "Every time you play 5 cards in a single turn, deal 14 damage to ALL enemies."
+    }
+  },
+  {
+    "id": "PANICBUTTON",
+    "name": "Panic Button",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "description": "Gain 30 Block. You cannot gain Block from cards for 2 turns.\nExhaust.",
+    "block": 30,
+    "magic_number": 2,
+    "exhaust": true,
+    "upgrade": {
+      "block": 10,
+      "description": "Gain 40 Block. You cannot gain Block from cards for 2 turns.\nExhaust."
+    }
+  },
+  {
+    "id": "PARASITE",
+    "name": "Parasite",
+    "character": "curse",
+    "type": "curse",
+    "rarity": "curse",
+    "cost": "unplayable",
+    "target": "none",
+    "description": "Unplayable.\nIf transformed or removed from your deck, lose 3 Max HP."
+  },
+  {
+    "id": "PATHTOVICTORY",
+    "name": "Pressure Points",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Apply 8 Mark.\nALL enemies lose HP equal to their Mark.",
+    "magic_number": 8,
+    "upgrade": {
+      "magic_number": 3,
+      "description": "Apply 11 Mark.\nALL enemies lose HP equal to their Mark."
+    }
+  },
+  {
+    "id": "PERFECTED_STRIKE",
+    "name": "Perfected Strike",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Deal 6 damage.\nDeals 2 additional damage for ALL your cards containing \"Strike\".",
+    "damage": 6,
+    "magic_number": 2,
+    "tags": [
+      "strike"
+    ],
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Deal 6 damage.\nDeals 3 additional damage for ALL your cards containing \"Strike\"."
+    }
+  },
+  {
+    "id": "PERSEVERANCE",
+    "name": "Perseverance",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Retain.\nGain 5 Block.\nWhen Retained, increase its Block by 2 this combat.",
+    "block": 5,
+    "magic_number": 2,
+    "retain": true,
+    "upgrade": {
+      "block": 2,
+      "magic_number": 1,
+      "description": "Retain.\nGain 7 Block.\nWhen Retained, increase its Block by 3 this combat."
+    }
+  },
+  {
+    "id": "PHANTASMAL_KILLER",
+    "name": "Phantasmal Killer",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "description": "Next turn, your Attacks deal double damage.",
+    "upgrade": {
+      "cost": 0,
+      "description": "Next turn, your Attacks deal double damage."
+    }
+  },
+  {
+    "id": "PIERCINGWAIL",
+    "name": "Piercing Wail",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "all_enemies",
+    "description": "ALL enemies lose 6 Strength this turn.\nExhaust.",
+    "magic_number": 6,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "ALL enemies lose 8 Strength this turn.\nExhaust."
+    }
+  },
+  {
+    "id": "POISONED_STAB",
+    "name": "Poisoned Stab",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 6 damage.\nApply 3 Poison.",
+    "damage": 6,
+    "magic_number": 3,
+    "upgrade": {
+      "damage": 2,
+      "magic_number": 1,
+      "description": "Deal 8 damage.\nApply 4 Poison."
+    }
+  },
+  {
+    "id": "POMMEL_STRIKE",
+    "name": "Pommel Strike",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 9 damage.\nDraw 1 card.",
+    "damage": 9,
+    "magic_number": 1,
+    "tags": [
+      "strike"
+    ],
+    "upgrade": {
+      "damage": 1,
+      "magic_number": 1,
+      "description": "Deal 10 damage.\nDraw 2 cards."
+    }
+  },
+  {
+    "id": "POWER_THROUGH",
+    "name": "Power Through",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Add 2 Wounds into your hand.\nGain 15 Block.",
+    "block": 15,
+    "upgrade": {
+      "block": 5,
+      "description": "Add 2 Wounds into your hand.\nGain 20 Block."
+    }
+  },
+  {
+    "id": "PRAY",
+    "name": "Pray",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 3 Mantra.\nShuffle an Insight into your draw pile.",
+    "magic_number": 3,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Gain 4 Mantra.\nShuffle an Insight into your draw pile."
+    }
+  },
+  {
+    "id": "PREDATOR",
+    "name": "Predator",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Deal 15 damage.\nNext turn, draw 2 additional cards.",
+    "damage": 15,
+    "upgrade": {
+      "damage": 5,
+      "description": "Deal 20 damage.\nNext turn, draw 2 additional cards."
+    }
+  },
+  {
+    "id": "PREPARED",
+    "name": "Prepared",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 0,
+    "target": "none",
+    "description": "Draw 1 card.\nDiscard 1 card.",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Draw 2 cards.\nDiscard 2 cards."
+    }
+  },
+  {
+    "id": "PRIDE",
+    "name": "Pride",
+    "character": "curse",
+    "type": "curse",
+    "rarity": "special",
+    "cost": 1,
+    "target": "self",
+    "description": "Innate.\nAt the end of your turn, put a copy of this card on top of your draw pile. Exhaust.",
+    "exhaust": true,
+    "innate": true
+  },
+  {
+    "id": "PROSTRATE",
+    "name": "Prostrate",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 0,
+    "target": "self",
+    "description": "Gain 2 Mantra.\nGain 4 Block.",
+    "block": 4,
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Gain 3 Mantra.\nGain 4 Block."
+    }
+  },
+  {
+    "id": "PROTECT",
+    "name": "Protect",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 2,
+    "target": "self",
+    "description": "Retain.\nGain 12 Block.",
+    "block": 12,
+    "retain": true,
+    "upgrade": {
+      "block": 4,
+      "description": "Retain.\nGain 16 Block."
+    }
+  },
+  {
+    "id": "PUMMEL",
+    "name": "Pummel",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 2 damage 4 times.\nExhaust.",
+    "damage": 2,
+    "magic_number": 4,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Deal 2 damage 5 times.\nExhaust."
+    }
+  },
+  {
+    "id": "PURITY",
+    "name": "Purity",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "none",
+    "description": "Exhaust up to 3 cards in your hand.\nExhaust.",
+    "magic_number": 3,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "Exhaust up to 5 cards in your hand.\nExhaust."
+    }
+  },
+  {
+    "id": "QUICK_SLASH",
+    "name": "Quick Slash",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 8 damage.\nDraw 1 card.",
+    "damage": 8,
+    "upgrade": {
+      "damage": 4,
+      "description": "Deal 12 damage.\nDraw 1 card."
+    }
+  },
+  {
+    "id": "RAGE",
+    "name": "Rage",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "description": "Whenever you play an Attack this turn, gain 3 Block.",
+    "magic_number": 3,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "Whenever you play an Attack this turn, gain 5 Block."
+    }
+  },
+  {
+    "id": "RAGNAROK",
+    "name": "Ragnarok",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "all_enemies",
+    "description": "Deal 5 damage to a random enemy 5 times.",
+    "damage": 5,
+    "magic_number": 5,
+    "hit_count": 5,
+    "upgrade": {
+      "damage": 1,
+      "magic_number": 1,
+      "description": "Deal 6 damage to a random enemy 6 times."
+    }
+  },
+  {
+    "id": "RAINBOW",
+    "name": "Rainbow",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "description": "Channel 1 Lightning.\nChannel 1 Frost.\nChannel 1 Dark.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "description": "Channel 1 Lightning.\nChannel 1 Frost.\nChannel 1 Dark."
+    }
+  },
+  {
+    "id": "RAMPAGE",
+    "name": "Rampage",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 8 damage.\nIncrease this card's damage by 5 this combat.",
+    "damage": 8,
+    "magic_number": 5,
+    "upgrade": {
+      "magic_number": 3,
+      "description": "Deal 8 damage.\nIncrease this card's damage by 8 this combat."
+    }
+  },
+  {
+    "id": "REACHHEAVEN",
+    "name": "Reach Heaven",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Deal 10 damage.\nShuffle a\nThrough Violence into your draw pile.",
+    "damage": 10,
+    "upgrade": {
+      "damage": 5,
+      "description": "Deal 15 damage.\nShuffle a\nThrough Violence into your draw pile."
+    }
+  },
+  {
+    "id": "REAPER",
+    "name": "Reaper",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "all_enemies",
+    "description": "Deal 4 damage to ALL enemies. Heal HP equal to unblocked damage.\nExhaust.",
+    "damage": 4,
+    "exhaust": true,
+    "tags": [
+      "healing"
+    ],
+    "upgrade": {
+      "damage": 1,
+      "description": "Deal 5 damage to ALL enemies. Heal HP equal to unblocked damage.\nExhaust."
+    }
+  },
+  {
+    "id": "REBOOT",
+    "name": "Reboot",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "self",
+    "description": "Shuffle ALL your cards into your draw pile.\nDraw 4 cards.\nExhaust.",
+    "magic_number": 4,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "Shuffle ALL your cards into your draw pile.\nDraw 6 cards.\nExhaust."
+    }
+  },
+  {
+    "id": "REBOUND",
+    "name": "Rebound",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 9 damage.\nPut the next card you play this turn on top of your draw pile.",
+    "damage": 9,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 12 damage.\nPut the next card you play this turn on top of your draw pile."
+    }
+  },
+  {
+    "id": "RECKLESS_CHARGE",
+    "name": "Reckless Charge",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Deal 7 damage.\nShuffle a Dazed into your draw pile.",
+    "damage": 7,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 10 damage.\nShuffle a Dazed into your draw pile."
+    }
+  },
+  {
+    "id": "RECYCLE",
+    "name": "Recycle",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Exhaust a card.\nGain [B] equal to its cost.",
+    "upgrade": {
+      "cost": 0,
+      "description": "Exhaust a card.\nGain [B] equal to its cost."
+    }
+  },
+  {
+    "id": "REDO",
+    "name": "Recursion",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "Evoke your next Orb.\nChannel the Orb that was just Evoked.",
+    "upgrade": {
+      "cost": 0,
+      "description": "Evoke your next Orb.\nChannel the Orb that was just Evoked."
+    }
+  },
+  {
+    "id": "REFLEX",
+    "name": "Reflex",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": "unplayable",
+    "target": "none",
+    "description": "Unplayable.\nIf this card is discarded from your hand, draw 2 cards.",
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Unplayable.\nIf this card is discarded from your hand, draw 3 cards."
+    }
+  },
+  {
+    "id": "REGRET",
+    "name": "Regret",
+    "character": "curse",
+    "type": "curse",
+    "rarity": "curse",
+    "cost": "unplayable",
+    "target": "none",
+    "description": "Unplayable.\nAt the end of your turn, lose HP equal to the number of cards in your hand."
+  },
+  {
+    "id": "REINFORCED_BODY",
+    "name": "Reinforced Body",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": "x",
+    "target": "self",
+    "description": "Gain 7 Block X times.",
+    "block": 7,
+    "upgrade": {
+      "block": 2,
+      "description": "Gain 9 Block X times."
+    }
+  },
+  {
+    "id": "REPROGRAM",
+    "name": "Reprogram",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "none",
+    "description": "Lose 1 Focus.\nGain 1 Strength.\nGain 1 Dexterity.",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Lose 2 Focus.\nGain 2 Strength.\nGain 2 Dexterity."
+    }
+  },
+  {
+    "id": "RIDDLE_WITH_HOLES",
+    "name": "Riddle with Holes",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Deal 3 damage 5 times.",
+    "damage": 3,
+    "upgrade": {
+      "damage": 1,
+      "description": "Deal 4 damage 5 times."
+    }
+  },
+  {
+    "id": "RIP_AND_TEAR",
+    "name": "Rip and Tear",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "all_enemies",
+    "description": "Deal 7 damage to a random enemy twice.",
+    "damage": 7,
+    "magic_number": 2,
+    "hit_count": 2,
+    "upgrade": {
+      "damage": 2,
+      "description": "Deal 9 damage to a random enemy twice."
+    }
+  },
+  {
+    "id": "RITUALDAGGER",
+    "name": "Ritual Dagger",
+    "character": "colorless",
+    "type": "attack",
+    "rarity": "special",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 15 damage.\nIf Fatal, permanently increase this card's damage by 3.\nExhaust.",
+    "damage": 15,
+    "magic_number": 3,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "Deal 15 damage.\nIf Fatal, permanently increase this card's damage by 5.\nExhaust."
+    }
+  },
+  {
+    "id": "RUPTURE",
+    "name": "Rupture",
+    "character": "ironclad",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Whenever you lose HP from a card,\ngain 1 Strength.",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Whenever you lose HP from a card,\ngain 2 Strength."
+    }
+  },
+  {
+    "id": "SADISTIC_NATURE",
+    "name": "Sadistic Nature",
+    "character": "colorless",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "self",
+    "description": "Whenever you apply a debuff to an enemy, they take 5 damage.",
+    "magic_number": 5,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "Whenever you apply a debuff to an enemy, they take 7 damage."
+    }
+  },
+  {
+    "id": "SAFETY",
+    "name": "Safety",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "special",
+    "cost": 1,
+    "target": "self",
+    "description": "Retain.\nGain 12 Block.\nExhaust.",
+    "block": 12,
+    "exhaust": true,
+    "retain": true,
+    "upgrade": {
+      "block": 4,
+      "description": "Retain.\nGain 16 Block.\nExhaust."
+    }
+  },
+  {
+    "id": "SANCTITY",
+    "name": "Sanctity",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 6 Block.\nIf the last card played this combat was a Skill, draw 2 cards.",
+    "block": 6,
+    "magic_number": 2,
+    "upgrade": {
+      "block": 3,
+      "description": "Gain 9 Block.\nIf the last card played this combat was a Skill, draw 2 cards."
+    }
+  },
+  {
+    "id": "SANDSOFTIME",
+    "name": "Sands of Time",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 4,
+    "target": "enemy",
+    "description": "Retain.\nDeal 20 damage.\nWhen Retained, lower its cost by 1 this combat.",
+    "damage": 20,
+    "retain": true,
+    "upgrade": {
+      "damage": 6,
+      "description": "Retain.\nDeal 26 damage.\nWhen Retained, lower its cost by 1 this combat."
+    }
+  },
+  {
+    "id": "SASHWHIP",
+    "name": "Sash Whip",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 8 damage.\nIf the last card played this combat was an Attack, apply 1 Weak.",
+    "damage": 8,
+    "magic_number": 1,
+    "upgrade": {
+      "damage": 2,
+      "magic_number": 1,
+      "description": "Deal 10 damage.\nIf the last card played this combat was an Attack, apply 2 Weak."
+    }
+  },
+  {
+    "id": "SCRAPE",
+    "name": "Scrape",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 7 damage.\nDraw 4 cards.\nDiscard all cards drawn this way that do not cost 0.",
+    "damage": 7,
+    "magic_number": 4,
+    "upgrade": {
+      "damage": 3,
+      "magic_number": 1,
+      "description": "Deal 10 damage.\nDraw 5 cards.\nDiscard all cards drawn this way that do not cost 0."
+    }
+  },
+  {
+    "id": "SCRAWL",
+    "name": "Scrawl",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "none",
+    "description": "Draw cards until your hand is full.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "cost": 0,
+      "description": "Draw cards until your hand is full.\nExhaust."
+    }
+  },
+  {
+    "id": "SEARING_BLOW",
+    "name": "Searing Blow",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Deal 12 damage.\nCan be Upgraded any number of times.",
+    "damage": 12,
+    "upgrade": {
+      "damage": 4,
+      "description": "Deal 16 damage.\nCan be Upgraded any number of times."
+    }
+  },
+  {
+    "id": "SECOND_WIND",
+    "name": "Second Wind",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Exhaust all non-Attack cards in your hand. Gain 5 Block for each card Exhausted.",
+    "block": 5,
+    "upgrade": {
+      "block": 2,
+      "description": "Exhaust all non-Attack cards in your hand. Gain 7 Block for each card Exhausted."
+    }
+  },
+  {
+    "id": "SECRET_TECHNIQUE",
+    "name": "Secret Technique",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "none",
+    "description": "Put a Skill from your draw pile into your hand.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "description": "Put a Skill from your draw pile into your hand."
+    }
+  },
+  {
+    "id": "SECRET_WEAPON",
+    "name": "Secret Weapon",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "none",
+    "description": "Put an Attack from your draw pile into your hand.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "description": "Put an Attack from your draw pile into your hand."
+    }
+  },
+  {
+    "id": "SEEING_RED",
+    "name": "Seeing Red",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "none",
+    "description": "Gain [R] [R].\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "cost": 0,
+      "description": "Gain [R] [R].\nExhaust."
+    }
+  },
+  {
+    "id": "SEEK",
+    "name": "Seek",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "none",
+    "description": "Put 1 card from your draw pile into your hand.\nExhaust.",
+    "magic_number": 1,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Put 2 cards from your draw pile into your hand.\nExhaust."
+    }
+  },
+  {
+    "id": "SELF_REPAIR",
+    "name": "Self Repair",
+    "character": "defect",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "At the end of combat, heal 7 HP.",
+    "magic_number": 7,
+    "tags": [
+      "healing"
+    ],
+    "upgrade": {
+      "magic_number": 3,
+      "description": "At the end of combat, heal 10 HP."
+    }
+  },
+  {
+    "id": "SENTINEL",
+    "name": "Sentinel",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 5 Block.\nIf this card is Exhausted,\ngain [R] [R].",
+    "block": 5,
+    "upgrade": {
+      "block": 3,
+      "description": "Gain 8 Block.\nIf this card is Exhausted,\ngain [R] [R] [R]."
+    }
+  },
+  {
+    "id": "SETUP",
+    "name": "Setup",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "none",
+    "description": "Put a card from your hand on top of your draw pile.\nIt costs 0 until played.",
+    "upgrade": {
+      "cost": 0,
+      "description": "Put a card from your hand on top of your draw pile.\nIt costs 0 until played."
+    }
+  },
+  {
+    "id": "SEVER_SOUL",
+    "name": "Sever Soul",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Exhaust all non-Attack cards in your hand.\nDeal 16 damage.",
+    "damage": 16,
+    "upgrade": {
+      "damage": 6,
+      "description": "Exhaust all non-Attack cards in your hand.\nDeal 22 damage."
+    }
+  },
+  {
+    "id": "SHAME",
+    "name": "Shame",
+    "character": "curse",
+    "type": "curse",
+    "rarity": "curse",
+    "cost": "unplayable",
+    "target": "none",
+    "description": "Unplayable.\nAt the end of your turn, gain 1 Frail."
+  },
+  {
+    "id": "SHIV",
+    "name": "Shiv",
+    "character": "colorless",
+    "type": "attack",
+    "rarity": "special",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Deal 4 damage.\nExhaust.",
+    "damage": 4,
+    "exhaust": true,
+    "upgrade": {
+      "damage": 2,
+      "description": "Deal 6 damage.\nExhaust."
+    }
+  },
+  {
+    "id": "SHOCKWAVE",
+    "name": "Shockwave",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "all_enemies",
+    "description": "Apply 3 Weak and Vulnerable to ALL enemies.\nExhaust.",
+    "magic_number": 3,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 2,
+      "description": "Apply 5 Weak and Vulnerable to ALL enemies.\nExhaust."
+    }
+  },
+  {
+    "id": "SHRUG_IT_OFF",
+    "name": "Shrug It Off",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 8 Block.\nDraw 1 card.",
+    "block": 8,
+    "upgrade": {
+      "block": 3,
+      "description": "Gain 11 Block.\nDraw 1 card."
+    }
+  },
+  {
+    "id": "SIGNATUREMOVE",
+    "name": "Signature Move",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Can only be played if this is the only Attack in your hand.\nDeal 30 damage.",
+    "damage": 30,
+    "upgrade": {
+      "damage": 10,
+      "description": "Can only be played if this is the only Attack in your hand.\nDeal 40 damage."
+    }
+  },
+  {
+    "id": "SKEWER",
+    "name": "Skewer",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": "x",
+    "target": "enemy",
+    "description": "Deal 7 damage X times.",
+    "damage": 7,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 10 damage X times."
+    }
+  },
+  {
+    "id": "SKIM",
+    "name": "Skim",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "none",
+    "description": "Draw 3 cards.",
+    "magic_number": 3,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Draw 4 cards."
+    }
+  },
+  {
+    "id": "SLICE",
+    "name": "Slice",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Deal 6 damage.",
+    "damage": 6,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 9 damage."
+    }
+  },
+  {
+    "id": "SLIMED",
+    "name": "Slimed",
+    "character": "colorless",
+    "type": "status",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "Exhaust.",
+    "exhaust": true
+  },
+  {
+    "id": "SMITE",
+    "name": "Smite",
+    "character": "colorless",
+    "type": "attack",
+    "rarity": "special",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Retain.\nDeal 12 damage.\nExhaust.",
+    "damage": 12,
+    "exhaust": true,
+    "retain": true,
+    "upgrade": {
+      "damage": 4,
+      "description": "Retain.\nDeal 16 damage.\nExhaust."
+    }
+  },
+  {
+    "id": "SPIRITSHIELD",
+    "name": "Spirit Shield",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "description": "Gain 3 Block for each card in your hand.",
+    "magic_number": 3,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Gain 4 Block for each card in your hand."
+    }
+  },
+  {
+    "id": "SPOT_WEAKNESS",
+    "name": "Spot Weakness",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self_and_enemy",
+    "description": "If the enemy intends to attack, gain 3 Strength.",
+    "magic_number": 3,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "If the enemy intends to attack, gain 4 Strength."
+    }
+  },
+  {
+    "id": "STACK",
+    "name": "Stack",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain Block equal to the number of cards in your discard pile.",
+    "block": 0,
+    "upgrade": {
+      "block": 3,
+      "description": "Gain Block equal to the number of cards in your discard pile +3."
+    }
+  },
+  {
+    "id": "STATIC_DISCHARGE",
+    "name": "Static Discharge",
+    "character": "defect",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Whenever you receive unblocked attack damage, Channel 1 Lightning.",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Whenever you receive unblocked attack damage, Channel 2 Lightning."
+    }
+  },
+  {
+    "id": "STEAM",
+    "name": "Steam Barrier",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 0,
+    "target": "self",
+    "description": "Gain 6 Block. Decrease this card's Block by 1 this combat.",
+    "block": 6,
+    "upgrade": {
+      "block": 2,
+      "description": "Gain 8 Block. Decrease this card's Block by 1 this combat."
+    }
+  },
+  {
+    "id": "STEAM_POWER",
+    "name": "Overclock",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "description": "Draw 2 cards.\nAdd a Burn into your discard pile.",
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Draw 3 cards.\nAdd a Burn into your discard pile."
+    }
+  },
+  {
+    "id": "STORM",
+    "name": "Storm",
+    "character": "defect",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Whenever you play a Power card, Channel 1 Lightning.",
+    "magic_number": 1,
+    "innate": true,
+    "upgrade": {
+      "description": "Innate.\nWhenever you play a Power card, Channel 1 Lightning."
+    }
+  },
+  {
+    "id": "STORM_OF_STEEL",
+    "name": "Storm of Steel",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "none",
+    "description": "Discard your hand.\nAdd 1 Shiv into your hand for each card discarded.",
+    "upgrade": {
+      "description": "Discard your hand.\nAdd 1 Shiv+ into your hand for each card discarded."
+    }
+  },
+  {
+    "id": "STREAMLINE",
+    "name": "Streamline",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Deal 15 damage.\nReduce this card's cost by 1 this combat.",
+    "damage": 15,
+    "magic_number": 1,
+    "upgrade": {
+      "damage": 5,
+      "description": "Deal 20 damage.\nReduce this card's cost by 1 this combat."
+    }
+  },
+  {
+    "id": "STRIKE_B",
+    "name": "Strike",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 6 damage.",
+    "damage": 6,
+    "tags": [
+      "starter_strike",
+      "strike"
+    ],
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 9 damage."
+    }
+  },
+  {
+    "id": "STRIKE_G",
+    "name": "Strike",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 6 damage.",
+    "damage": 6,
+    "tags": [
+      "starter_strike",
+      "strike"
+    ],
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 9 damage."
+    }
+  },
+  {
+    "id": "STRIKE_P",
+    "name": "Strike",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 6 damage.",
+    "damage": 6,
+    "tags": [
+      "starter_strike",
+      "strike"
+    ],
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 9 damage."
+    }
+  },
+  {
+    "id": "STRIKE_R",
+    "name": "Strike",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 6 damage.",
+    "damage": 6,
+    "tags": [
+      "starter_strike",
+      "strike"
+    ],
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 9 damage."
+    }
+  },
+  {
+    "id": "STUDY",
+    "name": "Study",
+    "character": "watcher",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "description": "At the end of your turn, shuffle an Insight into your draw pile.",
+    "magic_number": 1,
+    "upgrade": {
+      "cost": 1,
+      "description": "At the end of your turn, shuffle an Insight into your draw pile."
+    }
+  },
+  {
+    "id": "SUCKER_PUNCH",
+    "name": "Sucker Punch",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 7 damage.\nApply 1 Weak.",
+    "damage": 7,
+    "magic_number": 1,
+    "upgrade": {
+      "damage": 2,
+      "magic_number": 1,
+      "description": "Deal 9 damage.\nApply 2 Weak."
+    }
+  },
+  {
+    "id": "SUNDER",
+    "name": "Sunder",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 3,
+    "target": "enemy",
+    "description": "Deal 24 damage.\nIf this kills an enemy, gain [B] [B] [B].",
+    "damage": 24,
+    "upgrade": {
+      "damage": 8,
+      "description": "Deal 32 damage.\nIf this kills an enemy, gain [B] [B] [B]."
+    }
+  },
+  {
+    "id": "SURVIVOR",
+    "name": "Survivor",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 8 Block.\nDiscard 1 card.",
+    "block": 8,
+    "upgrade": {
+      "block": 3,
+      "description": "Gain 11 Block.\nDiscard 1 card."
+    }
+  },
+  {
+    "id": "SWEEPING_BEAM",
+    "name": "Sweeping Beam",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "all_enemies",
+    "description": "Deal 6 damage to ALL enemies.\nDraw 1 card.",
+    "damage": 6,
+    "magic_number": 1,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 9 damage to ALL enemies.\nDraw 1 card."
+    }
+  },
+  {
+    "id": "SWIFT_STRIKE",
+    "name": "Swift Strike",
+    "character": "colorless",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Deal 7 damage.",
+    "damage": 7,
+    "tags": [
+      "strike"
+    ],
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 10 damage."
+    }
+  },
+  {
+    "id": "SWIVEL",
+    "name": "Swivel",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "description": "Gain 8 Block.\nThe next Attack you play costs 0.",
+    "block": 8,
+    "upgrade": {
+      "block": 3,
+      "description": "Gain 11 Block.\nThe next Attack you play costs 0."
+    }
+  },
+  {
+    "id": "SWORD_BOOMERANG",
+    "name": "Sword Boomerang",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "all_enemies",
+    "description": "Deal 3 damage to a random enemy 3 times.",
+    "damage": 3,
+    "magic_number": 3,
+    "hit_count": 3,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Deal 3 damage to a random enemy 4 times."
+    }
+  },
+  {
+    "id": "TACTICIAN",
+    "name": "Tactician",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": "unplayable",
+    "target": "none",
+    "description": "Unplayable.\nIf this card is discarded from your hand, gain [G].",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Unplayable.\nIf this card is discarded from your hand, gain [G] [G]."
+    }
+  },
+  {
+    "id": "TALKTOTHEHAND",
+    "name": "Talk to the Hand",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 5 damage.\nWhenever you attack this enemy, gain 2 Block.\nExhaust.",
+    "damage": 5,
+    "magic_number": 2,
+    "exhaust": true,
+    "upgrade": {
+      "damage": 2,
+      "magic_number": 1,
+      "description": "Deal 7 damage.\nWhenever you attack this enemy, gain 3 Block.\nExhaust."
+    }
+  },
+  {
+    "id": "TANTRUM",
+    "name": "Tantrum",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 3 damage\n3 times.\nEnter Wrath.\nShuffle this card into your draw pile.",
+    "damage": 3,
+    "magic_number": 3,
+    "hit_count": 3,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Deal 3 damage\n4 times.\nEnter Wrath.\nShuffle this card into your draw pile."
+    }
+  },
+  {
+    "id": "TEMPEST",
+    "name": "Tempest",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": "x",
+    "target": "self",
+    "description": "Channel X Lightning.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "description": "Channel X+1 Lightning.\nExhaust."
+    }
+  },
+  {
+    "id": "TERROR",
+    "name": "Terror",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Apply 99 Vulnerable.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "cost": 0,
+      "description": "Apply 99 Vulnerable.\nExhaust."
+    }
+  },
+  {
+    "id": "THE_BOMB",
+    "name": "The Bomb",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "description": "At the end of 3 turns, deal 40 damage to ALL enemies.",
+    "magic_number": 40,
+    "upgrade": {
+      "magic_number": 10,
+      "description": "At the end of 3 turns, deal 50 damage to ALL enemies."
+    }
+  },
+  {
+    "id": "THINKING_AHEAD",
+    "name": "Thinking Ahead",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "none",
+    "description": "Draw 2 cards.\nPut a card from your hand on top of your draw pile.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "description": "Draw 2 cards.\nPut a card from your hand on top of your draw pile."
+    }
+  },
+  {
+    "id": "THIRDEYE",
+    "name": "Third Eye",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 7 Block.\nScry 3.",
+    "block": 7,
+    "magic_number": 3,
+    "upgrade": {
+      "block": 2,
+      "magic_number": 2,
+      "description": "Gain 9 Block.\nScry 5."
+    }
+  },
+  {
+    "id": "THROUGH_VIOLENCE",
+    "name": "Through Violence",
+    "character": "colorless",
+    "type": "attack",
+    "rarity": "special",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Retain.\nDeal 20 damage.\nExhaust.",
+    "damage": 20,
+    "exhaust": true,
+    "retain": true,
+    "upgrade": {
+      "damage": 10,
+      "description": "Retain.\nDeal 30 damage.\nExhaust."
+    }
+  },
+  {
+    "id": "THUNDERCLAP",
+    "name": "Thunderclap",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "all_enemies",
+    "description": "Deal 4 damage and apply 1 Vulnerable to ALL enemies.",
+    "damage": 4,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 7 damage and apply 1 Vulnerable to ALL enemies."
+    }
+  },
+  {
+    "id": "THUNDER_STRIKE",
+    "name": "Thunder Strike",
+    "character": "defect",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "all_enemies",
+    "description": "Deal 7 damage to a random enemy for each Lightning Channeled this combat.",
+    "damage": 7,
+    "magic_number": 0,
+    "tags": [
+      "strike"
+    ],
+    "upgrade": {
+      "damage": 2,
+      "description": "Deal 9 damage to a random enemy for each Lightning Channeled this combat."
+    }
+  },
+  {
+    "id": "TOOLS_OF_THE_TRADE",
+    "name": "Tools of the Trade",
+    "character": "silent",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "description": "At the start of your turn, draw 1 card and discard 1 card.",
+    "upgrade": {
+      "cost": 0,
+      "description": "At the start of your turn, draw 1 card and discard 1 card."
+    }
+  },
+  {
+    "id": "TRANSMUTATION",
+    "name": "Transmutation",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": "x",
+    "target": "self",
+    "description": "Add X random Colorless cards into your hand. They cost 0 this turn.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "description": "Add X random Upgraded Colorless cards into your hand. They cost 0 this turn.\nExhaust."
+    }
+  },
+  {
+    "id": "TRIP",
+    "name": "Trip",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Apply 2 Vulnerable.",
+    "magic_number": 2,
+    "upgrade": {
+      "description": "Apply 2 Vulnerable to ALL enemies."
+    }
+  },
+  {
+    "id": "TRUE_GRIT",
+    "name": "True Grit",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "Gain 7 Block.\nExhaust 1 card at random.",
+    "block": 7,
+    "upgrade": {
+      "block": 2,
+      "description": "Gain 9 Block.\nExhaust 1 card."
+    }
+  },
+  {
+    "id": "TURBO",
+    "name": "TURBO",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 0,
+    "target": "self",
+    "description": "Gain [B] [B].\nAdd a Void into your discard pile.",
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Gain [B] [B] [B].\nAdd a Void into your discard pile."
+    }
+  },
+  {
+    "id": "TWIN_STRIKE",
+    "name": "Twin Strike",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 5 damage twice.",
+    "damage": 5,
+    "tags": [
+      "strike"
+    ],
+    "upgrade": {
+      "damage": 2,
+      "description": "Deal 7 damage twice."
+    }
+  },
+  {
+    "id": "UNDERHANDED_STRIKE",
+    "name": "Sneaky Strike",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Deal 12 damage.\nIf you have discarded a card this turn,\ngain [G] [G].",
+    "damage": 12,
+    "tags": [
+      "strike"
+    ],
+    "upgrade": {
+      "damage": 4,
+      "description": "Deal 16 damage.\nIf you have discarded a card this turn,\ngain [G] [G]."
+    }
+  },
+  {
+    "id": "UNDO",
+    "name": "Equilibrium",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "description": "Gain 13 Block.\nRetain your hand this turn.",
+    "block": 13,
+    "magic_number": 1,
+    "upgrade": {
+      "block": 3,
+      "description": "Gain 16 Block.\nRetain your hand this turn."
+    }
+  },
+  {
+    "id": "UNLOAD",
+    "name": "Unload",
+    "character": "silent",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 14 damage.\nDiscard all non-Attack cards in your hand.",
+    "damage": 14,
+    "upgrade": {
+      "damage": 4,
+      "description": "Deal 18 damage.\nDiscard all non-Attack cards in your hand."
+    }
+  },
+  {
+    "id": "UPPERCUT",
+    "name": "Uppercut",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Deal 13 damage.\nApply 1 Weak.\nApply 1 Vulnerable.",
+    "damage": 13,
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Deal 13 damage.\nApply 2 Weak.\nApply 2 Vulnerable."
+    }
+  },
+  {
+    "id": "VAULT",
+    "name": "Vault",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "all",
+    "description": "Take an extra turn after this one.\nEnd your turn.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "cost": 2,
+      "description": "Take an extra turn after this one.\nEnd your turn.\nExhaust."
+    }
+  },
+  {
+    "id": "VENGEANCE",
+    "name": "Simmering Fury",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "none",
+    "description": "At the start of your next turn, enter Wrath and draw 2 cards.",
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "At the start of your next turn, enter Wrath and draw 3 cards."
+    }
+  },
+  {
+    "id": "VENOMOLOGY",
+    "name": "Alchemize",
+    "character": "silent",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "description": "Obtain a random potion.\nExhaust.",
+    "exhaust": true,
+    "tags": [
+      "healing"
+    ],
+    "upgrade": {
+      "cost": 0,
+      "description": "Obtain a random potion.\nExhaust."
+    }
+  },
+  {
+    "id": "VIGILANCE",
+    "name": "Vigilance",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "basic",
+    "cost": 2,
+    "target": "self",
+    "description": "Gain 8 Block.\nEnter Calm.",
+    "block": 8,
+    "upgrade": {
+      "block": 4,
+      "description": "Gain 12 Block.\nEnter Calm."
+    }
+  },
+  {
+    "id": "VIOLENCE",
+    "name": "Violence",
+    "character": "colorless",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "none",
+    "description": "Put 3 random Attacks from your draw pile into your hand.\nExhaust.",
+    "magic_number": 3,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Put 4 random Attacks from your draw pile into your hand.\nExhaust."
+    }
+  },
+  {
+    "id": "VOID",
+    "name": "Void",
+    "character": "colorless",
+    "type": "status",
+    "rarity": "common",
+    "cost": "unplayable",
+    "target": "none",
+    "description": "Unplayable.\nEthereal.\nWhenever this card is drawn, lose 1 Energy.",
+    "ethereal": true
+  },
+  {
+    "id": "WALLOP",
+    "name": "Wallop",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Deal 9 damage.\nGain Block equal to unblocked damage dealt.",
+    "damage": 9,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 12 damage.\nGain Block equal to unblocked damage dealt."
+    }
+  },
+  {
+    "id": "WARCRY",
+    "name": "Warcry",
+    "character": "ironclad",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 0,
+    "target": "self",
+    "description": "Draw 1 card.\nPut a card from your hand onto the top of your draw pile.\nExhaust.",
+    "magic_number": 1,
+    "exhaust": true,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Draw 2 cards.\nPut a card from your hand onto the top of your draw pile.\nExhaust."
+    }
+  },
+  {
+    "id": "WAVEOFTHEHAND",
+    "name": "Wave of the Hand",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Whenever you gain Block this turn, apply 1 Weak to ALL enemies.",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Whenever you gain Block this turn, apply 2 Weak to ALL enemies."
+    }
+  },
+  {
+    "id": "WEAVE",
+    "name": "Weave",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "enemy",
+    "description": "Deal 4 damage.\nWhenever you Scry, return this from the discard pile to your Hand.",
+    "damage": 4,
+    "upgrade": {
+      "damage": 2,
+      "description": "Deal 6 damage.\nWhenever you Scry, return this from the discard pile to your Hand."
+    }
+  },
+  {
+    "id": "WELL_LAID_PLANS",
+    "name": "Well-Laid Plans",
+    "character": "silent",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "none",
+    "description": "At the end of your turn, Retain up to 1 card.",
+    "magic_number": 1,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "At the end of your turn, Retain up to 2 cards."
+    }
+  },
+  {
+    "id": "WHEELKICK",
+    "name": "Wheel Kick",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Deal 15 damage.\nDraw 2 cards.",
+    "damage": 15,
+    "magic_number": 2,
+    "upgrade": {
+      "damage": 5,
+      "description": "Deal 20 damage.\nDraw 2 cards."
+    }
+  },
+  {
+    "id": "WHIRLWIND",
+    "name": "Whirlwind",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": "x",
+    "target": "all_enemies",
+    "description": "Deal 5 damage to ALL enemies X times.",
+    "damage": 5,
+    "upgrade": {
+      "damage": 3,
+      "description": "Deal 8 damage to ALL enemies X times."
+    }
+  },
+  {
+    "id": "WHITE_NOISE",
+    "name": "White Noise",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "none",
+    "description": "Add a random Power card into your hand.\nIt costs 0 this turn.\nExhaust.",
+    "exhaust": true,
+    "upgrade": {
+      "cost": 0,
+      "description": "Add a random Power card into your hand.\nIt costs 0 this turn.\nExhaust."
+    }
+  },
+  {
+    "id": "WILD_STRIKE",
+    "name": "Wild Strike",
+    "character": "ironclad",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "Deal 12 damage.\nShuffle a Wound into your draw pile.",
+    "damage": 12,
+    "tags": [
+      "strike"
+    ],
+    "upgrade": {
+      "damage": 5,
+      "description": "Deal 17 damage.\nShuffle a Wound into your draw pile."
+    }
+  },
+  {
+    "id": "WINDMILLSTRIKE",
+    "name": "Windmill Strike",
+    "character": "watcher",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "enemy",
+    "description": "Retain.\nDeal 7 damage.\nWhen Retained, increase its damage by 4 this combat.",
+    "damage": 7,
+    "magic_number": 4,
+    "retain": true,
+    "tags": [
+      "strike"
+    ],
+    "upgrade": {
+      "damage": 3,
+      "magic_number": 1,
+      "description": "Retain.\nDeal 10 damage.\nWhen Retained, increase its damage by 5 this combat."
+    }
+  },
+  {
+    "id": "WIREHEADING",
+    "name": "Foresight",
+    "character": "watcher",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "none",
+    "description": "At the start of your turn, Scry 3.",
+    "magic_number": 3,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "At the start of your turn, Scry 4."
+    }
+  },
+  {
+    "id": "WISH",
+    "name": "Wish",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "none",
+    "description": "Choose one:\nGain 6 Plated Armor, 3 Strength, or 25 Gold.\nExhaust.",
+    "damage": 3,
+    "block": 6,
+    "magic_number": 25,
+    "exhaust": true,
+    "tags": [
+      "healing"
+    ],
+    "upgrade": {
+      "damage": 1,
+      "block": 2,
+      "magic_number": 5,
+      "description": "Choose one:\nGain 8 Plated Armor, 4 Strength, or 30 Gold.\nExhaust."
+    }
+  },
+  {
+    "id": "WORSHIP",
+    "name": "Worship",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "description": "Gain 5 Mantra.",
+    "magic_number": 5,
+    "retain": true,
+    "upgrade": {
+      "description": "Retain.\nGain 5 Mantra."
+    }
+  },
+  {
+    "id": "WOUND",
+    "name": "Wound",
+    "character": "colorless",
+    "type": "status",
+    "rarity": "common",
+    "cost": "unplayable",
+    "target": "none",
+    "description": "Unplayable."
+  },
+  {
+    "id": "WRAITH_FORM_V2",
+    "name": "Wraith Form",
+    "character": "silent",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "description": "Gain 2 Intangible.\nAt the end of your turn, lose 1 Dexterity.",
+    "magic_number": 2,
+    "upgrade": {
+      "magic_number": 1,
+      "description": "Gain 3 Intangible.\nAt the end of your turn, lose 1 Dexterity."
+    }
+  },
+  {
+    "id": "WREATHOFFLAME",
+    "name": "Wreath of Flame",
+    "character": "watcher",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "Your next Attack deals 5 additional damage.",
+    "magic_number": 5,
+    "upgrade": {
+      "magic_number": 3,
+      "description": "Your next Attack deals 8 additional damage."
+    }
+  },
+  {
+    "id": "WRITHE",
+    "name": "Writhe",
+    "character": "curse",
+    "type": "curse",
+    "rarity": "curse",
+    "cost": "unplayable",
+    "target": "none",
+    "description": "Unplayable.\nInnate.",
+    "innate": true
+  },
+  {
+    "id": "ZAP",
+    "name": "Zap",
+    "character": "defect",
+    "type": "skill",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "self",
+    "description": "Channel 1 Lightning.",
+    "magic_number": 1,
+    "hit_count": 1,
+    "upgrade": {
+      "cost": 0,
+      "description": "Channel 1 Lightning."
+    }
+  }
+]
