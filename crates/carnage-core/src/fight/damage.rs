@@ -119,8 +119,13 @@ impl Fight {
         let who = Who::Guest(guest);
         let mut food = food + i32::from(self.has(T::BigLadle));
         let own = &self.guests[guest];
-        if own.appetite == 0 || own.body.has(S::ShutTight) {
+        if own.body.has(S::ShutTight) {
             self.tell(Event::NoEffect(who));
+            return;
+        }
+        if own.appetite == 0 {
+            // Who does not eat gets it in the face.
+            self.splash(who, (food + 1) / 2);
             return;
         }
         if done && own.body.has(S::FineTaste) {
