@@ -1,4 +1,4 @@
-# Spire Forge
+# Card library
 
 A Rust web app that recreates the Slay the Spire card library. It has all 367 cards, all 180 relics and the four starting characters, drawn in the game's card and relic formats. This is the base copy. Custom cards and relics come next.
 
@@ -7,13 +7,13 @@ The server is [axum](https://github.com/tokio-rs/axum) with [maud](https://maud.
 ## Run
 
 ```sh
-cargo run
+cargo run --package spire-library
 ```
 
 Open <http://127.0.0.1:3000>. To listen on another address, set `SPIRE_ADDR`:
 
 ```sh
-SPIRE_ADDR=0.0.0.0:8080 cargo run --release
+SPIRE_ADDR=0.0.0.0:8080 cargo run --release --package spire-library
 ```
 
 The binary embeds `data/` and `static/` at build time. A release build is one self-contained file.
@@ -55,13 +55,13 @@ All list endpoints accept the same query parameters as the HTML pages.
 
 ## Data
 
-The JSON files in `data/` hold all game content. To customize a card or relic, edit the file and restart `cargo run`. On startup, the server checks the data and stops with a message that names the file and the problem. It checks for:
+The JSON files in `data/` hold all game content. To customize a card or relic, edit the file and start the server again. On startup, the server checks the data and stops with a message that names the file and the problem. It checks for:
 
 - malformed JSON, and misspelled or unknown fields,
 - duplicate card or relic ids,
 - starting decks or starting relics that point to ids that do not exist.
 
-Run `cargo test` to make the same checks without starting the server.
+Run `cargo test --package spire-library` to make the same checks without starting the server.
 
 ### `data/cards.json`
 
