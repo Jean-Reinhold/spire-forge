@@ -74,10 +74,11 @@ impl Fight {
         let effects = self.serves(&dish);
         let target = self.aim(effects.iter().any(Do::aims), target)?;
         let done = state == State::Done;
-        let first = done && self.done == 0;
+        let first = done && self.score.done == 0;
         self.somebody_left = false;
         self.extra = 0;
-        self.done += i32::from(done);
+        self.score.done += i32::from(done);
+        self.score.burnt += i32::from(state == State::Burnt);
         self.tally.pilot |= done && self.has(T::PilotLight);
         let ctx = Ctx { card: Some(dish.card), target, done };
         dish.card.was_used();

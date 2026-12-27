@@ -147,6 +147,16 @@ pub struct Tally {
     pub pilot: bool,
 }
 
+/// Numbers for the last page of a run.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Score {
+    /// Dishes that were served done, and dishes that were served burnt.
+    pub done: i32,
+    pub burnt: i32,
+    /// Health that the cook lost.
+    pub lost: i32,
+}
+
 /// Whom a hit or a dish looks for.
 #[derive(Clone, Copy, Debug)]
 enum Aim {
@@ -246,8 +256,7 @@ pub struct Fight {
     pub tally: Tally,
     /// Dishes that went on the stove in this fight.
     dishes: i32,
-    /// Dishes that were served done.
-    done: i32,
+    pub score: Score,
     /// The Doggy Bag was used.
     bagged: bool,
     /// Bites that hurt.
@@ -302,7 +311,7 @@ impl Fight {
             turn: 0,
             tally: Tally::default(),
             dishes: 0,
-            done: 0,
+            score: Score::default(),
             bagged: false,
             bites: 0,
             extra: 0,
