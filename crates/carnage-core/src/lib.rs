@@ -5,4 +5,5 @@
 //! drive it through the same types.
 
 pub mod content;
+pub mod fight;
 pub mod rng;
