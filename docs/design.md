@@ -59,10 +59,13 @@ When its hunger is gone, it is full. Both ways it leaves, and the fight ends whe
 - Block stops damage. It does not stop food.
 - When a guest takes health from you, it was a bite, and its hunger goes down by the same amount.
 - A full guest leaves a tip.
-- Pots, knives and machines do not eat. You have to beat them.
+- Pots, knives and machines do not eat. Food that you throw at them still deals half as damage.
 
 The two bars do not add up, so half a beating and half a dinner win nothing. For every guest you
 decide which way is shorter.
+
+After 15 turns, the guests lose their patience and get angrier in every turn. No fight lasts
+forever.
 
 ## Seasoning
 

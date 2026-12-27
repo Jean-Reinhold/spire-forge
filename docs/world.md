@@ -112,7 +112,7 @@ gold.
 | --- | --- |
 | **Heat** | Cards cost Heat. A cook has 3 in every turn |
 | **Block** | Stops damage. Yours is gone when your next turn starts |
-| **Feed** | Takes hunger away. Block does not stop it |
+| **Feed** | Takes hunger away. Block does not stop it. Who does not eat takes half of it as damage |
 | **Edge** | Your next hit deals that much more damage. Every hit takes 1 Edge away |
 | **Anger** | Every hit deals that much more damage |
 | **Burning** | Loses that much health at the end of the turn. Then half of the fire goes out |
