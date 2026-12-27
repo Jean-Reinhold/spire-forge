@@ -98,7 +98,6 @@ statuses! {
     Candles "Candles" good "Hits once for every candle. Every hit that hurts puts one of {} out."
     Ferments "Ferments" good "Gets {} Anger at the end of its turn. 15 damage or 8 food in one turn let the pressure out."
     Collects "Collects" good "There are {} things in the pot. A hit of 10 or more knocks one out."
-    Frost "Frost" good "Your burners are cold as long as it is angry about the light."
     DoubleShot "Double Shot" good "Moves twice in every second turn."
     FineTaste "Fine Taste" good "A dish that is done counts double. Any other dish gives it {} Anger."
     Tiers "Tiers" good "It has {} tiers. When one falls, the next one wakes up."

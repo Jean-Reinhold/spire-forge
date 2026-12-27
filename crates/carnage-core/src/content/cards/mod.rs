@@ -82,8 +82,6 @@ pub enum Count {
     Finds,
     Layers,
     Plates,
-    /// Dishes on the stove.
-    Dishes,
 }
 
 /// A number in a rule.
@@ -134,13 +132,8 @@ impl Layer {
 pub enum Cond {
     HasEdge(i32),
     HasPlates(i32),
-    HasLayers(i32),
     /// This card made a guest leave.
     SomebodyLeft,
-    /// The first sign of the target is a hit.
-    TargetWillHit,
-    TargetHas(Status),
-    NothingOnStove,
 }
 
 /// One effect of a card.
@@ -181,8 +174,6 @@ pub enum Do {
     Take(Pile, N),
 
     // The stove
-    /// Everything on the stove is served to the target.
-    ServeAll,
     CookAll(N),
     FinishAll,
     Burner(N),
@@ -244,7 +235,7 @@ impl Do {
             | Self::DoubleBurning(to)
             | Self::Throw(to, ..)
             | Self::ThrowAll(to, _) => *to == To::Target,
-            Self::HitDeep(_) | Self::ServeAll | Self::Slice | Self::Cut | Self::CutAndKeep => true,
+            Self::HitDeep(_) | Self::Slice | Self::Cut | Self::CutAndKeep => true,
             Self::SpendEdge(inner)
             | Self::TossFor(_, inner)
             | Self::TossFinds(inner)
