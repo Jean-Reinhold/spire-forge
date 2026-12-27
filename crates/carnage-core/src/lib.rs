@@ -7,3 +7,5 @@
 pub mod content;
 pub mod fight;
 pub mod rng;
+pub mod run;
+pub mod text;
