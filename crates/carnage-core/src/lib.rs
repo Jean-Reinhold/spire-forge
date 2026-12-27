@@ -4,4 +4,5 @@
 //! and the same choices always give the same run. The browser, the bot and the tests all
 //! drive it through the same types.
 
+pub mod content;
 pub mod rng;
