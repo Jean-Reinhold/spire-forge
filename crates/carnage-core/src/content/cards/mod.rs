@@ -94,6 +94,15 @@ pub enum N {
     Plus(i32, i32, Count),
 }
 
+impl N {
+    /// What stands on the card: the first number.
+    pub fn printed(self) -> i32 {
+        match self {
+            Self::Is(value) | Self::Per(value, _) | Self::Plus(value, ..) => value,
+        }
+    }
+}
+
 /// A layer of the cake.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 pub enum Layer {

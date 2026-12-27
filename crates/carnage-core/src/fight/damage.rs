@@ -1,9 +1,10 @@
 //! Damage, food, Block and health.
 
+use crate::content::cards::Kind;
 use crate::content::status::Status as S;
 use crate::content::tools::ToolId as T;
 
-use super::{Aim, Event, Exit, Fight, Harm, SALT, Step, Who};
+use super::{Aim, Card, Event, Exit, Fight, Harm, SALT, Step, Who};
 
 /// So much damage or so much food in one turn lets the pressure out of somebody who ferments.
 const RELIEF: (i32, i32) = (15, 8);
@@ -12,6 +13,22 @@ const STUB: i32 = 25;
 
 impl Fight {
     // The cook hits
+
+    /// More damage for the first hit of an attack, from tools.
+    pub fn extra_of(&self, card: &Card) -> i32 {
+        if card.def().kind != Kind::Attack {
+            return 0;
+        }
+        let pan = if self.tally.attacks == 0 && self.has(T::CastIronPan) { 5 } else { 0 };
+        let magnet = if self.cost_of(card) == Some(0) && self.has(T::FridgeMagnet) { 3 } else { 0 };
+        pan + magnet
+    }
+
+    /// The damage of the next hit of the cook, no matter whom it reaches.
+    pub fn hit_now(&self, base: i32, edges: i32) -> i32 {
+        let damage = base + edges * self.body.amount(S::Edge) + self.body.amount(S::Anger);
+        if self.body.has(S::Limp) { damage / 2 } else { damage }
+    }
 
     /// The damage of one hit of the cook on a guest right now, before Block. `edges` says how
     /// often Edge counts.
@@ -282,6 +299,7 @@ impl Fight {
     fn cook_loses(&mut self, harm: Harm, through: i32, blocked: i32) -> i32 {
         let lost = through.clamp(0, self.body.health);
         self.body.health -= lost;
+        self.score.lost += lost;
         self.tell(Event::Struck { to: Who::Cook, harm, lost, blocked });
         if self.body.health == 0 && self.candle && self.uses(T::CandleStub) {
             self.candle = false;

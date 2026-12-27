@@ -68,6 +68,7 @@ impl Fight {
         let mut card = *self.hand.get(place).ok_or(Refusal::NoSuchThing)?;
         let cost = self.can_play(&card)?;
         let target = self.aim(self.aims(&card), target)?;
+        let extra = self.extra_of(&card);
         let def = card.def();
         self.hand.remove(place);
         self.heat -= cost;
@@ -75,16 +76,16 @@ impl Fight {
         if self.body.has(S::Tangled) {
             self.change(Who::Cook, S::Tangled, -1);
         }
-        self.extra = 0;
+        self.extra = extra;
         self.somebody_left = false;
         self.tally.cards += 1;
         self.tell(Event::Played { card, target });
         if def.kind == Kind::Attack {
-            if self.tally.attacks == 0 && self.uses(T::CastIronPan) {
-                self.extra += 5;
+            if self.tally.attacks == 0 {
+                self.uses(T::CastIronPan);
             }
-            if cost == 0 && self.uses(T::FridgeMagnet) {
-                self.extra += 3;
+            if cost == 0 {
+                self.uses(T::FridgeMagnet);
             }
             self.tally.attacks += 1;
         }
