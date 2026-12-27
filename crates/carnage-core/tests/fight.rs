@@ -12,7 +12,7 @@ use carnage_core::content::spices::Spice;
 use carnage_core::content::status::Status as S;
 use carnage_core::content::tools::ToolId as T;
 use carnage_core::fight::{
-    Act, DeckCard, Exit, Fight, HOLD, Mushrooms, Outcome, PILE, Refusal, SALT, Setup, TIP,
+    Act, DeckCard, Exit, Fight, HOLD, Mushrooms, Outcome, PATIENCE, PILE, Refusal, SALT, Setup, TIP,
 };
 use carnage_core::rng::Rng;
 
@@ -212,12 +212,22 @@ fn a_bite_makes_a_guest_less_hungry_and_block_prevents_both() {
 }
 
 #[test]
-fn pots_and_machines_do_not_eat() {
-    let mut fight = sit(CookId::Moss, &[C::PeaceOffering; 3], &[G::Cork]);
-    for _ in 0..3 {
-        play(&mut fight, C::PeaceOffering);
+fn food_for_somebody_who_does_not_eat_is_half_as_much_damage() {
+    let mut fight = sit(CookId::Moss, &[C::PeaceOffering], &[G::Cork]);
+    assert_eq!(hurt(&mut fight, |f| play(f, C::PeaceOffering)), 8 / 2);
+}
+
+#[test]
+fn guests_lose_their_patience_in_a_long_fight() {
+    let mut fight = sit(CookId::Berta, &[C::PotLid], &[G::Freezer]);
+    fight.body.health = 10_000;
+    for _ in 1..PATIENCE {
+        end(&mut fight);
     }
-    assert_eq!(fight.outcome, None);
+    assert!(!fight.guests[0].body.has(S::Anger));
+    end(&mut fight);
+    end(&mut fight);
+    assert_eq!(fight.guests[0].body.amount(S::Anger), 2);
 }
 
 #[test]

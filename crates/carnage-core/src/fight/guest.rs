@@ -9,7 +9,7 @@ use crate::content::guests::{Deed, GuestId, Mind, Move, Rank};
 use crate::content::status::Status as S;
 use crate::content::tools::ToolId as T;
 
-use super::{Body, Event, Fight, Step, TIP, Who};
+use super::{Body, Event, Fight, PATIENCE, Step, TIP, Who};
 
 /// So many guests fit at the table.
 pub const SEATS: usize = 4;
@@ -256,7 +256,7 @@ impl Fight {
         self.heal(who, rises);
         self.warms(who);
         self.get_block(who, crust);
-        self.give(who, S::Anger, ferments);
+        self.give(who, S::Anger, ferments + i32::from(self.turn >= PATIENCE));
         let fuel = self.burn_top(devours) * FUEL;
         if fuel > 0 {
             self.eats(guest, fuel);

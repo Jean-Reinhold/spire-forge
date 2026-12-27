@@ -52,6 +52,8 @@ pub const PILE: i32 = 10;
 pub const CAKE: usize = 12;
 /// More damage for a hit on somebody who is Salted.
 pub const SALT: i32 = 3;
+/// After so many turns, the guests lose their patience and get angrier in every turn.
+pub const PATIENCE: u32 = 15;
 /// Coins that a guest leaves on top when it was full.
 pub const TIP: i32 = 4;
 
