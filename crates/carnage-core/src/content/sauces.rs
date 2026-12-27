@@ -74,6 +74,14 @@ impl SauceId {
         &SAUCES[self as usize]
     }
 
+    /// The health from a sauce that does nothing but heal. It also works outside of a fight.
+    pub fn heals(self) -> Option<i32> {
+        match self.def().does {
+            [Do::Heal(N::Is(health))] => Some(*health),
+            _ => None,
+        }
+    }
+
     /// The player has to choose a guest for it.
     pub fn aims(self) -> bool {
         self.def().does.iter().any(Do::aims)
