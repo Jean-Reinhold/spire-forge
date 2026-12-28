@@ -58,11 +58,13 @@ When its hunger is gone, it is full. Both ways it leaves, and the fight ends whe
 
 - Block stops damage. It does not stop food.
 - When a guest takes health from you, it was a bite, and its hunger goes down by the same amount.
+- A guest with half of its health or less is **humble**, and food counts double for it.
 - A full guest leaves a tip.
 - Pots, knives and machines do not eat. Food that you throw at them still deals half as damage.
 
-The two bars do not add up, so half a beating and half a dinner win nothing. For every guest you
-decide which way is shorter.
+The two bars do not add up, so a dinner first and a beating after it win nothing. The other way
+round it works: beat a guest until it is humble, and then serve. So for every guest there are three
+ways, and you decide which one is the shortest.
 
 After 15 turns, the guests lose their patience and get angrier in every turn. No fight lasts
 forever.
@@ -107,6 +109,10 @@ still in the house, but not when it shows up.
 After a fight you take one of three cards, or you **eat** and heal a little. A small deck is a
 good deck, and eating makes it easier to say no.
 
+The first hour of a floor is always a light fight, and the last hour before dinner always shows a
+small stove, as long as the floor has one left. So nobody starts a floor with bad luck, and nobody
+goes to a boss without a chance to heal.
+
 ## Tools and sauces
 
 A **tool** works by itself for the rest of the run. A **sauce** works once, and three fit into
@@ -116,6 +122,16 @@ the apron. Tools that only add a number are boring, so most of them change what 
 
 The boss of the last floor is the Hearth, the fire that nobody turned off. You can put it out, or
 you can feed it. Both end the run as a win, and they are two different endings.
+
+## More than one night
+
+- **Cooks** come one after the other: the second one after any run, the third one when somebody
+  reaches the Kitchen, and the last one in the Dining Hall. So the first evening always ends with
+  something new.
+- **Stars** make the house harder, one rule at a time. A win with a cook opens the next star for
+  this cook. There are five, and nobody has to take them.
+- **The dish of the day** is the same run for everybody. Only the first try counts, because the
+  second one knows what is behind the doors.
 
 ## Principles
 
