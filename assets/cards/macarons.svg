@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+  <path fill="#fff6df" d="M0 0h160v100H0z"/>
+  <path fill="#f2c14e" d="M0 100V62L160 34v66z"/>
+  <g stroke="#1f1720" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(52 74)">
+      <path fill="#f4e6c8" d="M-28 2h56v10h-56z"/>
+      <path fill="#a9d3b0" d="M-34 2q-2-17 34-17T34 2q-8 7-17 0-8 7-17 0-8 7-17 0-8 7-17 0zM-33 12h66q-3 11-33 11t-33-11z"/>
+      <path fill="#6fa3b8" stroke="none" d="M18-11q13 3 14 12-6 4-13 0 5-6-1-12zM13 14h16q-5 6-20 7z"/>
+      <path fill="#fff6df" stroke="none" d="M-27-4q3-7 16-8v4q-9 1-12 6z"/>
+    </g>
+    <g transform="translate(58 34) rotate(-6)">
+      <path fill="#f4e6c8" d="M-28 2h56v10h-56z"/>
+      <path fill="#f08a6b" d="M-34 2q-2-17 34-17T34 2q-8 7-17 0-8 7-17 0-8 7-17 0-8 7-17 0zM-33 12h66q-3 11-33 11t-33-11z"/>
+      <path fill="#d8432f" stroke="none" d="M18-11q13 3 14 12-6 4-13 0 5-6-1-12zM13 14h16q-5 6-20 7z"/>
+      <path fill="#fff6df" stroke="none" d="M-27-4q3-7 16-8v4q-9 1-12 6z"/>
+    </g>
+    <g transform="translate(116 56) rotate(-64)">
+      <path fill="#f4e6c8" d="M-28 2h56v10h-56z"/>
+      <path fill="#8f2436" d="M-34 2q-2-17 34-17T34 2q-8 7-17 0-8 7-17 0-8 7-17 0-8 7-17 0zM-33 12h66q-3 11-33 11t-33-11z"/>
+      <path fill="#5a3557" stroke="none" d="M-18-11q-13 3-14 12 6 4 13 0-5-6 1-12z"/>
+    </g>
+  </g>
+</svg>
