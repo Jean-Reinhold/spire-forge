@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <path fill="#1f1720" opacity=".6" d="M36 223q86-13 174 1-88 14-174-1z"/>
+  <path fill="#f2c14e" d="M66 186C56 148 56 102 70 66 56 54 62 32 88 32 110 8 158 4 180 22 204 22 212 48 197 61 205 102 198 148 184 186z"/>
+  <path fill="#d99a2b" d="M172 66q15 4 25-5c8 41 1 87-13 125h-38c26-40 32-80 26-120z"/>
+  <path fill="#a5683a" d="M70 66C56 54 62 32 88 32 110 8 158 4 180 22 204 22 212 48 197 61q-15 14-32 4-19 14-39 3-19 13-37 1-10 5-19-3z"/>
+  <path fill="#6e4327" d="M180 22c24 0 32 26 17 39q-15 14-32 4 24-13 15-43z"/>
+  <path fill="#d99a2b" d="M71 52q2-11 15-12l1 6q-8 1-10 8-4 2-6-2z"/>
+  <path fill="#fff6df" d="M96 34C116 12 156 10 176 27q-4 7-12 5-2 9-11 5-6 8-14 3-7 9-15 2-8 6-13-1-10 3-15-7z"/>
+  <path stroke="#fff6df" stroke-width="5" stroke-linecap="round" d="M108 53v.1M133 53v.1M158 48v.1M176 44v.1"/>
+  <path fill="#fff6df" d="M70 88q5-3 8 1l-4 30q-4 3-7-1z"/>
+  <g stroke="#1f1720" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="none" d="M66 186C56 148 56 102 70 66 56 54 62 32 88 32 110 8 158 4 180 22 204 22 212 48 197 61 205 102 198 148 184 186M70 66q9 8 19 3 18 12 37-1 20 11 39-3 17 10 32-4"/>
+    <path fill="none" stroke-width="5" d="M187 96q7 3 13 0M181 124q9 4 18 1"/>
+    <path fill="#fff6df" d="M60 192l9 24q2 9 12 10 42 5 84 0 10-1 12-10l9-25z"/>
+  </g>
+  <path fill="#9aa6ad" d="M164 194l20-1-8 22q-2 7-10 8l-20 1q14-12 18-30zM88 198l4 21h-7l-6-21zM112 200l2 20h-7l-2-20zM136 200l-2 20h-7l2-20z"/>
+  <path fill="#fff6df" stroke="#1f1720" stroke-width="6" stroke-linejoin="round" d="M48 178q74-9 150-1l-3 16q-72 8-144 0z"/>
+  <g fill="#f2c14e" stroke="#1f1720" stroke-width="5" stroke-linejoin="round">
+    <path d="M62 173q0-10 7-10t7 9q0-10 7-10t7 10q0-9 7-9t7 10v8q0 8-7 8t-7-8q0 9-7 9t-7-9q0 8-7 8t-7-8z"/>
+    <path d="M142 173q0-10 7-10t7 9q0-10 7-10t7 10q0-9 7-9t7 10v8q0 8-7 8t-7-8q0 9-7 9t-7-9q0 8-7 8t-7-8z"/>
+    <ellipse cx="99" cy="115" rx="15" ry="18" fill="#fff6df"/><ellipse cx="138" cy="112" rx="16" ry="19" fill="#fff6df"/>
+  </g>
+  <circle cx="91" cy="118" r="4.5" fill="#1f1720"/><circle cx="129" cy="116" r="5" fill="#1f1720"/>
+  <path fill="none" stroke="#1f1720" stroke-width="5" stroke-linecap="round" d="M78 92q7-7 18-7M139 82q13 0 20 9M107 146q5-7 10 0t10-1"/>
+</svg>
