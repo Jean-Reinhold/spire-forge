@@ -254,17 +254,18 @@ impl Flow {
             Command::Cook(cook) => {
                 self.order.cook = cook;
                 self.order.stars = self.order.stars.min(self.progress.stars(cook));
+                self.vault.keep_order(self.order);
                 News::Changed
             }
             Command::Stars(stars) => {
                 self.order.stars = stars.min(self.progress.stars(self.order.cook));
+                self.vault.keep_order(self.order);
                 News::Changed
             }
             Command::Start => {
                 if self.progress.is_locked(self.order.cook).is_some() {
                     return News::Nothing;
                 }
-                self.vault.keep_order(self.order);
                 self.begin(self.order, now.seed, None)
             }
             Command::Daily => {
