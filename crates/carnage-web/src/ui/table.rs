@@ -494,12 +494,16 @@ fn held(fight: &Fight, grip: Grip, choose: bool) -> Html {
         Grip::Dish(_) => ("dish", format!("--rows:{}", fight.stove.len().div_ceil(2))),
         Grip::Sauce(_) => ("sauce", String::new()),
     };
+    // On a phone, the thing opens in large, and the second tap lands on it.
+    let second_tap = |works: bool| (works && !choose).then(|| order(&Command::Use));
     html! {
         aside.held data-key="held" data-for=(what) style=(place) {
             @match grip {
                 Grip::Card(uid) => {
                     @if let Some(card) = card_in_hand(fight, uid) {
-                        div class={ (card_class(card)) " large" } { (card_face(card, Some(fight))) }
+                        div class={ (card_class(card)) " large" } data-do=[second_tap(fight.can_play(card).is_ok())] {
+                            (card_face(card, Some(fight)))
+                        }
                         div.acts {
                             (use_button(fight.can_play(card).err().map(carnage_core::fight::Refusal::text), choose, "Play"))
                             @if let Err(refusal) = fight.can_stoke() {
@@ -512,7 +516,7 @@ fn held(fight: &Fight, grip: Grip, choose: bool) -> Html {
                 }
                 Grip::Dish(burner) => {
                     @if let Some(dish) = &fight.stove[burner].dish {
-                        div class={ (card_class(&dish.card)) " large " (slug(fight.state_of(dish))) } {
+                        div class={ (card_class(&dish.card)) " large " (slug(fight.state_of(dish))) } data-do=[second_tap(true)] {
                             (card_face(&dish.card, Some(fight)))
                         }
                         div.acts { (use_button(None, choose, &format!("Serve it {}", state_word(fight.state_of(dish))))) }
