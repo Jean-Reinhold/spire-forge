@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+  <path fill="#6fa3b8" d="M0 0h160v100H0z"/>
+  <path fill="#2b2440" d="M160 0v100H50z"/>
+  <circle fill="#fff6df" cx="54" cy="54" r="40"/>
+  <path fill="#9aa6ad" d="M84 28q20 26-2 50-24 20-52 0 26 10 46-10 16-20 8-40z"/>
+  <g stroke="#1f1720" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <circle fill="none" cx="54" cy="54" r="40"/>
+    <circle fill="none" cx="54" cy="54" r="22"/>
+    <path fill="#fff6df" d="M26 6l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+  </g>
+  <g transform="rotate(28 116 34)">
+    <path fill="#5f6b75" d="M98 16h40v28H98z"/>
+    <path fill="#9aa6ad" d="M100 18h36v8h-36z"/>
+    <g stroke="#1f1720" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="none" d="M98 16h40v28H98z"/>
+      <path fill="#a5683a" d="M111 44h14v12l-5-4-4 8-5-5z"/>
+    </g>
+  </g>
+  <g stroke="#1f1720" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#a5683a" d="M116 67l6 3 1-8 7 4 13 23-11 6z"/>
+    <path fill="none" d="M98 20l-6-9M110 60l-2 8"/>
+  </g>
+</svg>

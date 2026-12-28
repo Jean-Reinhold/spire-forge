@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+  <path fill="#2b2440" d="M0 0h160v100H0z"/>
+  <path fill="#6fa3b8" d="M4 88q20-16 76-16t76 14q-10 14-78 14T4 88zM12 44h26v5H12zM4 56h24v5H4zM16 32h18v5H16z"/>
+  <g transform="rotate(-20 92 60)">
+    <path fill="#3f6b45" d="M58 4h36l2 38q1 8 11 10l22 5q12 3 11 17H58z"/>
+    <path fill="#7d8c3a" d="M63 18h8v26q-4 8-8 6z"/>
+    <g stroke="#1f1720" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="none" d="M58 4h36l2 38q1 8 11 10l22 5q12 3 11 17H58z"/>
+      <path fill="none" d="M58 14h36"/>
+      <path fill="#1f1720" d="M58 74h82v5H58z"/>
+    </g>
+  </g>
+  <path fill="#f08a6b" d="M46 74h36q8 0 7 9-1 8-9 8H44q-8 0-7-9 1-8 9-8z"/>
+  <path fill="#fff6df" d="M46 78h16v4H44z"/>
+  <g stroke="#1f1720" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="none" d="M46 74h36q8 0 7 9-1 8-9 8H44q-8 0-7-9 1-8 9-8z"/>
+    <circle fill="#a9d3b0" cx="104" cy="84" r="6"/>
+    <circle fill="#a9d3b0" cx="120" cy="88" r="4"/>
+  </g>
+</svg>

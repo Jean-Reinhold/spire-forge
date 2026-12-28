@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+  <path fill="#6fa3b8" d="M0 0h160v100H0z"/>
+  <path fill="#5f6b75" d="M0 70l160-14v44H0z"/>
+  <path fill="#9aa6ad" d="M12 48l18 34q18 12 50 12t50-12l18-34z"/>
+  <path fill="#5f6b75" d="M126 60l22-12-18 34q-14 8-34 11 24-12 30-33z"/>
+  <g stroke="#1f1720" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="none" d="M12 48l18 34q18 12 50 12t50-12l18-34z"/>
+    <ellipse fill="#9aa6ad" cx="80" cy="48" rx="68" ry="26"/>
+    <ellipse fill="#2b2440" cx="80" cy="48" rx="54" ry="19"/>
+    <path fill="#8f2436" d="M88 42l24-24v16L88 58z"/>
+    <path fill="#d8432f" d="M88 42L52 60v10l36-12z"/>
+  </g>
+  <path fill="#d99a2b" d="M88 42l24-24Q86 8 54 15 16 26 20 44q6 12 32 16z"/>
+  <path fill="#f2c14e" d="M30 34q8-10 28-14l2 5q-18 4-24 13z"/>
+  <g stroke="#1f1720" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="none" d="M88 42l24-24Q86 8 54 15 16 26 20 44q6 12 32 16z"/>
+    <path fill="none" d="M20 38l10 2M28 28l9 5M42 19l6 7M60 14l3 8M78 12v8M96 13l-3 8M36 56l5-8"/>
+  </g>
+</svg>
