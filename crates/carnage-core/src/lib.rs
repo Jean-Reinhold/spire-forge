@@ -6,6 +6,7 @@
 
 pub mod content;
 pub mod fight;
+pub mod progress;
 pub mod rng;
 pub mod run;
 pub mod text;
