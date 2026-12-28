@@ -114,9 +114,18 @@
 
   .cake,
   .pile {
-    right: -0.6rem;
     bottom: 4.6rem;
+    left: min(50% + 2.4rem, 100% - 3.4rem);
     width: 4.2rem;
+  }
+
+  .mushrooms {
+    gap: 0.12rem;
+  }
+
+  .mushrooms li {
+    width: 2rem;
+    height: 1.4rem;
   }
 
   .cake .layer {
@@ -185,7 +194,8 @@
   .low .end {
     flex: 1;
     min-width: 0;
-    margin-left: 0.3rem;
+    max-width: 20rem;
+    margin-left: auto;
     padding: 0.45rem 0.6rem 0.5rem;
   }
 
@@ -345,23 +355,24 @@
   }
 
   .leaf {
-    height: 42vh;
-    border-radius: 4rem 4rem 0.3rem 0.3rem;
-    padding: 0.6rem 0.6rem 0;
+    height: 38vh;
+    padding: 0.5rem 0.5rem 0;
+    border-radius: 3.6rem 3.6rem 0.3rem 0.3rem;
   }
 
   .window {
-    border-radius: 3.2rem 3.2rem 0.3rem 0.3rem;
+    height: 72%;
+    border-radius: 2.9rem 2.9rem 0.3rem 0.3rem;
   }
 
   .door .sign {
-    width: 2.8rem;
-    height: 2.8rem;
+    display: none;
   }
 
-  .door .sign img {
-    width: 1.8rem;
-    height: 1.8rem;
+  .knob {
+    bottom: 9%;
+    width: 0.8rem;
+    height: 0.8rem;
   }
 
   .door {
@@ -369,11 +380,26 @@
   }
 
   .door .body {
-    padding: 0.4rem 0.6rem;
+    padding: 0.35rem 0.6rem 0.45rem;
   }
 
-  .when h1 {
-    font-size: 1.5rem;
+  .door .text {
+    font-size: 0.82rem;
+    line-height: 1.2;
+  }
+
+  /* There is no room for the name of the floor. The scene shows it anyway. */
+  .when {
+    display: none;
+  }
+
+  .clock {
+    margin-top: auto;
+  }
+
+  .clock .dinner img {
+    width: 2.2rem;
+    height: 2.2rem;
   }
 
   .room,
@@ -504,10 +530,17 @@
     flex: 1 1 11rem;
   }
 
+  /* Two in a row can be read, and three are enough for cards that the player knows. */
   .sheet .cards {
-    --card: 28.5vw;
+    --card: 40vw;
 
-    gap: 0.5rem;
+    gap: 0.6rem;
+  }
+
+  .sheet .cards.deck {
+    --card: 26.5vw;
+
+    gap: 0.45rem;
   }
 
   .wares > li {
@@ -687,10 +720,14 @@
   }
 
   .question.glass {
-    --card: 28vw;
+    --card: 40vw;
 
     width: 96vw;
     padding: 1rem 0.7rem;
+  }
+
+  .question.glass:has(li:nth-child(5)) {
+    --card: 28vw;
   }
 
   .question .cards {
