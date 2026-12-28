@@ -92,7 +92,10 @@ impl Fight {
                 self.later(Step::Do(effect, ctx));
             }
         }
-        self.later(Step::Season(ctx));
+        if last {
+            // A dish with portions keeps its spice for the last one.
+            self.later(Step::Season(ctx));
+        }
         if state == State::Burnt && self.uses(T::PepperMill) {
             self.give_all_later(S::Burning, 3);
         }
