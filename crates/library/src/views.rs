@@ -1,6 +1,6 @@
 //! HTML pages. Card and relic markup mirrors the in-game layout; `static/style.css` draws it.
 
-use maud::{DOCTYPE, Markup, html};
+use maud::{DOCTYPE, Html, html};
 
 use crate::catalog::{
     Card, CardType, Catalog, Character, PlayableCharacter, Rarity, Relic, RelicTier,
@@ -24,7 +24,7 @@ const COST_BUCKETS: &[(&str, &str)] = &[
     ("unplayable", "Unplayable"),
 ];
 
-fn layout(title: &str, section: Option<Section>, body: Markup) -> Markup {
+fn layout(title: &str, section: Option<Section>, body: Html) -> Html {
     let nav = |target: Section, href: &str, label: &str| {
         html! { a href=(href) class=[(section == Some(target)).then_some("active")] { (label) } }
     };
@@ -69,7 +69,7 @@ fn glyph(kind: CardType) -> &'static str {
 }
 
 /// One card, drawn like the game's card frame.
-pub fn card_face(cat: &Catalog, card: &Card, upgraded: bool) -> Markup {
+pub fn card_face(cat: &Catalog, card: &Card, upgraded: bool) -> Html {
     let face = card.face(upgraded);
     let classes = format!(
         "card card--{} card--{} rarity--{}{}",
@@ -97,7 +97,7 @@ pub fn card_face(cat: &Catalog, card: &Card, upgraded: bool) -> Markup {
     }
 }
 
-pub fn cards_page(cat: &Catalog, query: &CardQuery) -> Markup {
+pub fn cards_page(cat: &Catalog, query: &CardQuery) -> Html {
     let cards: Vec<&Card> = cat.cards.iter().filter(|c| query.matches(c)).collect();
     let upgraded = query.upgraded();
     let tab = |slug: &str, label: &str| {
@@ -154,7 +154,7 @@ pub fn cards_page(cat: &Catalog, query: &CardQuery) -> Markup {
     layout("Cards", Some(Section::Cards), body)
 }
 
-fn stat_row(label: &str, base: Option<i32>, delta: Option<i32>) -> Markup {
+fn stat_row(label: &str, base: Option<i32>, delta: Option<i32>) -> Html {
     html! {
         @if let Some(value) = base {
             dt { (label) }
@@ -166,7 +166,7 @@ fn stat_row(label: &str, base: Option<i32>, delta: Option<i32>) -> Markup {
     }
 }
 
-fn keyword_tips(cat: &Catalog, texts: &[&str]) -> Markup {
+fn keyword_tips(cat: &Catalog, texts: &[&str]) -> Html {
     let mut ids: Vec<&str> = Vec::new();
     for text in texts {
         for id in cat.keyword_index.mentioned(text) {
@@ -204,7 +204,7 @@ fn title_case(s: &str) -> String {
         .join(" ")
 }
 
-pub fn card_page(cat: &Catalog, card: &Card) -> Markup {
+pub fn card_page(cat: &Catalog, card: &Card) -> Html {
     let up = card.upgrade.as_ref();
     let traits: Vec<&str> = [
         (card.innate, "Innate"),
@@ -275,7 +275,7 @@ fn initials(name: &str) -> String {
 }
 
 /// One relic: an icon disc coloured by tier, then name, tier, text and flavor.
-pub fn relic_tile(cat: &Catalog, relic: &Relic) -> Markup {
+pub fn relic_tile(cat: &Catalog, relic: &Relic) -> Html {
     let classes = format!(
         "relic tier--{} relic--{}",
         relic.tier.slug(),
@@ -297,7 +297,7 @@ pub fn relic_tile(cat: &Catalog, relic: &Relic) -> Markup {
     }
 }
 
-pub fn relics_page(cat: &Catalog, query: &RelicQuery) -> Markup {
+pub fn relics_page(cat: &Catalog, query: &RelicQuery) -> Html {
     let relics: Vec<&Relic> = cat.relics.iter().filter(|r| query.matches(r)).collect();
     let body = html! {
         form.filters method="get" action="/relics" onchange="this.requestSubmit()" {
@@ -331,7 +331,7 @@ pub fn relics_page(cat: &Catalog, query: &RelicQuery) -> Markup {
     layout("Relics", Some(Section::Relics), body)
 }
 
-pub fn relic_page(cat: &Catalog, relic: &Relic) -> Markup {
+pub fn relic_page(cat: &Catalog, relic: &Relic) -> Html {
     let starters: Vec<&PlayableCharacter> = cat.starters_of(&relic.id).collect();
     let body = html! {
         div.detail.detail--relic {
@@ -359,7 +359,7 @@ pub fn relic_page(cat: &Catalog, relic: &Relic) -> Markup {
     layout(&relic.name, Some(Section::Relics), body)
 }
 
-pub fn characters_page(cat: &Catalog) -> Markup {
+pub fn characters_page(cat: &Catalog) -> Html {
     let body = html! {
         @for hero in &cat.characters {
             section class={ "hero hero--" (hero.id.slug()) } {
@@ -400,7 +400,7 @@ fn deck_counts<'a>(cat: &'a Catalog, hero: &PlayableCharacter) -> Vec<(&'a Card,
     out
 }
 
-pub fn not_found(what: &str) -> Markup {
+pub fn not_found(what: &str) -> Html {
     let body = html! {
         div.empty {
             h1 { "Not found" }

@@ -4,7 +4,7 @@
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
-use maud::{Markup, html};
+use maud::{Html, html};
 use regex::Regex;
 
 use crate::catalog::{Character, Keyword};
@@ -137,7 +137,7 @@ impl KeywordIndex {
 
     /// Card or relic text as HTML. With `baseline` (the un-upgraded text), numbers
     /// that differ from the baseline are marked as upgraded.
-    pub fn render(&self, text: &str, energy: Energy, baseline: Option<&str>) -> Markup {
+    pub fn render(&self, text: &str, energy: Energy, baseline: Option<&str>) -> Html {
         html! {
             @for segment in self.segments(text, energy, baseline) {
                 @match segment {

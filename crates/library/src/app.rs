@@ -8,7 +8,7 @@ use axum::extract::{Path, Query, State};
 use axum::http::{StatusCode, header};
 use axum::response::{IntoResponse, Redirect, Response};
 use axum::routing::get;
-use maud::Markup;
+use maud::Html;
 use serde_json::json;
 
 use crate::catalog::{Card, Catalog, Keyword, PlayableCharacter, Relic};
@@ -41,7 +41,7 @@ pub fn router(catalog: Arc<Catalog>) -> Router {
         .with_state(catalog)
 }
 
-async fn cards_page(State(cat): Shared, Query(q): Query<CardQuery>) -> Markup {
+async fn cards_page(State(cat): Shared, Query(q): Query<CardQuery>) -> Html {
     views::cards_page(&cat, &q)
 }
 
@@ -56,7 +56,7 @@ async fn card_page(State(cat): Shared, Path(id): Path<String>) -> Response {
     }
 }
 
-async fn relics_page(State(cat): Shared, Query(q): Query<RelicQuery>) -> Markup {
+async fn relics_page(State(cat): Shared, Query(q): Query<RelicQuery>) -> Html {
     views::relics_page(&cat, &q)
 }
 
@@ -71,7 +71,7 @@ async fn relic_page(State(cat): Shared, Path(id): Path<String>) -> Response {
     }
 }
 
-async fn characters_page(State(cat): Shared) -> Markup {
+async fn characters_page(State(cat): Shared) -> Html {
     views::characters_page(&cat)
 }
 
