@@ -4,8 +4,8 @@
 //! cargo run --release --package carnage-bot -- --runs 20 --stars 0 --cook berta
 //! ```
 //!
-//! `--trace 7` prints one run as a text instead. `--guests` adds what every table costs, and `--cards` adds how often runs with a card or a
-//! tool were won.
+//! `--trace 7` prints one run as a text instead. `--guests` adds what every table costs, and
+//! `--cards` adds how often runs with a card or a tool were won.
 
 use std::collections::{BTreeMap, BTreeSet};
 
