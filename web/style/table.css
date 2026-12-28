@@ -544,6 +544,24 @@
   transform-origin: 50% 100%;
 }
 
+/* A guest is no box, so its focus has no frame. */
+#ui:not([data-device="mouse"], [data-device="touch"]) .guest:focus {
+  outline: none;
+}
+
+#ui:not([data-device="mouse"], [data-device="touch"]) .guest:focus .figure {
+  filter: drop-shadow(0 0 0.12rem var(--cream)) drop-shadow(0 0 0.9rem var(--butter));
+}
+
+#ui:not([data-device="mouse"], [data-device="touch"]) .guest:focus .name {
+  justify-self: center;
+  padding: 0.12rem 0.7rem 0.16rem;
+  border-radius: 99rem;
+  background: var(--butter);
+  color: var(--ink);
+  text-shadow: none;
+}
+
 @media (hover: hover) {
   .table[data-aims] .guest:not(.gone):hover .figure img {
     scale: 1.07;
