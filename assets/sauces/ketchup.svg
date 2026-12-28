@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g stroke="#1f1720" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(-0.5 0.5)">
+      <path fill="#d8432f" stroke="none" d="M20 37q-8 2-13 10-5 8-1 12 6 3 11-1 5 2 9-2 5 1 6-5 1-7-3-14z"/>
+      <path fill="#8f2436" stroke="none" d="M32 51q-1 6-6 5-4 4-9 2-5 4-11 1l-2-3q13 0 17-9 5 5 11 4z"/>
+      <path fill="none" d="M20 37q-8 2-13 10-5 8-1 12 6 3 11-1 5 2 9-2 5 1 6-5 1-7-3-14z"/>
+      <g transform="translate(4 -5) rotate(46 32 32)">
+        <path fill="#d8432f" stroke="none" d="M20 12q0-5 5-5h14q5 0 5 5v28H20z"/>
+        <path fill="#8f2436" stroke="none" d="M38 7q6 0 6 5v28h-9z"/>
+        <path fill="none" d="M20 12q0-5 5-5h14q5 0 5 5v28H20z"/>
+        <path fill="#fff6df" stroke="none" d="M18 40h28l-3 7-8 3-1 7h-4l-1-7-8-3z"/>
+        <path fill="#6fa3b8" stroke="none" d="M46 40l-3 7-8 3-1 7h-2l3-17z"/>
+        <path fill="none" d="M18 40h28l-3 7-8 3-1 7h-4l-1-7-8-3z"/>
+        <path fill="#fff6df" stroke="none" d="M20 17h15v14H20z"/>
+        <path fill="#d8432f" stroke="none" d="M24 24q0-4 4-4t4 4q0 4-4 4t-4-4z"/>
+      </g>
+    </g>
+  </g>
+</svg>

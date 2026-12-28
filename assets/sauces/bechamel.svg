@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g stroke="#1f1720" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(-0.5 1)">
+      <path fill="none" stroke-width="9" d="M27 13q-13 7-9 19M28 13q11 7 6 18M27 13q-2 9 0 18"/>
+      <path fill="none" stroke="#9aa6ad" stroke-width="3" d="M27 13q-13 7-9 19M28 13q11 7 6 18M27 13q-2 9 0 18"/>
+      <path fill="none" stroke-width="13" d="M28 12l1-5"/>
+      <path fill="none" stroke="#a5683a" stroke-width="5" d="M28 12l1-5"/>
+      <path fill="none" stroke-width="13" d="M42 42l15-10"/>
+      <path fill="none" stroke="#a5683a" stroke-width="5" d="M42 42l15-10"/>
+      <path fill="#f08a6b" stroke="none" d="M5 30h40l-3 21q-1 7-8 7H16q-7 0-8-7z"/>
+      <path fill="#a5683a" stroke="none" d="M45 30l-3 21q-1 7-8 7h-9q13-7 12-28z"/>
+      <path fill="none" d="M5 30h40l-3 21q-1 7-8 7H16q-7 0-8-7z"/>
+      <path fill="#fff6df" stroke="none" d="M4 31q0-5 5-5h33q5 0 5 5t-5 5q-2 0-3 4 0 7-4 7t-4-7q-1-4-4-4H15q-3 0-3 3t-4 3q-4-4-4-11z"/>
+      <path fill="#6fa3b8" stroke="none" d="M40 26h2q5 0 5 5t-5 5q-2 0-3 4 0 7-4 7 2-6 1-10 5-5 4-11z"/>
+      <path fill="none" d="M4 31q0-5 5-5h33q5 0 5 5t-5 5q-2 0-3 4 0 7-4 7t-4-7q-1-4-4-4H15q-3 0-3 3t-4 3q-4-4-4-11z"/>
+    </g>
+  </g>
+</svg>
