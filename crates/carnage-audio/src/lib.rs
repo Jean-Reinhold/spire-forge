@@ -39,3 +39,51 @@ pub fn room() -> [Vec<f32>; 2] {
         out
     })
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn loudest(samples: &[f32]) -> f32 {
+        samples.iter().fold(0.0, |most, sample| most.max(sample.abs()))
+    }
+
+    #[test]
+    fn every_effect_can_be_heard_and_none_is_too_loud() {
+        for sound in Sfx::ALL {
+            let samples = sound.render();
+            let peak = loudest(&samples);
+            assert!(samples.iter().all(|sample| sample.is_finite()), "{sound:?} is broken");
+            assert!((0.1..=0.96).contains(&peak), "{sound:?} has a peak of {peak}");
+            let seconds = samples.len() as f32 / SAMPLE_RATE as f32;
+            assert!(seconds < 4.5, "{sound:?} takes {seconds} seconds");
+            assert!(samples.last().is_some_and(|last| last.abs() < 0.001), "{sound:?} clicks");
+        }
+    }
+
+    #[test]
+    fn the_layers_loop_without_a_seam_and_leave_room_for_each_other() {
+        let mut most = vec![0.0_f32; bar_samples() * BARS];
+        for stem in Stem::ALL {
+            let mut renderer = StemRenderer::new(stem);
+            let mut all = Vec::with_capacity(most.len());
+            while let Some(bar) = renderer.next_bar() {
+                assert_eq!(bar.len(), bar_samples());
+                all.extend(bar);
+            }
+            assert_eq!(all.len(), most.len());
+            assert!(all.iter().all(|sample| sample.is_finite()));
+            let peak = loudest(&all);
+            assert!(peak > 0.05, "nobody hears {stem:?}");
+            // The seam may not jump farther than the music does anywhere else.
+            let steepest = all.windows(2).map(|pair| (pair[1] - pair[0]).abs()).fold(0.0, f32::max);
+            let seam = (all[0] - all[all.len() - 1]).abs();
+            assert!(seam <= steepest, "{stem:?} clicks: {seam} at the seam, {steepest} inside");
+            for (sum, sample) in most.iter_mut().zip(&all) {
+                *sum += sample.abs();
+            }
+        }
+        let peak = loudest(&most);
+        assert!(peak < 2.2, "all layers together reach {peak}, too much for the limiter");
+    }
+}
