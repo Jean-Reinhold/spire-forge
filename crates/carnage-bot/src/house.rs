@@ -3,11 +3,14 @@
 
 use carnage_core::content::cards::{Kind, Rarity};
 use carnage_core::content::fates::Fate;
+use carnage_core::content::guests::GuestId;
 use carnage_core::content::spices::Spice;
 use carnage_core::content::stories::Answer;
 use carnage_core::content::tools::Tier;
-use carnage_core::fight::DeckCard;
+use carnage_core::fight::{Card, DeckCard};
 use carnage_core::run::{Choice, Room, Run, Source, Stage, Thing, Wish};
+
+use crate::power::Power;
 
 /// More cards than this make a deck slow.
 const DECK: usize = 21;
@@ -51,7 +54,10 @@ pub fn decide(run: &Run) -> Choice {
         }
         Stage::Stove(stove) if stove.used => Choice::GoOn,
         Stage::Stove(stove) => {
-            if run.health * 100 < run.max * 72 || stove.spices.is_empty() {
+            let tired = run.health * 100 < run.max * 72 && run.rest() > 0;
+            if stove.spices.is_empty() {
+                if tired { Choice::Rest } else { Choice::GoOn }
+            } else if tired {
                 Choice::Rest
             } else {
                 Choice::Season(best(&stove.spices, |spice| spice_worth(run, *spice)))
@@ -74,7 +80,8 @@ pub fn decide(run: &Run) -> Choice {
             }
             for (place, spice) in shop.spices.iter().enumerate() {
                 let worth = spice_worth(run, spice.what) * 13.0;
-                offer(worth, spice.price, spice.sold, Choice::BuySpice(place));
+                let fits = run.deck.iter().any(|card| card.takes(spice.what));
+                offer(worth, spice.price, spice.sold || !fits, Choice::BuySpice(place));
             }
             if run.sauces.iter().any(Option::is_none) {
                 for (place, sauce) in shop.sauces.iter().enumerate() {
@@ -113,20 +120,21 @@ fn is_plain(card: DeckCard) -> bool {
         || (def.rarity == Rarity::Basic && def.dish.is_none() && card.spice.is_none())
 }
 
+/// How much of the health a table would cost. More than 1 is a bad idea.
+fn danger(run: &Run, guests: &[GuestId]) -> f32 {
+    let cards = run.deck.iter().map(|card| Card::new(0, card.id, card.spice));
+    Power::of(cards).danger(guests) / run.health as f32
+}
+
 fn door_worth(run: &Run, room: &Room) -> f32 {
-    let health = run.health as f32 / run.max as f32;
+    let missing = 1.0 - run.health as f32 / run.max as f32;
     match room {
-        Room::Guests(guests) => {
-            // Somebody heavy is worse for somebody weak.
-            let weight: i32 = guests.iter().map(|guest| guest.def().health.1).sum();
-            6.0 + health * 2.5 - weight as f32 * 0.012
-        }
-        Room::Big(_) if health > 0.72 && run.hour > 2 => 9.0,
-        Room::Big(_) => 1.0,
-        Room::Stove => 3.0 + (1.0 - health) * 14.0,
+        Room::Guests(guests) => 9.0 - danger(run, guests) * 7.0,
+        Room::Big(guests) => 14.0 - danger(run, guests) * 16.0,
+        Room::Stove => 3.0 + missing * 13.0,
         Room::Shop => 3.0 + run.coins as f32 * 0.035,
-        Room::Pantry => 8.5,
-        Room::Story => 6.6,
+        Room::Pantry => 8.0,
+        Room::Story => 6.4,
         Room::Dinner(_) => 0.0,
     }
 }

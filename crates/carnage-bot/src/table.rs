@@ -1,15 +1,43 @@
 //! How the bot fights: it tries whole turns on copies of the table, lets the guests answer,
 //! and takes the turn that looks best afterwards.
 
-use carnage_core::content::cards::{Do, Kind, N, State, To};
-use carnage_core::content::guests::{Deed, Rank};
+use carnage_core::content::cards::{Do, Kind, Layer, N, State, To};
+use carnage_core::content::guests::Rank;
 use carnage_core::content::status::Status as S;
-use carnage_core::fight::{Act, Fight, Outcome, PILE};
+use carnage_core::fight::{Act, Card, Fight, Guest, Outcome, PILE};
 
-/// What 1 damage to a guest is worth, next to 1 health of the cook.
-const DAMAGE: f32 = 0.3;
-/// What 1 food is worth. A guest eats less than it can take in hits.
-const FOOD: f32 = 0.42;
+use crate::power::{Power, threat};
+
+/// The most that 1 damage and 1 food are worth, next to 1 health of the cook.
+const DAMAGE: f32 = 0.5;
+const FOOD: f32 = 0.7;
+
+/// How the bot looks at a table: what the deck can do, and what a point of it is worth next
+/// to 1 health of the cook.
+struct Eye {
+    power: Power,
+    damage: f32,
+    food: f32,
+}
+
+impl Eye {
+    fn new(fight: &Fight) -> Self {
+        let power = Power::of_fight(fight);
+        let present: Vec<&Guest> = fight.present().map(|guest| &fight.guests[guest]).collect();
+        let count = present.len().max(1) as f32;
+        let threat = present.iter().map(|guest| threat(guest.id, 0)).sum::<f32>() / count;
+        let turn = 1.0 + 0.45 * threat;
+        // One point of damage is never worth more than half a point of health.
+        let power =
+            Power { damage: power.damage.max(turn / DAMAGE), food: power.food.max(turn / FOOD) };
+        let eaters = present.iter().filter(|guest| guest.appetite > 0).count() as f32 / count;
+        Self {
+            damage: turn / power.damage * 0.9,
+            food: turn / power.food.max(6.0) * (0.25 + 0.65 * eaters),
+            power,
+        }
+    }
+}
 
 /// Everything that the player can do now.
 pub fn options(fight: &Fight) -> Vec<Act> {
@@ -80,7 +108,8 @@ struct Line {
 pub fn plan(fight: &Fight) -> Vec<Act> {
     let boss = fight.guests.iter().any(|guest| guest.id.def().rank == Rank::Boss);
     let sauce = if boss { 2.5 } else { 7.0 };
-    let still = if fight.ask.is_some() { f32::MIN } else { value(fight) + 0.05 };
+    let eye = Eye::new(fight);
+    let still = if fight.ask.is_some() { f32::MIN } else { value(fight, &eye) + 0.05 };
     let mut best: (f32, Vec<Act>) = (still, Vec::new());
     let mut beam = vec![Line { table: fight.clone(), acts: Vec::new(), sauces: 0.0, worth: still }];
     for _ in 0..DEPTH {
@@ -93,7 +122,7 @@ pub fn plan(fight: &Fight) -> Vec<Act> {
                 }
                 let used = if matches!(act, Act::Sauce(..)) { sauce } else { 0.0 };
                 let sauces = line.sauces + used;
-                let worth = value(&table) - sauces;
+                let worth = value(&table, &eye) - sauces;
                 let mut acts = line.acts.clone();
                 acts.push(act);
                 if worth > best.0 {
@@ -121,7 +150,7 @@ pub fn plan(fight: &Fight) -> Vec<Act> {
 }
 
 /// How good a table is for the cook if the turn ends now.
-fn value(fight: &Fight) -> f32 {
+fn value(fight: &Fight, eye: &Eye) -> f32 {
     let mut fight = fight.clone();
     // Finish questions with the first cards.
     while let Some(ask) = &fight.ask {
@@ -130,7 +159,6 @@ fn value(fight: &Fight) -> f32 {
             break;
         }
     }
-    let hand = fight.hand.len() as f32;
     if fight.outcome.is_none() {
         let _ = fight.act(&Act::EndTurn);
     }
@@ -142,7 +170,7 @@ fn value(fight: &Fight) -> f32 {
         }
         None => {}
     }
-    health(&fight) - guests(&fight) + stove(&fight) + things(&fight) + hand * 0.25
+    health(&fight) - guests(&fight, eye) + stove(&fight, eye) + things(&fight, eye)
 }
 
 fn health(fight: &Fight) -> f32 {
@@ -153,42 +181,31 @@ fn health(fight: &Fight) -> f32 {
 }
 
 /// What the guests at the table will still cost.
-fn guests(fight: &Fight) -> f32 {
+fn guests(fight: &Fight, eye: &Eye) -> f32 {
     let mut cost = 0.0;
     for guest in fight.present() {
         let guest = &fight.guests[guest];
         let body = &guest.body;
-        let def = guest.id.def();
-        let hits = |deed: &Deed| match deed {
-            Deed::Hit(damage, times) => (*damage * *times) as f32,
-            Deed::HitPer(damage, status) => (*damage * body.amount(*status).max(3)) as f32,
-            Deed::Give(..) | Deed::GainAll(..) | Deed::Mess(..) | Deed::Bring(_) => 4.0,
-            _ => 1.0,
-        };
-        let sum: f32 = def.moves.iter().flat_map(|own| own.does).map(hits).sum();
-        let threat = sum / def.moves.len() as f32 + body.amount(S::Anger) as f32 * 1.5;
-
-        // What is left on the shorter way.
+        let threat = threat(guest.id, body.amount(S::Anger));
         let tiers = (body.amount(S::Tiers) - 1).max(0) * body.max;
         let soon = body.amount(S::Burning) as f32 * 1.6 + body.amount(S::Salted) as f32 * 2.0;
-        let beat =
-            (((body.health + tiers) as f32 - soon).max(1.0) + body.block as f32 * 0.5) * DAMAGE;
-        let feed = if guest.appetite > 0 { guest.hunger as f32 * FOOD } else { f32::MAX };
-        let left = beat.min(feed) + beat.max(feed.min(200.0)) * 0.06;
-        cost += 3.0 + left * (0.6 + threat * 0.055);
-        cost -= body.amount(S::Limp) as f32 * threat * 0.25;
+        let health = (body.health + tiers) as f32 + body.block as f32 * 0.5 - soon;
+        let hunger = guest.hunger as f32;
+        let turns = eye.power.turns(health, body.max as f32, hunger, guest.appetite > 0);
+        cost += 3.0 + turns * (1.0 + 0.45 * threat);
+        cost -= body.amount(S::Limp) as f32 * threat * 0.22;
         cost -= body.amount(S::Stuck) as f32 * threat * 0.6;
     }
     cost
 }
 
-fn stove(fight: &Fight) -> f32 {
+fn stove(fight: &Fight, eye: &Eye) -> f32 {
     let mut sum = 0.0;
     for burner in &fight.stove {
         let Some(dish) = &burner.dish else { continue };
         let Some(cooking) = &dish.card.def().dish else { continue };
         let size = |effects: &[Do]| -> f32 {
-            effects.iter().map(|effect| worth(fight, effect, &dish.card)).sum()
+            effects.iter().map(|effect| worth(fight, eye, effect, &dish.card)).sum()
         };
         let (ready, burns) = fight.turns_of(&dish.card);
         let portions = f32::from(dish.portions);
@@ -206,23 +223,17 @@ fn stove(fight: &Fight) -> f32 {
     sum
 }
 
-/// What an effect is worth, roughly.
-pub fn worth(fight: &Fight, effect: &Do, card: &carnage_core::fight::Card) -> f32 {
+/// What an effect of a dish is worth, roughly.
+fn worth(fight: &Fight, eye: &Eye, effect: &Do, card: &Card) -> f32 {
     let many = fight.present().count() as f32;
-    let eaters = fight.present().filter(|guest| fight.guests[*guest].appetite > 0).count() as f32;
-    let reach = |to: To, count: f32| if to == To::All { count } else { 1.0 };
-    let hungry = if eaters > 0.0 { 1.0 } else { 0.0 };
+    let reach = |to: To| if to == To::All { many } else { 1.0 };
     match *effect {
-        Do::Hit(to, n) => fight.sized(Some(card), n) as f32 * DAMAGE * reach(to, many),
-        Do::Hits(to, n, times) => {
-            let count = fight.number(times) as f32;
-            fight.sized(Some(card), n) as f32 * count * DAMAGE * reach(to, many)
-        }
-        Do::Feed(to, n) => fight.sized(Some(card), n) as f32 * FOOD * reach(to, eaters) * hungry,
+        Do::Hit(to, n) => fight.sized(Some(card), n) as f32 * eye.damage * reach(to),
+        Do::Feed(to, n) => fight.sized(Some(card), n) as f32 * eye.food * reach(to),
         Do::Block(n) => fight.sized(Some(card), n) as f32 * 0.6,
         Do::Heal(N::Is(n)) => n as f32,
-        Do::Give(to, S::Burning, N::Is(n)) => n as f32 * 1.7 * DAMAGE * reach(to, many),
-        Do::Give(to, _, N::Is(n)) => n as f32 * 1.2 * reach(to, many),
+        Do::Give(to, S::Burning, N::Is(n)) => n as f32 * 1.7 * eye.damage * reach(to),
+        Do::Give(to, _, N::Is(n)) => n as f32 * 1.2 * reach(to),
         Do::Plates(N::Is(n)) => n as f32,
         Do::Make(..) => -1.0,
         _ => 1.0,
@@ -230,7 +241,7 @@ pub fn worth(fight: &Fight, effect: &Do, card: &carnage_core::fight::Card) -> f3
 }
 
 /// Everything that sticks to the cook, and the piles that only one cook has.
-fn things(fight: &Fight) -> f32 {
+fn things(fight: &Fight, eye: &Eye) -> f32 {
     let body = &fight.body;
     let mut sum = body.block as f32 * 0.2;
     for (status, amount) in &body.stuck {
@@ -272,8 +283,14 @@ fn things(fight: &Fight) -> f32 {
                 _ => 0.0,
             };
     }
-    for place in 0..fight.cake.len() {
-        sum += fight.layer_value(place) as f32 * 0.36;
+    for (place, layer) in fight.cake.iter().enumerate() {
+        let each = match layer {
+            Layer::Sponge => eye.food,
+            Layer::Cream => 0.55,
+            Layer::Jam | Layer::Caramel => eye.damage * 1.1,
+            Layer::Candle => eye.damage * fight.present().count() as f32,
+        };
+        sum += fight.layer_value(place) as f32 * each * 0.92;
     }
     let plates = fight.plates as f32;
     let room = (fight.pile_limit() - fight.plates) as f32;
