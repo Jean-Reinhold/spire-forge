@@ -9,7 +9,9 @@ use carnage_core::fight::{Act, Exit};
 use carnage_core::run::{Choice, Run, Stage};
 
 pub mod house;
+pub mod power;
 pub mod table;
+pub mod trace;
 
 /// A fight that takes longer than this is broken.
 pub const LONGEST: u32 = 60;
