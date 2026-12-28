@@ -22,7 +22,8 @@
     "hand hand hand" var(--hand-high) / minmax(12rem, 1.1fr) auto minmax(0, 3.6fr);
   gap: 0 1rem;
   padding: 0 var(--right) 0 var(--left);
-  overflow: hidden;
+  /* The hand hangs out of the page, and nothing may scroll to it. */
+  overflow: clip;
 }
 
 /* The bar at the top of every page of a run */
@@ -305,9 +306,9 @@
 }
 
 .sign.then {
-  padding: 0.12rem 0.4rem;
+  padding: 0.14rem 0.45rem;
   background: #cdbfa8;
-  font-size: 0.88rem;
+  font-size: 1rem;
 }
 
 .sign b {
@@ -321,9 +322,8 @@
 }
 
 .sign > small {
-  margin-left: -0.25em;
-  align-self: flex-end;
-  font-size: 0.62em;
+  margin-right: 0.15em;
+  font-size: 0.8em;
   font-weight: 700;
 }
 
@@ -539,7 +539,7 @@
 }
 
 .guest[data-over] .figure img,
-.table[data-aims] .guest:focus .figure img {
+#ui:not([data-device="mouse"], [data-device="touch"]) .guest:focus .figure img {
   scale: 1.07;
   transform-origin: 50% 100%;
 }
@@ -567,12 +567,13 @@
   min-height: 0;
 }
 
+/* Next to the cook, as far as the room goes. */
 .cake,
 .pile {
   position: absolute;
   z-index: 1;
-  right: -1.2rem;
   bottom: 5.4rem;
+  left: min(50% + var(--figure) * 0.4, 100% - 3.8rem);
   width: 5.4rem;
   height: calc(var(--figure) * 0.9);
 }
@@ -716,6 +717,10 @@
   min-height: calc(var(--pan) + 2.6rem);
   color: var(--cream);
   text-align: center;
+}
+
+.stove:is([data-count="3"], [data-count="4"]) .burner {
+  --pan: clamp(3.4rem, 8.4vh, 5.2rem);
 }
 
 /* A free burner is a ring that glows when a dish wants to go there. */
