@@ -1,0 +1,576 @@
+/* Things that somebody can hold are cut from paper and have an ink line. Things that belong to
+   the page are glass, like the steamed-up window of a restaurant. */
+
+@font-face {
+  font-family: Caprasimo;
+  src: url("fonts/caprasimo.woff2") format("woff2");
+  font-display: block;
+}
+
+@font-face {
+  font-family: Rubik;
+  src: url("fonts/rubik.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: block;
+}
+
+:root {
+  --ink: #1f1720;
+  --night: #2b2440;
+  --plum: #5a3557;
+  --cream: #fff6df;
+  --paper: #f4e6c8;
+  --butter: #f2c14e;
+  --mustard: #d99a2b;
+  --tomato: #d8432f;
+  --wine: #8f2436;
+  --salmon: #f08a6b;
+  --olive: #7d8c3a;
+  --basil: #3f6b45;
+  --mint: #a9d3b0;
+  --sky: #6fa3b8;
+  --steel: #9aa6ad;
+  --iron: #5f6b75;
+  --wood: #a5683a;
+  --bark: #6e4327;
+
+  /* Quiet text on glass. */
+  --dim: #d9cbd3;
+  /* Words of the rules, and numbers that are higher or lower than usual. */
+  --word: var(--butter);
+  --more: var(--mint);
+  --less: #ffab92;
+
+  --rim: rgb(255 246 223 / 24%);
+  --title: Caprasimo, Georgia, serif;
+  --ease: cubic-bezier(0.2, 0.8, 0.3, 1);
+
+  /* The width of a card. Everything on it follows. */
+  --card: 9.6rem;
+
+  --left: max(0.9rem, env(safe-area-inset-left, 0px));
+  --right: max(0.9rem, env(safe-area-inset-right, 0px));
+  --top: max(0.6rem, env(safe-area-inset-top, 0px));
+  --bottom: max(0.8rem, env(safe-area-inset-bottom, 0px));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--ink);
+  color: var(--cream);
+  font: 400 clamp(15px, 0.55vw + 0.55vh + 3px, 20px) / 1.4 Rubik, system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+i,
+em {
+  font-style: normal;
+}
+
+b,
+strong,
+h1,
+h2 {
+  font-weight: 600;
+}
+
+h1,
+h2 {
+  font-family: var(--title);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: 1.9rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+small {
+  font-size: 0.82em;
+}
+
+img {
+  display: block;
+  -webkit-user-drag: none;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+[aria-disabled="true"],
+button:disabled {
+  cursor: default;
+}
+
+a {
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Only for a screen reader. */
+.sr {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The layers */
+
+#ui {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#scene,
+#stage,
+#sky,
+#page {
+  position: absolute;
+  inset: 0;
+}
+
+#scene {
+  z-index: -1;
+}
+
+#scene img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 70%;
+  animation: show 0.7s;
+}
+
+#sky {
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#page {
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: var(--top) var(--right) var(--bottom) var(--left);
+  background: rgb(31 23 32 / 58%);
+  animation: show 0.2s;
+}
+
+/* Glass: it blurs what lies behind it, it is lighter where the light falls in, and its rim
+   catches the light at two corners. */
+
+.glass {
+  position: relative;
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(120% 70% at 12% -8%, rgb(255 246 223 / 20%), transparent 60%),
+    linear-gradient(160deg, rgb(96 66 98 / 72%), rgb(43 36 64 / 80%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 22%),
+    inset 0 -1.4rem 2.6rem rgb(31 23 32 / 26%),
+    0 1.4rem 3.4rem rgb(15 10 16 / 48%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: linear-gradient(
+    145deg,
+    rgb(255 255 255 / 75%),
+    rgb(255 255 255 / 12%) 28%,
+    rgb(255 255 255 / 8%) 68%,
+    rgb(255 236 190 / 60%)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: #44304c;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Texts */
+
+.word {
+  color: var(--word);
+  font-weight: 600;
+}
+
+.up {
+  color: var(--more);
+}
+
+.down {
+  color: var(--less);
+}
+
+.line {
+  color: var(--dim);
+  font-style: italic;
+}
+
+.why {
+  color: var(--less);
+  font-size: 0.9em;
+}
+
+.danger {
+  color: var(--less);
+}
+
+.stars i {
+  color: var(--butter);
+}
+
+.empty {
+  padding: 1rem 0;
+  color: var(--dim);
+}
+
+/* Buttons. Only one on a page is golden: the one that goes on. */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  padding: 0.5rem 1.35rem;
+  border: 1px solid var(--rim);
+  border-radius: 99rem;
+  background: rgb(255 246 223 / 12%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%);
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  transition:
+    background 0.15s,
+    translate 0.15s var(--ease);
+}
+
+.button img {
+  width: 1.6rem;
+}
+
+.button.main {
+  border-color: #ffe9a8;
+  background: linear-gradient(#fbdc84, var(--butter) 52%, #e2a93a);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 80%),
+    0 0.4rem 1.1rem rgb(15 10 16 / 38%);
+  color: var(--ink);
+}
+
+.button.burn {
+  border-color: rgb(240 138 107 / 65%);
+  background: rgb(216 67 47 / 34%);
+}
+
+.button.danger {
+  border-color: rgb(240 138 107 / 55%);
+}
+
+.button[aria-disabled="true"] {
+  opacity: 0.5;
+}
+
+@media (hover: hover) {
+  .button:not([aria-disabled="true"]):hover {
+    background-color: rgb(255 246 223 / 24%);
+    translate: 0 -1px;
+  }
+
+  .button.main:not([aria-disabled="true"]):hover {
+    background: linear-gradient(#ffe9a4, #f7cd63 52%, #ecb548);
+  }
+}
+
+.button:not([aria-disabled="true"]):active {
+  translate: 0 1px;
+}
+
+/* The focus shows for players who steer with it. */
+
+:focus {
+  outline: none;
+}
+
+#ui:not([data-device="mouse"], [data-device="touch"]) :focus {
+  outline: 3px solid var(--butter);
+  outline-offset: 3px;
+}
+
+/* Things over the page */
+
+#tip {
+  position: absolute;
+  z-index: 60;
+  display: grid;
+  gap: 0.35rem;
+  width: max-content;
+  max-width: min(20rem, 82vw);
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--rim);
+  border-radius: 0.9rem;
+  background: rgb(35 26 38 / 96%);
+  box-shadow: 0 0.8rem 2rem rgb(15 10 16 / 55%);
+  font-size: 0.88rem;
+  line-height: 1.36;
+  pointer-events: none;
+}
+
+#tip > strong {
+  font-family: var(--title);
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+#tip .meaning {
+  color: var(--dim);
+}
+
+#tip .meaning b {
+  color: var(--word);
+}
+
+#tip .plan b {
+  color: var(--cream);
+}
+
+#tip .plan.now {
+  margin-inline: -0.4rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.4rem;
+  background: rgb(255 246 223 / 13%);
+}
+
+#toasts {
+  position: absolute;
+  z-index: 55;
+  top: calc(var(--top) + 4.4rem);
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  width: max-content;
+  max-width: 90vw;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+#toasts p {
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--rim);
+  border-radius: 99rem;
+  background: rgb(35 26 38 / 94%);
+  box-shadow: 0 0.5rem 1.4rem rgb(15 10 16 / 45%);
+  font-weight: 500;
+  text-align: center;
+  animation: toast 2.8s var(--ease) both;
+}
+
+/* What the buttons of a controller do. */
+
+#prompts {
+  position: absolute;
+  z-index: 40;
+  right: var(--right);
+  bottom: calc(var(--bottom) - 0.3rem);
+  display: none;
+  gap: 1rem;
+  color: var(--dim);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+
+#ui:is([data-device="pad"], [data-device="playstation"]) #prompts {
+  display: flex;
+}
+
+#prompts span {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+#ui:not(:has(> #stage > .table)) #prompts .fight,
+#ui:has(> #page:not([hidden])) #prompts .fight {
+  display: none;
+}
+
+kbd {
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 1.5px solid currentcolor;
+  border-radius: 50%;
+  background: var(--ink);
+  font: 700 0.75rem / 1 Rubik, sans-serif;
+}
+
+kbd.a::before {
+  content: "A";
+}
+
+kbd.b::before {
+  content: "B";
+}
+
+kbd.x::before {
+  content: "X";
+}
+
+kbd.y::before {
+  content: "Y";
+}
+
+[data-device="playstation"] kbd::before {
+  content: "";
+  width: 0.72rem;
+  height: 0.72rem;
+  background: currentcolor;
+  mask: var(--shape) center / contain no-repeat;
+}
+
+[data-device="playstation"] kbd.a {
+  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+[data-device="playstation"] kbd.b {
+  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='4.4' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E");
+}
+
+[data-device="playstation"] kbd.x {
+  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2h8v8H2z' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+[data-device="playstation"] kbd.y {
+  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1.6l5 8.6H1z' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Before and instead of the game */
+
+#loading,
+#fatal {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 0.8rem;
+  padding: 2rem;
+  background: var(--ink);
+  text-align: center;
+}
+
+#loading p {
+  color: var(--dim);
+  animation: breathe 1.6s ease-in-out infinite alternate;
+}
+
+/* Movements */
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 1.2rem;
+  }
+}
+
+@keyframes pop {
+  40% {
+    scale: 1.32;
+  }
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.45;
+  }
+}
+
+@keyframes toast {
+  0% {
+    opacity: 0;
+    translate: 0 -0.8rem;
+  }
+
+  8%,
+  84% {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Steady hands: nothing moves. Toasts and numbers stay for as long as they need to be read. */
+#ui[data-calm="yes"] *:not(#toasts p, .rise, .banner),
+#ui[data-calm="yes"] *::before,
+#ui[data-calm="yes"] *::after {
+  animation-duration: 1ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+}
