@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g stroke="#1f1720" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#8f2436" d="M4 44h8v7H8q-4 0-4-7zM60 44h-8v7h4q4 0 4-7z"/>
+    <path fill="#d8432f" stroke="none" d="M10 38h44v14q0 8-9 8H19q-9 0-9-8z"/>
+    <path fill="#8f2436" stroke="none" d="M54 38v14q0 8-9 8H30q17-5 15-22z"/>
+    <path fill="none" d="M10 38h44v14q0 8-9 8H19q-9 0-9-8z"/>
+    <path fill="#a5683a" d="M27 15l1-5h8l1 5z"/>
+    <ellipse cx="32" cy="8" rx="7" ry="4.5" fill="#a5683a"/>
+    <path fill="#9aa6ad" stroke="none" d="M8 33Q12 13 32 13t24 20z"/>
+    <path fill="#5f6b75" stroke="none" d="M56 33H41q8-10 2-18 11 5 13 18z"/>
+    <path fill="none" d="M8 33Q12 13 32 13t24 20z"/>
+    <path fill="none" stroke="#fff6df" stroke-width="4" d="M17 27q3-6 10-8"/>
+    <path fill="#9aa6ad" stroke="none" d="M4 32h56v8H4z"/>
+    <path fill="#5f6b75" stroke="none" d="M50 32h10v8H38q11-1 12-8z"/>
+    <path fill="none" d="M4 32h56v8H4z"/>
+  </g>
+</svg>

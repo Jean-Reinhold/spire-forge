@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g stroke="#1f1720" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#d8432f" stroke="none" d="M11 60q-6-5 2-12 1 3 4 4 1-4 4-6 2 4 5 6 2-3 5-6 3 5 6 6 2-2 4-5 4 6 1 13z"/>
+    <path fill="#f2c14e" stroke="none" d="M15 60q-1-3 2-4 3 1 4-2 2 3 5 3l4-3q2 3 5 3 3 1 3 3z"/>
+    <path fill="none" d="M11 60q-6-5 2-12 1 3 4 4 1-4 4-6 2 4 5 6 2-3 5-6 3 5 6 6 2-2 4-5 4 6 1 13z"/>
+    <path fill="none" stroke-width="13" d="M43 39l12-4"/>
+    <path fill="none" stroke="#6e4327" stroke-width="5" d="M43 39l12-4"/>
+    <path fill="#f2c14e" stroke="none" d="M7 35q1-6 8-4 3-7 10-3 6-6 11 0 8-2 8 7z"/>
+    <path fill="#d99a2b" stroke="none" d="M36 28q8-2 8 7H33q5-3 3-7z"/>
+    <path fill="none" d="M7 35q1-6 8-4 3-7 10-3 6-6 11 0 8-2 8 7z"/>
+    <path fill="#5f6b75" stroke="none" d="M4 34h43l-6 13H10z"/>
+    <path fill="#2b2440" stroke="none" d="M47 34l-6 13H24q14-4 16-13z"/>
+    <path fill="none" d="M4 34h43l-6 13H10z"/>
+    <path fill="#f2c14e" d="M13 10q6 7 6 10 0 5-6 5t-6-5q0-3 6-10zM29 4q5 6 5 9 0 4-5 4t-5-4q0-3 5-9zM45 10q6 7 6 10 0 5-6 5t-6-5q0-3 6-10z"/>
+  </g>
+</svg>
