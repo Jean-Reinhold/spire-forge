@@ -53,7 +53,7 @@ tools! {
         "You start every fight with a layer of Sponge."
         "Round, golden, and made of cardboard."
     RubberDuck "Rubber Duck" Own
-        "You start every fight with 4 Foam."
+        "You start every fight with 8 Foam."
         "It knows what is under the water."
 
     // Common
@@ -172,7 +172,7 @@ tools! {
         "You have 2 more burners. You draw until you hold 4 cards."
         "Somebody has to walk all the way."
     ServingHatch "Serving Hatch" Signature
-        "You draw until you hold 6 cards. The small stove heals only half."
+        "You draw until you hold 6 cards. You cannot rest at the small stove."
         "Things come through. Nothing goes back."
     GoldenFork "Golden Fork" Signature
         "You have 1 more Heat in every turn. You cannot eat after a fight."

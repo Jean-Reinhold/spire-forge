@@ -448,8 +448,7 @@ impl Run {
     /// Health that the small stove gives back.
     pub fn rest(&self) -> i32 {
         let percent = if self.stars >= 3 { REST.1 } else { REST.0 };
-        let health = self.max * percent / 100;
-        if self.has(T::ServingHatch) { health / 2 } else { health }
+        if self.has(T::ServingHatch) { 0 } else { self.max * percent / 100 }
     }
 
     fn choose_at_stove(&mut self, stove: &SmallStove, choice: &Choice) -> Result<(), Refusal> {
@@ -458,7 +457,7 @@ impl Run {
                 self.next_hour();
                 Ok(())
             }
-            Choice::Rest if !stove.used => {
+            Choice::Rest if !stove.used && self.rest() > 0 => {
                 self.heal(self.rest());
                 self.stove_is_used();
                 Ok(())
