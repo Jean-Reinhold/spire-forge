@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g stroke="#1f1720" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(-.7 2.5)">
+      <path fill="none" stroke-width="13" d="M34 49q15 0 23-19"/>
+      <path fill="none" stroke="#9aa6ad" stroke-width="5" d="M34 49q15 0 23-19"/>
+      <path fill="#9aa6ad" stroke="none" d="M4 42h40q-3 14-20 14T4 42z"/>
+      <path fill="#5f6b75" stroke="none" d="M36 42h7q-3 14-19 14-6 0-10-2 19-1 22-12z"/>
+      <path fill="none" d="M4 42h40q-3 14-20 14T4 42z"/>
+      <path fill="#fff6df" stroke="none" d="M9 42q-7-10 4-13-1-9 8-11h5q9 2 8 11 11 3 5 13z"/>
+      <path fill="#f08a6b" stroke="none" d="M34 29q10 3 4 13H29q8-5 5-13z"/>
+      <path fill="none" d="M9 42q-7-10 4-13-1-9 8-11h5q9 2 8 11 11 3 5 13zM13 29q7 4 13 1M21 41q8 0 13-5"/>
+      <path fill="#d8432f" stroke="none" d="M23 4a7 7 0 1 1 0 14 7 7 0 1 1 0-14z"/>
+      <path fill="#8f2436" stroke="none" d="M28 6q5 9-5 12-4 0-6-2 11 0 11-10z"/>
+      <path fill="none" d="M23 4a7 7 0 1 1 0 14 7 7 0 1 1 0-14z"/>
+      <path fill="none" stroke="#f08a6b" stroke-width="2.5" d="M19 10q.5-2.5 3-3"/>
+    </g>
+  </g>
+</svg>
