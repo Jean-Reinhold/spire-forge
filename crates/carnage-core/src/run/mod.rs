@@ -25,6 +25,7 @@ mod loot;
 mod picks;
 mod shop;
 
+pub use finds::NO_ROOM;
 pub use house::Room;
 pub use loot::{Loot, Thing};
 pub use picks::{Pick, Source, Wish};
@@ -162,6 +163,8 @@ pub enum News {
     MaxHealth(i32),
     Tool(T),
     Sauce(SauceId),
+    /// This one did not fit into the apron, so there were coins for it.
+    NoRoom(SauceId),
     Card(DeckCard),
     Seasoned(DeckCard),
     Removed(DeckCard),

@@ -16,7 +16,7 @@ pub enum Fate {
     MaxHealth(i32),
     /// A random tool of this tier.
     Tool(Tier),
-    /// Random sauces, as long as there is room.
+    /// Random sauces. One that does not fit into the apron becomes coins.
     Sauces(usize),
     Card(CardId),
     /// A random card for this cook.

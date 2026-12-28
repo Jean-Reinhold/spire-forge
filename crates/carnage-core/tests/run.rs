@@ -2,9 +2,10 @@
 
 use carnage_core::content::cooks::CookId;
 use carnage_core::content::guests::Floor;
+use carnage_core::content::sauces::SauceId;
 use carnage_core::content::tools::ToolId;
 use carnage_core::fight::{Act, Outcome};
-use carnage_core::run::{Choice, Refusal, Room, Run, Stage, Thing};
+use carnage_core::run::{Choice, NO_ROOM, Refusal, Room, Run, Stage, Thing};
 
 /// A run that has left the lunch box behind.
 fn start(cook: CookId, seed: u64) -> Run {
@@ -181,6 +182,17 @@ fn the_pantry_gives_one_thing() {
         }
         assert!(matches!(run.stage, Stage::Doors(_)));
     }
+}
+
+#[test]
+fn a_sauce_without_room_becomes_coins() {
+    let mut run = start(CookId::Berta, 4);
+    run.sauces = vec![Some(SauceId::Gravy), Some(SauceId::Gravy), None];
+    let coins = run.coins;
+    run.stage = Stage::Pantry(vec![Thing::Sauces(SauceId::Honey, SauceId::Ketchup)]);
+    run.choose(Choice::TakeThing(0)).expect("it is there");
+    assert_eq!(run.sauces[2], Some(SauceId::Honey));
+    assert_eq!(run.coins, coins + NO_ROOM);
 }
 
 #[test]

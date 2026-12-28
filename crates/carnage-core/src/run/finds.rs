@@ -12,6 +12,8 @@ use super::{News, Run, Source, Wish};
 
 /// Coins for a cook who has every tool already.
 const NO_TOOL: i32 = 50;
+/// Coins for a sauce that does not fit into the apron.
+pub const NO_ROOM: i32 = 20;
 /// Percent of cards that belong to the cook and not to the pantry.
 const OWN: i32 = 80;
 
@@ -65,6 +67,14 @@ impl Run {
         *slot = Some(sauce);
         self.news.push(News::Sauce(sauce));
         true
+    }
+
+    /// For sauces that nobody can put back: without room, somebody pays for them.
+    pub(super) fn get_sauce_or_coins(&mut self, sauce: SauceId) {
+        if !self.get_sauce(sauce) {
+            self.get_coins(NO_ROOM);
+            self.news.push(News::NoRoom(sauce));
+        }
     }
 
     // Rolls
@@ -137,7 +147,7 @@ impl Run {
                 Fate::Sauces(count) => {
                     for _ in 0..count {
                         let sauce = self.roll_sauce();
-                        self.get_sauce(sauce);
+                        self.get_sauce_or_coins(sauce);
                     }
                 }
                 Fate::Card(id) => self.get_card(DeckCard::new(id)),

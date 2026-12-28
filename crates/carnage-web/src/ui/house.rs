@@ -7,7 +7,7 @@ use carnage_core::content::stories::End as StoryEnd;
 use carnage_core::fight::Exit;
 use carnage_core::progress::Unlocked;
 use carnage_core::run::{
-    Choice, End, Loot, Offer, Pick, Room, Run, Shop, SmallStove, Stage, Tale, Thing, Wish,
+    Choice, End, Loot, NO_ROOM, Offer, Pick, Room, Run, Shop, SmallStove, Stage, Tale, Thing, Wish,
 };
 use carnage_core::text;
 use maud::{Html, html};
@@ -468,12 +468,19 @@ fn pantry(run: &Run, things: &[Thing], grip: Option<Grip>) -> Html {
                                     }
                                 }
                                 Thing::Sauces(one, two) => {
+                                    @let free = run.sauces.iter().filter(|slot| slot.is_none()).count();
                                     button.ware type="button" data-do=(order(&command)) data-tip {
                                         span.pair { (picture("sauces", &slug(one))) (picture("sauces", &slug(two))) }
                                         span.body {
                                             strong { (one.def().name) " and " (two.def().name) }
                                             small { "Two sauces" }
                                             span.text { (rich(&text::sauce(*one))) " " (rich(&text::sauce(*two))) }
+                                            @if free < 2 {
+                                                small.why {
+                                                    @if free == 0 { "Your apron is full. " } @else { "There is room for one. " }
+                                                    "You get " (NO_ROOM) " coins for a sauce that does not fit."
+                                                }
+                                            }
                                         }
                                     }
                                 }

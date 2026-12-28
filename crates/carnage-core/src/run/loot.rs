@@ -179,8 +179,8 @@ impl Run {
             Thing::Tool(tool) => self.get_tool(tool),
             Thing::Card(card) => self.get_card(card),
             Thing::Sauces(one, two) => {
-                self.get_sauce(one);
-                self.get_sauce(two);
+                self.get_sauce_or_coins(one);
+                self.get_sauce_or_coins(two);
             }
             Thing::Coins(coins) => self.get_coins(coins),
             Thing::Spice(spice) => {

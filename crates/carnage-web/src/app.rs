@@ -7,7 +7,7 @@ use carnage_audio::Sfx;
 use carnage_core::content::guests::Rank;
 use carnage_core::fight::{Event, Refusal as Unfit};
 use carnage_core::progress::Unlocked;
-use carnage_core::run::{Choice, News as Found, Refusal, Stage};
+use carnage_core::run::{Choice, NO_ROOM, News as Found, Refusal, Stage};
 use wasm_bindgen::JsCast;
 use wasm_bindgen::prelude::*;
 use web_sys::{Document, Window};
@@ -401,6 +401,9 @@ impl App {
             let text = match found {
                 Found::Tool(tool) => format!("{} goes along.", tool.def().name),
                 Found::Sauce(sauce) => format!("{} is in your apron.", sauce.def().name),
+                Found::NoRoom(sauce) => {
+                    format!("No room for {}. You get {NO_ROOM} coins for it.", sauce.def().name)
+                }
                 Found::Card(card) => format!("{} is in your deck.", card.def().name),
                 Found::Seasoned(card) => match card.spice {
                     Some(spice) => format!("{} is on {}.", spice.name(), card.def().name),
