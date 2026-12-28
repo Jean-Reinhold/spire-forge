@@ -13,7 +13,7 @@ pub static CARDS: &[CardDef] = &[
     attack(C::RollingPin, "Rolling Pin", Basic, 1, &[hit(7)]),
     trick(C::FlourCloud, "Flour Cloud", Basic, 1, &[block(6)]),
     trick(C::SpongeCake, "Sponge Cake", Basic, 1, &[layer(Sponge, 2), block(3)]),
-    trick(C::CutTheCake, "Cut the Cake", Basic, 1, &[Do::Cut]),
+    trick(C::CutTheCake, "Cut the Cake", Basic, 1, &[Do::Cut, draw(1)]),
     trick(C::WhippedCream, "Whipped Cream", Common, 1, &[layer(Cream, 1), block(5)]),
     attack(C::RaspberryJam, "Raspberry Jam", Common, 1, &[layer(Jam, 1), hit(5)]),
     trick(C::Caramel, "Caramel", Common, 1, &[layer(Layer::Caramel, 1), give(S::Burning, 4)]),

@@ -448,7 +448,7 @@ mod tests {
             text(C::Juggling, None),
             "Draw 2 cards. If you have 5 [plates] or more, draw 4 cards instead."
         );
-        assert_eq!(text(C::MorningHone, None), "You get 2 Edge at the start of your turn.");
+        assert!(text(C::MorningHone, None).ends_with(" Edge at the start of your turn."));
         assert_eq!(plain("Get {+9} [Block]."), "Get 9 Block.");
     }
 

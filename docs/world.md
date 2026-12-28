@@ -16,9 +16,9 @@ put the fire out. Only the house knows that there is another way.
 
 | Cook | Health | Who | What they have |
 | --- | ---: | --- | --- |
-| **Berta**, the Butcher | 76 | Forty years behind the counter. Never washes her apron | Edge |
+| **Berta**, the Butcher | 70 | Forty years behind the counter. Never washes her apron | Edge |
 | **Moss**, the Forager | 66 | Goes out before dawn and comes back with something | Finds and mushrooms |
-| **Luc**, the Pastry Chef | 62 | Cries at weddings. Only because of the cake | A cake that grows |
+| **Luc**, the Pastry Chef | 66 | Cries at weddings. Only because of the cake | A cake that grows |
 | **Olli**, the Dishwasher | 72 | Not a cook. Has seen what comes back from the tables | Plates |
 
 ## The house
@@ -124,7 +124,7 @@ gold.
 | **Warm** | Heals that much at the end of the turn. Then there is 1 less |
 | **Chilled** | That much less Heat next turn |
 | **Tangled** | Your next card costs 1 more. Every card takes 1 away |
-| **Foam** | That much of your Block stays when your turn starts |
+| **Foam** | That much of your Block stays when your turn starts. Then half of the foam is gone |
 
 | Word | What it is |
 | --- | --- |

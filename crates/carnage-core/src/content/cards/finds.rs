@@ -12,10 +12,10 @@ const fn find(id: C, name: &'static str, does: &'static [Do]) -> CardDef {
 }
 
 pub static CARDS: &[CardDef] = &[
-    find(C::Hazelnut, "Hazelnut", &[hit(5)]),
-    find(C::Blackberry, "Blackberry", &[feed(3)]),
-    find(C::Nettle, "Nettle", &[give(S::Burning, 3)]),
-    find(C::DockLeaf, "Dock Leaf", &[block(4)]),
+    find(C::Hazelnut, "Hazelnut", &[hit(6)]),
+    find(C::Blackberry, "Blackberry", &[feed(4)]),
+    find(C::Nettle, "Nettle", &[give(S::Burning, 4)]),
+    find(C::DockLeaf, "Dock Leaf", &[block(5)]),
     find(C::RedCap, "Red Cap", &[Do::Mushroom(0)]),
     find(C::BlueFrill, "Blue Frill", &[Do::Mushroom(1)]),
     find(C::GoldBell, "Gold Bell", &[Do::Mushroom(2)]),

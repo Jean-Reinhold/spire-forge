@@ -129,9 +129,9 @@ impl Layer {
     /// What the layer does at the bottom of the cake.
     pub fn base(self) -> i32 {
         match self {
-            Self::Sponge | Self::Candle => 3,
-            Self::Cream | Self::Jam => 4,
-            Self::Caramel => 2,
+            Self::Cream | Self::Jam => 5,
+            Self::Sponge => 4,
+            Self::Caramel | Self::Candle => 3,
         }
     }
 }
