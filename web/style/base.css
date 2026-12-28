@@ -277,6 +277,7 @@ a {
 .empty {
   padding: 1rem 0;
   color: var(--dim);
+  text-align: center;
 }
 
 /* Buttons. Only one on a page is golden: the one that goes on. */

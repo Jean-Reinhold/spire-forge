@@ -155,6 +155,7 @@
   border-radius: 99rem;
   background: rgb(255 246 223 / 11%);
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .content {
