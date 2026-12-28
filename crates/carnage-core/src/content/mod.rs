@@ -10,3 +10,4 @@ pub mod stars;
 pub mod status;
 pub mod stories;
 pub mod tools;
+pub mod words;
