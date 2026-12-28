@@ -230,12 +230,13 @@ impl Flow {
 
     /// What Escape, Circle and Options do here.
     pub fn way_out(&self) -> Command {
-        if self.pages.is_empty() && self.grip.is_some() {
-            Command::Drop
-        } else if self.pages.is_empty() && self.run.as_ref().is_some_and(|run| !run.is_over()) {
-            Command::Open(Page::Menu)
-        } else {
-            Command::Back
+        match self.run.as_ref().filter(|run| self.pages.is_empty() && !run.is_over()) {
+            None => Command::Back,
+            Some(_) if self.grip.is_some() => Command::Drop,
+            Some(run) if run.pick.is_some_and(|pick| pick.can_cancel()) => {
+                Command::Do(Choice::Cancel)
+            }
+            Some(_) => Command::Open(Page::Menu),
         }
     }
 
