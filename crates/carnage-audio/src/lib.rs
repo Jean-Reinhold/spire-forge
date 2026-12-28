@@ -4,7 +4,10 @@
 //! iron, lids, blades, porcelain, wood, steam and fire. The music is an original waltz for
 //! accordion, plucked strings, pots and a tuba.
 
+mod music;
 mod synth;
+
+pub use music::{BARS, Stem, StemRenderer, bar_samples};
 
 use synth::{Filter, Noise, samples};
 
