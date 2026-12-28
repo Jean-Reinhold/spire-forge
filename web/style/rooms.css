@@ -357,6 +357,12 @@
   margin-top: 0.6rem;
 }
 
+.loot .sleep {
+  margin-top: 1rem;
+  color: var(--dim);
+  text-align: center;
+}
+
 .eat {
   display: flex;
   width: max-content;

@@ -92,9 +92,13 @@ fn a_boss_opens_the_way_to_the_next_floor() {
     assert_eq!(loot.tools.len(), 3);
     run.choose(Choice::TakeTool(1)).expect("one tool goes along");
     assert_eq!(run.choose(Choice::TakeTool(0)), Err(Refusal::NoSuchThing));
+    let sleep = run.sleep();
+    assert_eq!(sleep, (run.max - 10) * 7 / 10);
     run.choose(Choice::GoOn).expect("the stairs are free");
     assert_eq!((run.floor, run.hour), (Floor::Kitchen, 1));
-    assert!(run.health > 10);
+    assert_eq!(run.health, 10 + sleep);
+    run.stars = 3;
+    assert!(run.sleep() * 2 <= run.max - run.health);
 }
 
 #[test]

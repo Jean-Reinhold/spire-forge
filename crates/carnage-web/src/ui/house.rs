@@ -2,7 +2,7 @@
 
 use carnage_core::content::cooks::CookId;
 use carnage_core::content::fates::{Fate, Gift};
-use carnage_core::content::guests::{Floor, GuestId};
+use carnage_core::content::guests::{Floor, GuestId, Rank};
 use carnage_core::content::stories::End as StoryEnd;
 use carnage_core::fight::Exit;
 use carnage_core::progress::Unlocked;
@@ -322,6 +322,9 @@ fn loot(run: &Run, loot: &Loot, grip: Option<Grip>) -> Html {
                             (sign("health")) "Eat and heal " (health) " health"
                         }
                     }
+                }
+                @if loot.rank == Rank::Boss && run.sleep() > 0 {
+                    p.sleep { "On the way up, you sleep on the stairs and heal " (run.sleep()) " health." }
                 }
                 footer { (button(&act(Choice::GoOn), if nothing { "main" } else { "" }, if nothing { "Go on" } else { "Leave the rest and go on" })) }
             }

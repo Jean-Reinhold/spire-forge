@@ -35,10 +35,11 @@ pub use shop::{Offer, Shop};
 const PURSE: i32 = 60;
 /// So many sauces fit into an apron.
 const APRON: usize = 3;
-/// Percent of the maximum health that the small stove heals, and with three stars or more.
-const REST: (i32, i32) = (30, 20);
-/// Percent of the missing health that comes back between two floors.
-const STAIRS: i32 = 70;
+/// Percent of the maximum health that the small stove heals.
+const REST: i32 = 30;
+/// Percent of the missing health that comes back between two floors, and with three stars or
+/// more.
+const STAIRS: (i32, i32) = (70, 50);
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Stage {
@@ -440,17 +441,22 @@ impl Run {
     /// Between two floors, the cook sleeps on the stairs.
     fn next_floor(&mut self) {
         let Some(floor) = self.floor.next() else { return };
-        self.heal((self.max - self.health) * STAIRS / 100);
+        self.heal(self.sleep());
         self.enter_floor(floor);
         self.deal();
+    }
+
+    /// Health that comes back on the stairs.
+    pub fn sleep(&self) -> i32 {
+        let percent = if self.stars >= 3 { STAIRS.1 } else { STAIRS.0 };
+        (self.max - self.health) * percent / 100
     }
 
     // The small stove
 
     /// Health that the small stove gives back now. Nothing for somebody who is not hurt.
     pub fn rest(&self) -> i32 {
-        let percent = if self.stars >= 3 { REST.1 } else { REST.0 };
-        (self.max * percent / 100).min(self.max - self.health)
+        (self.max * REST / 100).min(self.max - self.health)
     }
 
     /// There is a card in the deck for this.

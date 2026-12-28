@@ -436,6 +436,6 @@ rules of the stars before it stay.
 | ---: | --- |
 | 1 | Guests have an eighth more health and hunger. |
 | 2 | Guests hit a tenth harder. |
-| 3 | The small stove heals only a fifth of your health. |
+| 3 | Between two floors, only half of your missing health comes back. |
 | 4 | Big appetites and bosses sit down angry. |
 | 5 | Somebody left two Soot in your deck. |
