@@ -133,6 +133,7 @@ fn every_button_does_something_on_every_page() {
         "Stove pick",
         "Shop pick",
         "Cooks",
+        "Dish",
         "Settings",
         "Help",
         "Deck",

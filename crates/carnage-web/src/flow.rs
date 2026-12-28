@@ -32,6 +32,8 @@ pub enum Tab {
 pub enum Page {
     /// Who goes in, and with how many stars.
     Cooks,
+    /// The dish of the day, before somebody goes in.
+    Dish,
     Settings,
     Help,
     Book(Tab),

@@ -66,10 +66,13 @@ pub fn content(flow: &Flow, settings: &Settings, now: Moment) -> Shown {
         (Some(run), None) => house::stage(run, flow),
         (None, _) => pages::title(flow, now.day),
     };
-    let saved = || flow.vault.run().map(|(run, _)| run);
     let page = flow.page().and_then(|page| {
         Some(match (page, &flow.run) {
-            (Page::Cooks, _) => pages::cooks(flow.order, &flow.progress, saved().as_ref()),
+            (Page::Cooks, _) => {
+                let saved = flow.vault.run();
+                pages::cooks(flow.order, &flow.progress, saved.as_ref().map(|(run, _)| run))
+            }
+            (Page::Dish, _) => pages::dish(now.day, &flow.progress, flow.vault.run().as_ref()),
             (Page::Settings, _) => pages::settings(settings, now.full_screen),
             (Page::Help, _) => pages::help(),
             (Page::Book(tab), _) => pages::book(tab, &flow.progress),

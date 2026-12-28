@@ -14,7 +14,7 @@ use maud::{Html, html};
 use super::house::{cook_and_stars, rooms_left, whereabouts};
 use super::parts::{
     aloud, as_card, back, button, card_still, cook_picture, count, guest_picture, order, picture,
-    sign, slug, tool_tip,
+    sign, slug, stars, tool_tip,
 };
 use crate::flow::{Command, Flow, Order, Page, Slider, Switch, Tab, dish_of};
 use crate::save::Settings;
@@ -45,7 +45,7 @@ pub fn title(flow: &Flow, day: u32) -> Html {
                     (picture("rooms", "dinner"))
                     span { strong { "Go in" } small { "Choose who is hungry for trouble" } }
                 }
-                button.entry type="button" data-do=(super::parts::order(&Command::Daily)) {
+                button.entry type="button" data-do=(super::parts::order(&Command::Open(Page::Dish))) {
                     (picture("rooms", "story"))
                     span {
                         strong { "Dish of the day" }
@@ -144,10 +144,51 @@ pub fn cooks(order: Order, progress: &Progress, saved: Option<&Run>) -> Html {
                             @if order.stars == 0 { li { (levels::text(0)) } }
                         }
                     }
-                    @if let Some(run) = saved {
-                        p.why { (run.cook.def().name) " is still in there: " (whereabouts(run.floor, run.hour)) ". Going in now ends that night." }
-                    }
+                    (warning(saved))
                     (button(&Command::Start, "main", "Go in"))
+                }
+            }
+        },
+    )
+}
+
+/// A run that waits ends when another one begins. Nobody should find that out afterwards.
+fn warning(saved: Option<&Run>) -> Html {
+    html! {
+        @if let Some(run) = saved {
+            p.why { (run.cook.def().name) " is still in there: " (whereabouts(run.floor, run.hour)) ". Going in now ends that night." }
+        }
+    }
+}
+
+/// The dish of the day. `saved` is the run that waits, with its day.
+pub fn dish(day: u32, progress: &Progress, saved: Option<&(Run, Option<u32>)>) -> Html {
+    let (order, _) = dish_of(day);
+    let def = order.cook.def();
+    let tried = progress.day.as_ref().filter(|night| night.day == Some(day));
+    let is_todays = |(_, own): &&(Run, Option<u32>)| *own == Some(day);
+    let today = saved.filter(is_todays).map(|(run, _)| run);
+    let other = saved.filter(|saved| !is_todays(saved)).map(|(run, _)| run);
+    sheet(
+        "dish",
+        "Dish of the day",
+        &html! {
+            figure.host { (cook_picture(order.cook)) }
+            div.about {
+                h2 { (def.name) small { (def.trade) } @if order.stars > 0 { " " (stars(order.stars)) } }
+                p { "Today, everybody gets the same cook, the same doors and the same luck. Only the first try counts." }
+                ul.rules { @for number in 1..=order.stars { li { (levels::text(number)) } } }
+            }
+            div.level {
+                @if let Some(run) = today {
+                    p { "You are in the middle of it: " (whereabouts(run.floor, run.hour)) "." }
+                    (button(&Command::Daily, "main", "Go on"))
+                } @else {
+                    @if let Some(night) = tried {
+                        p { "Your first try today: " (reached(night)) ". From now on it is practice." }
+                    }
+                    (warning(other))
+                    (button(&Command::Daily, "main", if tried.is_some() { "Go in again" } else { "Go in" }))
                 }
             }
         },
@@ -457,7 +498,6 @@ pub fn quit(run: &Run) -> Html {
 
 #[cfg(test)]
 mod tests {
-    use super::super::parts::stars;
     use super::*;
 
     #[test]
