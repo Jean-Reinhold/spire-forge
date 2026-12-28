@@ -12,6 +12,9 @@ use super::*;
 use crate::save::{Settings, Shelf};
 use crate::ui::{self, Moment};
 
+mod paths;
+
+/// The dish of this day is Luc's, as in `docs/model`.
 const NOW: Now = Now { seed: 7, day: 20_814 };
 
 /// The storage of a browser.
