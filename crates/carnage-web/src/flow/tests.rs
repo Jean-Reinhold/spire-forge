@@ -204,6 +204,13 @@ fn only_the_first_try_is_the_dish_of_the_day() {
     flow.obey(Command::Daily, NOW);
     assert_eq!(flow.day, Some(NOW.day));
     let first = flow.run.as_ref().map(|run| (run.cook, run.seed));
+    // Whoever leaves and comes back is still in the first try.
+    flow.obey(Command::Do(Choice::Gift(0)), NOW);
+    let stage = flow.run.as_ref().map(|run| run.stage.clone());
+    flow.obey(Command::Leave, NOW);
+    flow.obey(Command::Daily, NOW);
+    assert_eq!(flow.run.as_ref().map(|run| run.stage.clone()), stage);
+    assert_eq!((flow.day, flow.progress.runs), (Some(NOW.day), 0));
     flow.obey(Command::GiveUp, NOW);
     flow.obey(Command::Leave, NOW);
     flow.obey(Command::Daily, Now { seed: 99, ..NOW });

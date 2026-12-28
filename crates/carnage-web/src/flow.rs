@@ -268,6 +268,10 @@ impl Flow {
                 self.begin(self.order, now.seed, None)
             }
             Command::Daily => {
+                // Today's dish waits already. A second one would count as the first try, too.
+                if self.vault.run().is_some_and(|(_, day)| day == Some(now.day)) {
+                    return self.go_on();
+                }
                 let (order, seed) = dish_of(now.day);
                 // Only the first try of a day is written down as such.
                 let first = self.progress.day.as_ref().is_none_or(|old| old.day != Some(now.day));
