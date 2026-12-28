@@ -9,6 +9,9 @@ use crate::input::listen;
 
 const MARGIN: f64 = 8.0;
 
+/// How far a card comes up out of the hand, as a part of its width.
+const RISE: f64 = 0.78;
+
 /// The interface while the player moves the focus with keys or a controller.
 const STEERED: &str = "#ui:not([data-device=mouse], [data-device=touch])";
 
@@ -62,14 +65,18 @@ fn show(tip: &HtmlElement, owner: &Element) {
         value.ok().and_then(|value| value.as_f64()).unwrap_or(0.0)
     };
     let (wide, high) = (page(window.inner_width()), page(window.inner_height()));
-    // A card is read next to it. Everything else has its tooltip above or below.
-    let beside = owner.class_list().contains("card");
+    // On a page full of cards, a card is read next to it. Everything else has its tooltip above
+    // or below, so that a hand hides neither the other cards nor the health of the guests.
+    let in_hand = owner.closest(".hand").ok().flatten().is_some();
+    let beside = owner.class_list().contains("card") && !in_hand;
     let (left, top) = if beside {
         let right = near.right() + MARGIN;
         let fits = right + size.width() + MARGIN <= wide;
         (if fits { right } else { near.left() - size.width() - MARGIN }, near.top())
     } else {
-        let above = near.top() - size.height() - MARGIN;
+        // A card of the hand is about to come up, see style/hand.css.
+        let rises = if in_hand { near.width() * RISE } else { 0.0 };
+        let above = near.top() - rises - size.height() - MARGIN;
         let top = if above >= MARGIN { above } else { near.bottom() + MARGIN };
         (near.left() + (near.width() - size.width()) / 2.0, top)
     };

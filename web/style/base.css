@@ -370,6 +370,12 @@ a {
   font-size: 0.88rem;
   line-height: 1.36;
   pointer-events: none;
+  /* Whoever only passes by does not need it. */
+  animation: show 0.14s 0.4s both;
+}
+
+#ui[data-device="touch"] #tip {
+  animation-delay: 0s;
 }
 
 #tip > strong {
