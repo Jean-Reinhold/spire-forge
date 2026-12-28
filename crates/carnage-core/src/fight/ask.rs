@@ -28,6 +28,7 @@ impl Ask {
     pub fn text(&self) -> String {
         let count = match (self.least, self.most) {
             (1, 1) => "a card".to_owned(),
+            (_, 1) => "a card or none".to_owned(),
             (least, most) if least == most => format!("{most} cards"),
             (_, most) => format!("up to {most} cards"),
         };

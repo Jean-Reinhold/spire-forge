@@ -87,7 +87,7 @@ Sharpens her knife and decides whether one big cut or many small ones are better
 | <img src="../assets/cards/lunch-rush.svg" width="80" alt=""> | **Lunch Rush**<br>Rare | 2 | Attack | Deal 5 damage once for each other card in your hand. |
 | <img src="../assets/cards/last-cut.svg" width="80" alt=""> | **Last Cut**<br>Rare | 1 | Attack | Deal 12 damage. If a guest leaves, get 2 Heat and draw 2 cards. |
 | <img src="../assets/cards/whole-hog.svg" width="80" alt=""> | **Whole Hog**<br>Rare | 3 | Dish | 3 portions.<br>Raw: Deal 4 damage to all guests.<br>Done in 2: Deal 10 damage to all guests.<br>Burnt in 5: Deal 6 damage to all guests. |
-| <img src="../assets/cards/good-knife.svg" width="80" alt=""> | **The Good Knife**<br>Rare | 2 | Habit | The first 1 hits of every turn take no Edge away. |
+| <img src="../assets/cards/good-knife.svg" width="80" alt=""> | **The Good Knife**<br>Rare | 2 | Habit | The first hit of every turn takes no Edge away. |
 | <img src="../assets/cards/forty-years.svg" width="80" alt=""> | **Forty Years**<br>Rare | 2 | Habit | Whenever you get Edge, you get 1 more. |
 
 ### Moss's cards
@@ -150,7 +150,7 @@ Builds a cake. The higher a layer sits, the more it does. A bite knocks one off.
 | <img src="../assets/cards/birthday-candles.svg" width="80" alt=""> | **Birthday Candles**<br>Uncommon | 1 | Trick | Put 2 layers of Candle on your cake. |
 | <img src="../assets/cards/puff-pastry.svg" width="80" alt=""> | **Puff Pastry**<br>Uncommon | 1 | Dish | Raw: Feed a guest 2.<br>Done in 2: Feed a guest 17.<br>Burnt in 3: Put a Soot into your discard pile. |
 | <img src="../assets/cards/steady-hands.svg" width="80" alt=""> | **Steady Hands**<br>Uncommon | 1 | Habit | The cake does not lose layers. |
-| <img src="../assets/cards/proofing.svg" width="80" alt=""> | **Proofing**<br>Uncommon | 1 | Habit | At the start of your turn, the cake gets 1 layers of Sponge. |
+| <img src="../assets/cards/proofing.svg" width="80" alt=""> | **Proofing**<br>Uncommon | 1 | Habit | At the start of your turn, the cake gets a layer of Sponge. |
 | <img src="../assets/cards/sweet-tooth.svg" width="80" alt=""> | **Sweet Tooth**<br>Uncommon | 1 | Habit | Whenever you feed a guest, you get 3 Block. |
 | <img src="../assets/cards/double-decker.svg" width="80" alt=""> | **Double Decker**<br>Rare | 2 | Trick | Put every layer of your cake on top of it once more. Used up. |
 | <img src="../assets/cards/cake-for-everybody.svg" width="80" alt=""> | **Cake for Everybody**<br>Rare | 2 | Trick | Cut your cake. Everything that it does to a guest, it does to all of them. |
@@ -190,7 +190,7 @@ Piles up plates to throw or wash them. At ten plates the pile falls on everybody
 | <img src="../assets/cards/full-sink.svg" width="80" alt=""> | **Full Sink**<br>Rare | 1 | Trick | Get 2 Block for each plate. |
 | <img src="../assets/cards/five-minutes.svg" width="80" alt=""> | **Five Minutes Off**<br>Rare | 0 | Trick | Get 1 Heat. If you have 6 plates or more, get 3 Heat instead. Used up. |
 | <img src="../assets/cards/unbreakable.svg" width="80" alt=""> | **Unbreakable**<br>Rare | 2 | Habit | When the pile falls, it does not fall on you. |
-| <img src="../assets/cards/conveyor-belt.svg" width="80" alt=""> | **Conveyor Belt**<br>Rare | 2 | Habit | Whenever you play a card, you get 1 plates. |
+| <img src="../assets/cards/conveyor-belt.svg" width="80" alt=""> | **Conveyor Belt**<br>Rare | 2 | Habit | Whenever you play a card, you get a plate. |
 
 ### The pantry
 
@@ -211,8 +211,8 @@ Every cook can find these.
 | <img src="../assets/cards/low-flame.svg" width="80" alt=""> | **Low Flame**<br>Uncommon | 1 | Habit | Dishes need 2 turns longer to burn. |
 | <img src="../assets/cards/extra-burner.svg" width="80" alt=""> | **Extra Burner**<br>Uncommon | 1 | Habit | You have 1 more burner. |
 | <img src="../assets/cards/banquet.svg" width="80" alt=""> | **Banquet**<br>Rare | 3 | Dish | Raw: Feed all guests 4.<br>Done in 2: Feed all guests 15. Get 15 Block.<br>Burnt in 4: Get 8 Block. |
-| <img src="../assets/cards/house-special.svg" width="80" alt=""> | **House Special**<br>Rare | 2 | Habit | Whenever you serve a dish that is done, you draw 1 cards. |
-| <img src="../assets/cards/long-arms.svg" width="80" alt=""> | **Long Arms**<br>Rare | 2 | Habit | You draw until you hold 1 more cards. |
+| <img src="../assets/cards/house-special.svg" width="80" alt=""> | **House Special**<br>Rare | 2 | Habit | Whenever you serve a dish that is done, you draw a card. |
+| <img src="../assets/cards/long-arms.svg" width="80" alt=""> | **Long Arms**<br>Rare | 2 | Habit | You draw until you hold 1 more card. |
 | <img src="../assets/cards/slow-cooker.svg" width="80" alt=""> | **Slow Cooker**<br>Rare | 1 | Habit | At the end of your turn, every dish on the stove gives 3 Block. |
 | <img src="../assets/cards/silver-spoon.svg" width="80" alt=""> | **Silver Spoon**<br>From cards and stories | 0 | Attack | Deal 4 damage. Feed a guest 3. |
 | <img src="../assets/cards/mothers-bread.svg" width="80" alt=""> | **Mother's Bread**<br>From cards and stories | 1 | Dish | Raw: Heal 2 health.<br>Done in 1: Heal 7 health.<br>Never burns.<br>Used up. |
@@ -381,7 +381,7 @@ stars, and the damage is what arrives without Block.
 | <img src="../assets/guests/cork.svg" width="96" alt=""> | **Cork** | 29 to 33 | Does not eat | **Fizz:** Gets 6 Block.<br>**Hiss:** Gets 6 Block. Gives you 1 Salted.<br>**Pop:** Hits for 21. |
 | <img src="../assets/guests/mousetrap.svg" width="96" alt=""> | **The Mousetrap**<br>Big appetite | 52 to 56 | Does not eat | **Set the spring:** When you play an attack, it snaps and deals 12 damage to you. Gets 8 Block.<br>**Bait:** Hits for 8. Gives you 1 Limp.<br>**Snap shut:** Hits for 19. |
 | <img src="../assets/guests/runaway-dough.svg" width="96" alt=""> | **Runaway Dough**<br>Big appetite | 51 to 55 | 48 | Gets 6 health at the end of its turn, and its maximum goes up.<br>**Spread:** Hits for 11.<br>**Stick:** Hits for 6. Gives you 2 Tangled.<br>**Fold over:** Hits for 17. |
-| <img src="../assets/guests/stockpot.svg" width="96" alt=""> | **The Stockpot**<br>Boss | 138 | Does not eat | There are 1 things in the pot. A hit of 10 or more knocks one out.<br>**Into the pot:** Hits for 8. Puts 2 more things into the pot.<br>**Stir:** Gets 10 Block. Gives you 1 Limp. Puts another thing into the pot.<br>**Boil over:** Hits for 6. One hit for each thing in the pot. Then the pot is empty. |
+| <img src="../assets/guests/stockpot.svg" width="96" alt=""> | **The Stockpot**<br>Boss | 138 | Does not eat | There is 1 thing in the pot. A hit of 10 or more knocks it out.<br>**Into the pot:** Hits for 8. Puts 2 more things into the pot.<br>**Stir:** Gets 10 Block. Gives you 1 Limp. Puts another thing into the pot.<br>**Boil over:** Hits for 6. One hit for each thing in the pot. Then the pot is empty. |
 | <img src="../assets/guests/barrel.svg" width="96" alt=""> | **The Barrel**<br>Boss | 130 | 104 | Gets 3 Anger at the end of its turn. 15 damage or 8 food in one turn let the pressure out.<br>**Drip:** Hits for 9.<br>**Slosh:** Hits for 5 × 2.<br>**Creak:** Gets 12 Block. Gives you 2 Salted.<br>**Pull the bung:** Hits for 16. |
 
 ### The Kitchen
