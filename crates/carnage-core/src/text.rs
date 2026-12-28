@@ -42,7 +42,12 @@ pub fn dish(card: &Card, state: State, fight: Option<&Fight>) -> String {
 }
 
 pub fn sauce(id: SauceId) -> String {
-    Writer { card: None, fight: None }.sentences(id.def().does)
+    effects(id.def().does)
+}
+
+/// Effects that belong to no card.
+pub fn effects(does: &[Do]) -> String {
+    Writer { card: None, fight: None }.sentences(does)
 }
 
 /// What a guest is about to do. The damage is on the sign already, so it is not said again.

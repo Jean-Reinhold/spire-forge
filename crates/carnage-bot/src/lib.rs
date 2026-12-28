@@ -10,6 +10,7 @@ use carnage_core::run::{Choice, Run, Stage};
 
 pub mod house;
 pub mod power;
+pub mod reference;
 pub mod table;
 pub mod trace;
 
