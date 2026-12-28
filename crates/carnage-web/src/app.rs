@@ -377,6 +377,12 @@ impl App {
         }
         self.show.add(beats);
         self.say_what_was_found();
+        let steers = !matches!(self.controls.device(), Device::Mouse | Device::Touch);
+        // A card was played, or put back. Whoever steers goes on with the next one.
+        let put_down = news == News::Changed && self.flow.grip.is_none();
+        if steers && self.flow.is_fighting() && (news == News::Table || put_down) {
+            self.ui.point_at_hand();
+        }
         // While something still happens, the page follows it beat by beat.
         if self.show.is_running() && self.flow.page().is_none() && news != News::Changed {
             return;
@@ -386,7 +392,6 @@ impl App {
             // The focus returns to the button that opened the page.
             self.ui.point_at(&Command::Open(page));
         }
-        let steers = !matches!(self.controls.device(), Device::Mouse | Device::Touch);
         let waits = self.document.query_selector("[data-aims]:not(.card)").ok().flatten().is_some();
         if steers && waits {
             self.ui.point_at_guests();

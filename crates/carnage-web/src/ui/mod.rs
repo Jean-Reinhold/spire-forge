@@ -14,7 +14,7 @@ mod parts;
 mod table;
 mod tips;
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use carnage_core::fight::{Event, Fight};
@@ -174,6 +174,8 @@ pub struct Ui {
     page: HtmlElement,
     toasts: HtmlElement,
     queue: Rc<RefCell<Vec<Command>>>,
+    /// The place in the hand that had the focus last.
+    card: Rc<Cell<usize>>,
     pub motion: Motion,
     /// The name of the page on top when it was last drawn.
     top: Option<Page>,
@@ -243,6 +245,12 @@ impl Ui {
                 }
             });
         }
+        let card = Rc::new(Cell::new(0));
+        let last = Rc::clone(&card);
+        listen::<web_sys::Event>(&stage, "focusin", true, move |event| {
+            let place = closest(&event, ".hand .card").and_then(|own| focus::place_in_hand(&own));
+            last.set(place.unwrap_or(last.get()));
+        });
         tips::watch(document, &root)?;
         Ok(Self {
             scene: element(document, "scene")?,
@@ -254,6 +262,7 @@ impl Ui {
             document: document.clone(),
             root,
             queue,
+            card,
             top: None,
         })
     }
@@ -293,7 +302,16 @@ impl Ui {
                 Some(card) => focus::focus(&card),
                 None => focus::first(&self.stops()),
             }
+        } else if self.is_asked_elsewhere() {
+            focus::first(&self.stops());
         }
+    }
+
+    /// There is a question on the table, and the focus is still behind it.
+    fn is_asked_elsewhere(&self) -> bool {
+        let question = self.stage.query_selector(".question").ok().flatten();
+        let active = self.document.active_element();
+        question.is_some_and(|question| !question.contains(active.as_deref()))
     }
 
     /// The layer that reacts now.
@@ -327,6 +345,18 @@ impl Ui {
         });
         if let Some(guest) = guests {
             focus::focus(&guest);
+        }
+    }
+
+    /// Puts the focus back into the hand, where it was last. At the stove it stays, because
+    /// there can be more to serve.
+    pub fn point_at_hand(&self) {
+        let active = self.document.active_element();
+        let stays = |active: Element| active.closest(".hand, .stove, .question").ok().flatten();
+        if active.and_then(stays).is_none()
+            && let Some(card) = focus::hand_card(&self.stage, self.card.get())
+        {
+            focus::focus(&card);
         }
     }
 
