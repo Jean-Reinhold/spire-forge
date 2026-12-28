@@ -95,15 +95,15 @@ pub fn watch(
             if !dragged.moving {
                 return;
             }
+            // The dragged thing lets the pointer through only until its class is gone.
+            let place = (f64::from(event.client_x()), f64::from(event.client_y()));
+            let target = target(&page, place.0, place.1).filter(|_| name == "pointerup");
             clicks.set(name == "pointerup");
             let _ = dragged.element.class_list().remove_1("dragged");
             let _ = dragged.element.style().remove_property("translate");
             let _ = top.remove_attribute("data-dragging");
             mark(&page, None);
-            let place = (f64::from(event.client_x()), f64::from(event.client_y()));
-            if name == "pointerup"
-                && let Some(target) = target(&page, place.0, place.1)
-            {
+            if let Some(target) = target {
                 commands.borrow_mut().extend(command(&dragged.element, &target));
             }
         });
