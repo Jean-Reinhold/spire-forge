@@ -289,6 +289,8 @@ impl Run {
             return match choice {
                 Choice::Pick(place) => self.pick_card(place),
                 Choice::Cancel => self.cancel_pick(),
+                Choice::Drink(place) => self.drink(place),
+                Choice::PourAway(place) => self.pour_away(place),
                 _ => Err(Refusal::NotNow),
             };
         }
@@ -297,10 +299,7 @@ impl Run {
             (Stage::Fight(_), Choice::GoOn) => self.leave_table(),
             (Stage::Fight(_), _) => Err(Refusal::NotNow),
             (_, Choice::Drink(place)) => self.drink(place),
-            (_, Choice::PourAway(place)) => {
-                let slot = self.sauces.get_mut(place).ok_or(Refusal::NoSuchThing)?;
-                slot.take().map(drop).ok_or(Refusal::NoSuchThing)
-            }
+            (_, Choice::PourAway(place)) => self.pour_away(place),
             (Stage::Lunch(gifts), Choice::Gift(place)) => {
                 let gift = *gifts.get(place).ok_or(Refusal::NoSuchThing)?;
                 self.befall(gift.def().does, Source::Lunch);
@@ -520,6 +519,11 @@ impl Run {
         *slot = None;
         self.heal(health);
         Ok(())
+    }
+
+    fn pour_away(&mut self, place: usize) -> Result<(), Refusal> {
+        let slot = self.sauces.get_mut(place).ok_or(Refusal::NoSuchThing)?;
+        slot.take().map(drop).ok_or(Refusal::NoSuchThing)
     }
 
     /// Every card of the deck that is not a mess.
