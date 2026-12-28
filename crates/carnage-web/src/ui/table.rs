@@ -349,6 +349,7 @@ fn stove(fight: &Fight, look: Look) -> Html {
                 {
                     (sign("stoke"))
                     span { "Fire" small { @if left > 0 { "+1 Heat" } @else { "has enough" } } }
+                    kbd.x aria-hidden="true" {}
                     (tip("The fire", &format!(
                         "Put a card into the fire and get 1 [Heat]. You can do that {} in every turn. \
                          A [mess] is gone for good.",
@@ -476,6 +477,7 @@ fn low(fight: &Fight, busy: bool) -> Html {
                     @else if outlook > 0 { "+" (outlook) " health" }
                     @else { "nothing hurts" }
                 }
+                kbd.y aria-hidden="true" {}
             }
         }
     }

@@ -923,6 +923,7 @@
 
 /* The door of the oven, where a card becomes Heat. */
 .fire {
+  position: relative;
   display: grid;
   justify-items: center;
   gap: 0.15rem;

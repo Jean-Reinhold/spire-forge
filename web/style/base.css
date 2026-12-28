@@ -446,9 +446,10 @@ a {
   gap: 0.35rem;
 }
 
-#ui:not(:has(> #stage > .table)) #prompts .fight,
-#ui:has(> #page:not([hidden])) #prompts .fight {
-  display: none;
+/* At the table, that corner belongs to the piles. */
+#ui:has(> #stage > .table):has(> #page[hidden]) #prompts {
+  top: calc(var(--top) + 4.3rem);
+  bottom: auto;
 }
 
 kbd {
@@ -460,6 +461,19 @@ kbd {
   border-radius: 50%;
   background: var(--ink);
   font: 700 0.75rem / 1 Rubik, sans-serif;
+}
+
+/* The key or the button for something sits on its corner. */
+button > kbd {
+  position: absolute;
+  top: -0.6rem;
+  right: -0.4rem;
+  display: none;
+  color: var(--cream);
+}
+
+#ui:is([data-device="keys"], [data-device="pad"], [data-device="playstation"]) button > kbd {
+  display: grid;
 }
 
 kbd.a::before {
@@ -476,6 +490,14 @@ kbd.x::before {
 
 kbd.y::before {
   content: "Y";
+}
+
+[data-device="keys"] kbd.x::before {
+  content: "F";
+}
+
+[data-device="keys"] kbd.y::before {
+  content: "E";
 }
 
 [data-device="playstation"] kbd::before {
