@@ -61,7 +61,11 @@ impl Fight {
             guest.fed = 0;
         }
         self.tell(Event::TurnBegins(self.turn));
-        self.body.block = self.body.block.min(self.body.amount(S::Foam));
+        let foam = self.body.amount(S::Foam);
+        self.body.block = self.body.block.min(foam);
+        if foam > 0 {
+            self.change(Who::Cook, S::Foam, foam / 2 - foam);
+        }
         self.ends(S::CakeStand);
         if self.turn > 1 {
             self.cook_all(1);
@@ -113,7 +117,7 @@ impl Fight {
     /// Tools that work once, at the start of a fight.
     fn tools_at_start(&mut self) {
         for (tool, status, amount) in
-            [(T::LeatherBelt, S::Edge, 2), (T::RubberDuck, S::Foam, 4), (T::WoolSocks, S::Warm, 3)]
+            [(T::LeatherBelt, S::Edge, 2), (T::RubberDuck, S::Foam, 8), (T::WoolSocks, S::Warm, 3)]
         {
             if self.uses(tool) {
                 self.later(Step::Give(Who::Cook, status, amount));

@@ -47,7 +47,7 @@ statuses! {
     Warm "Warm" good "Heals {} health at the end of the turn. Then there is 1 less."
     Chilled "Chilled" bad "{} less Heat next turn."
     Tangled "Tangled" bad "The next {} cards cost 1 more."
-    Foam "Foam" good "Up to {} of your Block stay when your turn starts."
+    Foam "Foam" good "Up to {} of your Block stay when your turn starts. Then half of the foam is gone."
 
     // Berta
     MorningHone "Morning Hone" good "You get {} Edge at the start of your turn."

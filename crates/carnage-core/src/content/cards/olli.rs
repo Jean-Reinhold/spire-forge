@@ -42,7 +42,7 @@ pub static CARDS: &[CardDef] = &[
     habit(C::DishRack, "Dish Rack", Uncommon, 1, &[gain(S::DishRack, 5)]),
     habit(C::RinseCycle, "Rinse Cycle", Uncommon, 1, &[gain(S::RinseCycle, 2)]),
     habit(C::Clatter, "Clatter", Uncommon, 1, &[gain(S::Clatter, 2)]),
-    trick(C::SoapBubbles, "Soap Bubbles", Uncommon, 1, &[block(6), gain(S::Foam, 5)]),
+    trick(C::SoapBubbles, "Soap Bubbles", Uncommon, 1, &[block(6), gain(S::Foam, 8)]),
     trick(
         C::Juggling,
         "Juggling",
