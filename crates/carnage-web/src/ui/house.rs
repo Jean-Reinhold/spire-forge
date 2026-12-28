@@ -60,7 +60,7 @@ fn open_bottle(run: &Run, grip: Option<Grip>) -> Html {
     let Some(Grip::Sauce(place)) = grip else { return html! {} };
     let Some(sauce) = run.sauces.get(place).copied().flatten() else { return html! {} };
     html! {
-        aside.held.glass data-key="held" {
+        aside.held data-key="held" data-for="sauce" {
             div.bottle {
                 (picture("sauces", &slug(sauce)))
                 strong { (sauce.def().name) }
