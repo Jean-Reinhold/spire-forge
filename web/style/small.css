@@ -1,0 +1,699 @@
+/* Phones, tablets and small windows. This file comes last. */
+
+/* Small windows */
+
+@media (max-width: 1100px) {
+  :root {
+    --hand-wide: 54vw;
+  }
+
+  .table {
+    column-gap: 0.4rem;
+  }
+
+  .top .place {
+    display: none;
+  }
+
+  .stove {
+    padding-inline: 0.5rem;
+  }
+
+  .shelves {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .frames {
+    gap: 1.2rem;
+  }
+}
+
+/* A phone or a tablet that stands upright: guests above, cook and stove below them, and the
+   hand under the thumbs. */
+
+@media (orientation: portrait) and (max-width: 950px) {
+  :root {
+    --hand-card: min(25.5vw, 9rem);
+    --low: calc(4.1rem + var(--bottom));
+    --hand-high: calc(var(--hand-card) * 1.5 + var(--low));
+    --hand-wide: 94vw;
+    --left: max(0.6rem, env(safe-area-inset-left, 0px));
+    --right: max(0.6rem, env(safe-area-inset-right, 0px));
+    --top: max(0.4rem, env(safe-area-inset-top, 0px));
+    --bottom: max(0.55rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  #scene img {
+    height: 72%;
+  }
+
+  #scene {
+    background: var(--ink);
+  }
+
+  .table {
+    --figure: 27vh;
+
+    grid-template:
+      "top top" auto
+      "guests guests" minmax(0, 1fr)
+      "cook stove" minmax(8.6rem, 25vh)
+      "hand hand" var(--hand-high) / minmax(0, 1fr) auto;
+    gap: 0.3rem 0.5rem;
+  }
+
+  /* Purse and menu, and below them everything that the cook carries. */
+  .top {
+    flex-wrap: wrap;
+    min-height: 0;
+    padding: 0.25rem 0.35rem 0.25rem 0.8rem;
+    border-radius: 1.4rem;
+  }
+
+  .purse {
+    flex: 1;
+  }
+
+  .top nav {
+    order: 1;
+  }
+
+  .top nav button {
+    min-width: 2.6rem;
+    height: 2.5rem;
+  }
+
+  .apron {
+    order: 2;
+  }
+
+  .top .tools {
+    order: 3;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .top .tools li {
+    flex: none;
+  }
+
+  .plate {
+    min-height: 4.3rem;
+    font-size: 0.8rem;
+  }
+
+  .guest .plate {
+    padding-inline: 0.7rem 0.3rem;
+  }
+
+  .sign.now {
+    padding: 0.18rem 0.4rem;
+    font-size: 1.15rem;
+  }
+
+  .cake,
+  .pile {
+    right: -0.6rem;
+    bottom: 4.6rem;
+    width: 4.2rem;
+  }
+
+  .cake .layer {
+    bottom: calc(0.15rem + var(--i) * 0.8rem);
+  }
+
+  .pile .dish {
+    bottom: calc(var(--i) * 0.45rem - 1rem);
+  }
+
+  .stove {
+    gap: 0.4rem;
+    margin-bottom: 0.2rem;
+    padding: 0.45rem 0.45rem 0.35rem;
+  }
+
+  .burners {
+    gap: 0.3rem;
+  }
+
+  .burner {
+    --pan: min(15vw, 6rem);
+
+    min-height: calc(var(--pan) + 2.35rem);
+  }
+
+  .stove:is([data-count="3"], [data-count="4"]) .burner {
+    --pan: min(11.5vw, 4.4rem);
+
+    min-height: calc(var(--pan) + 1.3rem);
+  }
+
+  .stove:is([data-count="3"], [data-count="4"]) .state small {
+    display: none;
+  }
+
+  .fire {
+    width: 4.1rem;
+  }
+
+  .fire img {
+    width: 2.4rem;
+  }
+
+  .hand .card {
+    bottom: calc(var(--low) + 0.4rem - var(--dd) * 0.1rem);
+  }
+
+  .hand .card[aria-pressed="true"],
+  #ui:not([data-device="mouse"], [data-device="touch"]) .hand .card:focus {
+    scale: 1.2;
+    translate: 0 calc(var(--card) * -0.2);
+  }
+
+  .played {
+    top: 44%;
+    left: 50%;
+  }
+
+  .low {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .low .end {
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.3rem;
+    padding: 0.45rem 0.6rem 0.5rem;
+  }
+
+  .heat {
+    width: 4.1rem;
+    height: 4.1rem;
+  }
+
+  .heat b {
+    margin-top: 1.1rem;
+    font-size: 1.9rem;
+  }
+
+  .stack {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .stack img {
+    width: 2rem;
+  }
+
+  .mother.glass:is([data-at="signs"], [data-at="bars"], [data-at="doors"]) {
+    top: auto;
+    bottom: calc(var(--bottom) + 0.4rem);
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .mother.glass:is([data-at="cook"], [data-at="stove"], [data-at="fire"], [data-at="hand"]) {
+    top: calc(var(--top) + 5.6rem);
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  #prompts {
+    display: none !important;
+  }
+}
+
+/* A phone on its side has little height. */
+
+@media (orientation: landscape) and (max-height: 520px) {
+  html {
+    font-size: 13.5px;
+  }
+
+  :root {
+    --hand-card: 6.2rem;
+    --hand-high: 5.2rem;
+    --hand-wide: 52vw;
+    --top: max(0.25rem, env(safe-area-inset-top, 0px));
+    --bottom: max(0.4rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .table {
+    --figure: 40vh;
+  }
+
+  .top {
+    min-height: 2.6rem;
+    padding-block: 0.1rem;
+  }
+
+  .top nav button {
+    height: 2.4rem;
+  }
+
+  .apron {
+    padding-block: 0;
+  }
+
+  .hand .card {
+    bottom: calc(var(--card) * -0.62 - var(--dd) * 0.1rem);
+  }
+
+  .plate {
+    min-height: 3.7rem;
+    font-size: 0.8rem;
+  }
+
+  .signs {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.15rem;
+  }
+
+  .sign.now {
+    font-size: 1.1rem;
+  }
+
+  .stove {
+    margin-bottom: 0.2rem;
+    padding: 0.4rem;
+  }
+
+  .burner {
+    --pan: 3.9rem;
+  }
+
+  .stove:is([data-count="3"], [data-count="4"]) .burner {
+    --pan: 2.9rem;
+
+    min-height: calc(var(--pan) + 1.2rem);
+  }
+
+  .stove:is([data-count="3"], [data-count="4"]) .state small {
+    display: none;
+  }
+
+  .fire {
+    width: 4.2rem;
+  }
+
+  .fire img {
+    width: 2.2rem;
+  }
+
+  .cake,
+  .pile {
+    bottom: 3.8rem;
+    width: 3.6rem;
+  }
+
+  .cake .layer {
+    bottom: calc(0.1rem + var(--i) * 0.7rem);
+  }
+
+  .heat {
+    width: 4.4rem;
+    height: 4.4rem;
+  }
+
+  .heat b {
+    margin-top: 1.2rem;
+    font-size: 2rem;
+  }
+
+  .stack {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .stack img {
+    width: 2rem;
+  }
+
+  .end {
+    min-width: 8rem;
+    padding: 0.35rem 0.9rem 0.4rem;
+  }
+
+  .mother.glass {
+    top: calc(var(--top) + 3rem) !important;
+  }
+
+  .leaf {
+    height: 42vh;
+    border-radius: 4rem 4rem 0.3rem 0.3rem;
+    padding: 0.6rem 0.6rem 0;
+  }
+
+  .window {
+    border-radius: 3.2rem 3.2rem 0.3rem 0.3rem;
+  }
+
+  .door .sign {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+
+  .door .sign img {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .door {
+    gap: 0.4rem;
+  }
+
+  .door .body {
+    padding: 0.4rem 0.6rem;
+  }
+
+  .when h1 {
+    font-size: 1.5rem;
+  }
+
+  .room,
+  .over {
+    gap: 0.5rem;
+  }
+
+  .title {
+    grid-template: "name menu" auto "foot foot" 1fr / minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 1rem 2rem;
+    padding-top: 5vh;
+  }
+
+  .entry {
+    min-height: 3.7rem;
+  }
+
+  .entry img {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+
+  .person img {
+    height: 32vh;
+  }
+
+  .head {
+    padding: 0.5rem 1rem 0.4rem;
+  }
+}
+
+/* On a phone the held card opens as a sheet, large enough to read. */
+
+@media (orientation: portrait) and (max-width: 950px), (orientation: landscape) and (max-height: 520px) {
+  .held:is([data-for="card"], [data-for="dish"], [data-for="sauce"]) {
+    --card: min(45vw, 15rem);
+
+    position: absolute;
+    z-index: 45;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    grid-area: auto;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    place-self: auto;
+    gap: 1rem;
+    width: auto;
+    margin: 0;
+    padding: 1rem var(--right) calc(var(--bottom) + 0.6rem) calc(var(--left) + 0.5rem);
+    border: 1px solid var(--rim);
+    border-width: 1px 0 0;
+    border-radius: 1.6rem 1.6rem 0 0;
+    background: linear-gradient(rgb(84 60 90 / 97%), rgb(43 36 64 / 98%));
+    box-shadow: 0 -1rem 2.6rem rgb(15 10 16 / 50%);
+    translate: 0 0;
+  }
+
+  .held:is([data-for="card"], [data-for="dish"]) .large {
+    display: flex;
+  }
+
+  .held .acts {
+    display: grid;
+    justify-content: stretch;
+    padding-top: 2.4rem;
+  }
+
+  .held .acts .button {
+    min-height: 3.4rem;
+  }
+
+  .held .drop {
+    position: absolute;
+    top: 0.7rem;
+    right: calc(var(--right) + 0.2rem);
+  }
+
+  .held[data-for="sauce"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .held[data-for="sauce"] .acts {
+    padding-top: 0;
+  }
+}
+
+/* On its side, the sheet covers cook and stove, so that the guests can still be chosen. */
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .held:is([data-for="card"], [data-for="dish"], [data-for="sauce"]) {
+    --card: min(58vh, 15rem);
+
+    right: auto;
+    width: min(27rem, 46vw);
+    padding-block: 0.7rem;
+    border-width: 1px 1px 0 0;
+    border-radius: 0 1.6rem 0 0;
+  }
+}
+
+/* The pages between the fights, and the pages on top */
+
+@media (max-width: 760px) {
+  .sheet {
+    padding: 1.1rem 1rem 1.2rem;
+  }
+
+  .sheet:has(> .words) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .host img {
+    height: 8.4rem;
+  }
+
+  .words h1 {
+    text-align: center;
+  }
+
+  .words footer {
+    justify-content: center;
+  }
+
+  .sheet footer .button {
+    flex: 1 1 11rem;
+  }
+
+  .sheet .cards {
+    --card: 28.5vw;
+
+    gap: 0.5rem;
+  }
+
+  .wares > li {
+    flex: 1 1 100%;
+  }
+
+  .when h1 {
+    font-size: 2rem;
+  }
+
+  /* A door is a row: the window on the left, the words next to it. */
+  .frames {
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .frames > li {
+    flex: none;
+  }
+
+  .door {
+    grid-template-rows: auto;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0.6rem;
+    text-align: left;
+  }
+
+  .leaf {
+    height: 8.4rem;
+    padding: 0.5rem 0.5rem 0;
+    border-width: 0.22rem;
+    border-radius: 3.4rem 3.4rem 0.3rem 0.3rem;
+  }
+
+  .window {
+    height: 66%;
+    padding: 0.3rem 0.3rem 0;
+    border-width: 0.2rem;
+    border-radius: 2.8rem 2.8rem 0.3rem 0.3rem;
+  }
+
+  .door .sign {
+    display: none;
+  }
+
+  .knob {
+    bottom: 12%;
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+
+  .door .body {
+    align-content: center;
+  }
+
+  .clock {
+    gap: 0.35rem;
+    padding-left: 0.8rem;
+  }
+
+  .clock .dinner {
+    padding-right: 0.7rem;
+    font-size: 0.86rem;
+  }
+
+  .shop .sheet {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 0.9rem;
+  }
+
+  .shop .sheet > footer {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .shop .host img {
+    width: 4.4rem;
+    height: auto;
+  }
+
+  .shelves {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tally {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .by {
+    flex-wrap: wrap;
+  }
+
+  .title {
+    grid-template: "name" auto "menu" 1fr "foot" auto / minmax(0, 1fr);
+    align-content: stretch;
+    padding: 5vh 1.1rem var(--bottom);
+  }
+
+  .title h1 {
+    font-size: min(19vw, 6rem);
+  }
+
+  .title nav {
+    align-content: end;
+  }
+
+  .page.glass {
+    border-radius: 1.2rem;
+  }
+
+  .head {
+    padding: 0.7rem 0.8rem 0.6rem;
+  }
+
+  .head h1 {
+    font-size: 1.35rem;
+  }
+
+  .content {
+    padding: 0.4rem 1rem 1.2rem;
+  }
+
+  .content .cards {
+    --card: 27.5vw;
+
+    gap: 0.5rem;
+  }
+
+  .row {
+    gap: 0.35rem;
+  }
+
+  .person {
+    padding: 0.5rem 0.2rem 0.6rem;
+    border-radius: 1rem;
+  }
+
+  .person img {
+    height: 7rem;
+  }
+
+  .person strong {
+    font-size: 1.1rem;
+  }
+
+  .person small {
+    font-size: 0.7rem;
+  }
+
+  .lesson,
+  .rooms,
+  dl.words {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* A phone has no keyboard. */
+  .controls :is(th, td):nth-child(3) {
+    display: none;
+  }
+
+  .tabs button {
+    padding-inline: 0.85rem;
+  }
+
+  .people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  ol.nights li {
+    grid-template-columns: 2.8rem minmax(0, 1fr);
+  }
+
+  ol.nights .by {
+    display: none;
+  }
+
+  .question.glass {
+    --card: 28vw;
+
+    width: 96vw;
+    padding: 1rem 0.7rem;
+  }
+
+  .question .cards {
+    gap: 0.5rem;
+  }
+}
