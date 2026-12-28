@@ -1,0 +1,14 @@
+{
+  "name": "À la Carnage",
+  "short_name": "À la Carnage",
+  "description": "Cook in the middle of the fight. An original deck-building game about a restaurant that got up.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#1f1720",
+  "theme_color": "#1f1720",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

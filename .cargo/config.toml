@@ -1,0 +1,3 @@
+[alias]
+# Plays whole runs and prints what happened: cargo balance --runs 50 --cook moss
+balance = "run --release --package carnage-bot --"

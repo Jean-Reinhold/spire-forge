@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>À la Carnage</title>
+    <meta name="description" content="Cook in the middle of the fight. An original deck-building game about a restaurant that got up, playable in your browser." />
+    <meta name="theme-color" content="#1f1720" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="À la Carnage" />
+    <meta property="og:description" content="Cook in the middle of the fight. An original deck-building game about a restaurant that got up, playable in your browser." />
+    <meta property="og:url" content="https://jean-reinhold.github.io/spire-forge/" />
+    <link rel="canonical" href="https://jean-reinhold.github.io/spire-forge/" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/rubik.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link data-trunk rel="css" href="style/base.css" />
+    <link data-trunk rel="css" href="style/cards.css" />
+    <link data-trunk rel="css" href="style/table.css" />
+    <link data-trunk rel="css" href="style/hand.css" />
+    <link data-trunk rel="css" href="style/rooms.css" />
+    <link data-trunk rel="css" href="style/pages.css" />
+    <link data-trunk rel="css" href="style/small.css" />
+    <link data-trunk rel="copy-dir" href="../assets/cards" data-target-path="art/cards" />
+    <link data-trunk rel="copy-dir" href="../assets/cooks" data-target-path="art/cooks" />
+    <link data-trunk rel="copy-dir" href="../assets/guests" data-target-path="art/guests" />
+    <link data-trunk rel="copy-dir" href="../assets/layers" data-target-path="art/layers" />
+    <link data-trunk rel="copy-dir" href="../assets/rooms" data-target-path="art/rooms" />
+    <link data-trunk rel="copy-dir" href="../assets/sauces" data-target-path="art/sauces" />
+    <link data-trunk rel="copy-dir" href="../assets/scenes" data-target-path="art/scenes" />
+    <link data-trunk rel="copy-dir" href="../assets/signs" data-target-path="art/signs" />
+    <link data-trunk rel="copy-dir" href="../assets/spices" data-target-path="art/spices" />
+    <link data-trunk rel="copy-dir" href="../assets/tools" data-target-path="art/tools" />
+    <link data-trunk rel="copy-dir" href="../assets/fonts" data-target-path="fonts" />
+    <link data-trunk rel="copy-dir" href="static" data-target-path="." />
+    <link data-trunk rel="rust" href="../crates/carnage-web/Cargo.toml" data-bin="carnage-web" data-wasm-opt="3" />
+  </head>
+  <body>
+    <div id="ui" data-device="mouse">
+      <div id="scene" aria-hidden="true"></div>
+      <div id="stage"></div>
+      <div id="hint" aria-live="polite"></div>
+      <div id="page" hidden></div>
+      <div id="sky" aria-hidden="true"></div>
+      <div id="tip" role="tooltip" hidden></div>
+      <div id="toasts" role="status"></div>
+      <p id="prompts" aria-hidden="true">
+        <span><kbd class="a"></kbd> Choose</span>
+        <span><kbd class="b"></kbd> Back</span>
+        <span class="fight"><kbd class="x"></kbd> Fire</span>
+        <span class="fight"><kbd class="y"></kbd> End turn</span>
+      </p>
+    </div>
+
+    <div id="loading"><p>The table is being set</p></div>
+    <div id="fatal" role="alert" hidden>
+      <h1>The kitchen is closed</h1>
+      <p data-problem></p>
+      <p>À la Carnage needs a recent browser with WebAssembly.</p>
+    </div>
+    <noscript><p>À la Carnage needs JavaScript and WebAssembly.</p></noscript>
+  </body>
+</html>
