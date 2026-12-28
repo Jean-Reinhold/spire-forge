@@ -131,6 +131,9 @@ impl Fight {
         if done && own.body.has(S::FineTaste) {
             food *= 2;
         }
+        if own.is_humble() {
+            food *= 2;
+        }
         let tooth = self.body.amount(S::SweetTooth);
         if tooth > 0 {
             self.first([Step::Block(Who::Cook, tooth)]);

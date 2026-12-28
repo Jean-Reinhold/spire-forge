@@ -212,6 +212,14 @@ fn a_bite_makes_a_guest_less_hungry_and_block_prevents_both() {
 }
 
 #[test]
+fn food_counts_double_for_a_humble_guest() {
+    let mut fight = sit(CookId::Moss, &[C::PeaceOffering; 2], &[G::Barrel]);
+    assert_eq!(eaten(&mut fight, |f| play(f, C::PeaceOffering)), 8);
+    fight.guests[0].body.health = fight.guests[0].body.max / 2;
+    assert_eq!(eaten(&mut fight, |f| play(f, C::PeaceOffering)), 2 * 8);
+}
+
+#[test]
 fn food_for_somebody_who_does_not_eat_is_half_as_much_damage() {
     let mut fight = sit(CookId::Moss, &[C::PeaceOffering], &[G::Cork]);
     assert_eq!(hurt(&mut fight, |f| play(f, C::PeaceOffering)), 8 / 2);

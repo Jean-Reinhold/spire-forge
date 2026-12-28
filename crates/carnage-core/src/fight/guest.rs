@@ -53,6 +53,11 @@ impl Guest {
         &self.id.def().moves[self.now]
     }
 
+    /// With half of its health or less, a guest that eats is humble, and food counts double.
+    pub fn is_humble(&self) -> bool {
+        self.appetite > 0 && self.body.health * 2 <= self.body.max
+    }
+
     pub fn next_plan(&self) -> &'static Move {
         &self.id.def().moves[self.then]
     }
