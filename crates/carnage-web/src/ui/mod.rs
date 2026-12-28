@@ -280,7 +280,7 @@ impl Ui {
         let turned = self.top != page;
         self.top = page;
         if turned && covered {
-            self.page.set_scroll_top(0);
+            self.scroller().set_scroll_top(0);
             focus::first(&self.stops());
         } else if self.document.active_element() != focused || turned {
             // What had the focus is gone. A card gives it to its neighbour.
