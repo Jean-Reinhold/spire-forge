@@ -1,0 +1,37 @@
+name: Bug
+description: Something does not work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Say what you did, what you saw and what you expected. Add a screenshot if you can.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where in the game?
+      placeholder: "The Kitchen, hour 5, Moss, 2 stars"
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: "Firefox 146 on Windows, or Safari on an iPhone 15"
+    validations:
+      required: true
+  - type: textarea
+    id: run
+    attributes:
+      label: Your run
+      description: >
+        A stored run lets us play your fight. Press F12, open the console, type
+        localStorage.getItem("carnage.run") and copy the answer. Leave this empty if you do not want to.
+      render: text
+  - type: textarea
+    id: log
+    attributes:
+      label: Messages in the browser console
+      description: Leave this empty if there are none.
+      render: text

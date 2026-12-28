@@ -1,0 +1,16 @@
+name: Balance
+description: Something is too strong, too weak, too easy or too hard.
+labels: [balance]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is out of balance?
+      placeholder: "The Mousetrap ends more of my runs than any boss."
+    validations:
+      required: true
+  - type: input
+    id: run
+    attributes:
+      label: Your run
+      description: Cook, stars, the most important cards and tools, and where it ended.
