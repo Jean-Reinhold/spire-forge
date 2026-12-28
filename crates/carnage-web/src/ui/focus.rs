@@ -5,6 +5,12 @@ use web_sys::{Document, DomRect, Element, HtmlElement};
 
 const STOPS: &str = "button:not([disabled]), input, a[href], [tabindex='0']";
 
+/// Pixels that count as a small step to the side.
+const BESIDE: f64 = 40.0;
+
+/// Pixels that two things in different rows can overlap.
+const OVERLAP: f64 = 8.0;
+
 fn all(root: &Element, selector: &str) -> Vec<HtmlElement> {
     let Ok(list) = root.query_selector_all(selector) else { return Vec::new() };
     (0..list.length())
@@ -94,17 +100,19 @@ pub fn jump(document: &Document, root: &Element, step: i32) {
 /// From where to where something reaches on one axis.
 type Reach = (f64, f64);
 
-/// The reach on both axes. A slider counts with its label, as one row.
+/// The reach on both axes. A slider counts with its label, as one row. A card that has the
+/// focus sticks out of the hand, and that part does not count.
 fn place_of(stop: &HtmlElement) -> (Reach, Reach) {
-    let row = stop.closest("label").ok().flatten();
-    let rect =
-        row.map_or_else(|| stop.get_bounding_client_rect(), |row| row.get_bounding_client_rect());
-    ((rect.left(), rect.right()), (rect.top(), rect.bottom()))
+    let around = |selector| stop.closest(selector).ok().flatten();
+    let rect = around("label")
+        .map_or_else(|| stop.get_bounding_client_rect(), |row| row.get_bounding_client_rect());
+    let hand = around(".hand").map_or(f64::MIN, |hand| hand.get_bounding_client_rect().top());
+    ((rect.left(), rect.right()), (rect.top().max(hand), rect.bottom()))
 }
 
-/// Free space between two things on an axis. Things side by side have none.
+/// Free space between two things on an axis. Below zero, they overlap.
 fn gap(a: Reach, b: Reach) -> f64 {
-    (a.0.max(b.0) - a.1.min(b.1)).max(0.0)
+    a.0.max(b.0) - a.1.min(b.1)
 }
 
 fn middle(reach: Reach) -> f64 {
@@ -131,20 +139,42 @@ pub fn shift(
     if (y < 0.0 && bottom < view.top()) || (y > 0.0 && top > view.bottom()) {
         return false;
     }
-    let best = stops
-        .iter()
-        .filter(|stop| *stop != from)
-        .filter_map(|stop| {
-            let to = place_of(stop);
-            let (dx, dy) = (middle(to.0) - middle(start.0), middle(to.1) - middle(start.1));
-            let (wide, high) = (gap(start.0, to.0), gap(start.1, to.1));
-            let (along, across) = if x == 0.0 { (high, wide) } else { (wide, high) };
+    // From here on, the axis of the move comes first.
+    let turn = |(wide, high): (Reach, Reach)| if x == 0.0 { (high, wide) } else { (wide, high) };
+    let (start, step) = (turn(start), x + y);
+    let closest = |fits: &dyn Fn(&HtmlElement, Reach, Reach) -> bool| {
+        let others = stops.iter().filter(|stop| *stop != from);
+        let costs = others.filter_map(|stop| {
+            let (along, across) = turn(place_of(stop));
+            let space = gap(start.0, along).max(0.0) + gap(start.1, across).max(0.0) * 2.4;
             // Of several things at the same distance, the one straight ahead.
-            let cost = along + across * 2.4 + (dx.abs() + dy.abs()) * 0.2;
-            (dx * x + dy * y > 4.0).then_some((cost, stop))
-        })
-        .min_by(|(a, _), (b, _)| a.total_cmp(b));
-    let Some((_, element)) = best else { return false };
+            let far = (middle(along) - middle(start.0)).abs() * 0.2;
+            let aside = (middle(across) - middle(start.1)).abs() * 0.5;
+            fits(stop, along, across).then_some((space + far + aside, stop))
+        });
+        costs.min_by(|(a, _), (b, _)| a.total_cmp(b)).map(|(_, stop)| stop)
+    };
+    let is_beyond = |along: Reach| {
+        if step > 0.0 { along.0 > start.0.1 - OVERLAP } else { along.1 < start.0.0 + OVERLAP }
+    };
+    let best = if x == 0.0 {
+        closest(&|_, along, _| is_beyond(along))
+    } else {
+        let zone = from.closest("[data-zone]").ok().flatten();
+        let row = |across| gap(start.1, across) < -OVERLAP;
+        // First the next card or the next guest. They can overlap.
+        let group = closest(&|stop, along, across| {
+            zone.as_ref().is_some_and(|zone| zone.contains(Some(stop)))
+                && row(across)
+                && (middle(along) - middle(start.0)) * step > 4.0
+        });
+        // Then anything in the same row, and at last what is a little higher or lower.
+        let near = |along, across| gap(start.1, across) < gap(start.0, along).max(BESIDE) * 2.0;
+        group
+            .or_else(|| closest(&|_, along, across| is_beyond(along) && row(across)))
+            .or_else(|| closest(&|_, along, across| is_beyond(along) && near(along, across)))
+    };
+    let Some(element) = best else { return false };
     focus(element);
     let place = web_sys::ScrollIntoViewOptions::new();
     place.set_block(web_sys::ScrollLogicalPosition::Nearest);
