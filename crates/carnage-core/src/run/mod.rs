@@ -447,10 +447,19 @@ impl Run {
 
     // The small stove
 
-    /// Health that the small stove gives back.
+    /// Health that the small stove gives back now. Nothing for somebody who is not hurt, or
+    /// who carries a Serving Hatch.
     pub fn rest(&self) -> i32 {
+        if self.has(T::ServingHatch) {
+            return 0;
+        }
         let percent = if self.stars >= 3 { REST.1 } else { REST.0 };
-        if self.has(T::ServingHatch) { 0 } else { self.max * percent / 100 }
+        (self.max * percent / 100).min(self.max - self.health)
+    }
+
+    /// There is a card in the deck for this.
+    pub fn has_card_for(&self, wish: Wish) -> bool {
+        self.deck.iter().any(|card| self.suits(wish, card))
     }
 
     fn choose_at_stove(&mut self, stove: &SmallStove, choice: &Choice) -> Result<(), Refusal> {

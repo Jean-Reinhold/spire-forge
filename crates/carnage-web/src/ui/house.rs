@@ -297,7 +297,7 @@ fn loot(run: &Run, loot: &Loot, grip: Option<Grip>) -> Html {
                             }
                         }
                         @if let Some(spice) = loot.spice {
-                            @let fits = run.deck.iter().any(|card| run.suits(Wish::Season(spice), card));
+                            @let fits = run.has_card_for(Wish::Season(spice));
                             li data-key="spice" {
                                 (Ware::spice(spice).button(&act(Choice::TakeSpice), !fits, &html! {
                                     @if !fits { small.why { "It fits on none of your cards." } }
@@ -328,7 +328,7 @@ fn loot(run: &Run, loot: &Loot, grip: Option<Grip>) -> Html {
 // The small stove
 
 fn small_stove(run: &Run, stove: &SmallStove, grip: Option<Grip>) -> Html {
-    let health = run.rest().min(run.max - run.health);
+    let health = run.rest();
     room(
         run,
         "small-stove",
@@ -345,12 +345,18 @@ fn small_stove(run: &Run, stove: &SmallStove, grip: Option<Grip>) -> Html {
                         p.says { "It is the only one in the house that listens. It has enough fire for one thing." }
                         ul.wares.choices {
                             li {
-                                button.ware type="button" data-do=(order(&act(Choice::Rest))) {
+                                button.ware type="button" data-do=(order(&act(Choice::Rest))) aria-disabled=[(health == 0).then_some("true")] {
                                     (sign("health"))
                                     span.body {
                                         strong { "Rest" }
-                                        span.text { "Heal " (health) " health." }
-                                        small.line { "Soup from a real pot." }
+                                        @if health > 0 {
+                                            span.text { "Heal " (health) " health." }
+                                            small.line { "Soup from a real pot." }
+                                        } @else if run.health == run.max {
+                                            small.why { "You are not hurt." }
+                                        } @else {
+                                            small.why { "Your Serving Hatch lets a draught in, and it is too cold to sit down." }
+                                        }
                                     }
                                 }
                             }
@@ -379,6 +385,7 @@ fn price<T>(run: &Run, offer: &Offer<T>) -> Html {
 
 fn shop(run: &Run, shop: &Shop, grip: Option<Grip>) -> Html {
     let off = |price: i32, sold: bool| sold || run.can_pay(price).is_err();
+    let fits = |wish: Wish| run.has_card_for(wish);
     let full = run.sauces.iter().all(Option::is_some);
     room(
         run,
@@ -417,10 +424,16 @@ fn shop(run: &Run, shop: &Shop, grip: Option<Grip>) -> Html {
                     }
                     ul.wares {
                         @for (place, offer) in shop.spices.iter().enumerate() {
-                            li.sold[offer.sold] { (Ware::spice(offer.what).button(&act(Choice::BuySpice(place)), off(offer.price, offer.sold), &price(run, offer))) }
+                            @let useless = !offer.sold && !fits(Wish::Season(offer.what));
+                            li.sold[offer.sold] {
+                                (Ware::spice(offer.what).button(&act(Choice::BuySpice(place)), useless || off(offer.price, offer.sold), &html! {
+                                    @if useless { small.why { "It fits on none of your cards." } } @else { (price(run, offer)) }
+                                }))
+                            }
                         }
                         li.sold[shop.removal.sold] {
-                            button.ware type="button" data-do=(order(&act(Choice::BuyRemoval))) aria-disabled=[off(shop.removal.price, shop.removal.sold).then_some("true")] {
+                            @let off = off(shop.removal.price, shop.removal.sold) || !fits(Wish::Remove);
+                            button.ware type="button" data-do=(order(&act(Choice::BuyRemoval))) aria-disabled=[off.then_some("true")] {
                                 (sign("gone"))
                                 span.body {
                                     strong { "Leave a card here" }

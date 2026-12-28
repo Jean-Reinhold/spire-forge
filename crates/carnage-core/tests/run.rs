@@ -196,6 +196,20 @@ fn a_sauce_without_room_becomes_coins() {
 }
 
 #[test]
+fn nobody_rests_for_nothing() {
+    let mut run = start(CookId::Berta, 6);
+    open(&mut run, Room::Stove);
+    assert_eq!((run.rest(), run.choose(Choice::Rest)), (0, Err(Refusal::NotNow)));
+    run.health = run.max - 5;
+    assert_eq!(run.rest(), 5);
+    run.tools.push(ToolId::ServingHatch);
+    assert_eq!((run.rest(), run.choose(Choice::Rest)), (0, Err(Refusal::NotNow)));
+    run.tools.pop();
+    run.choose(Choice::Rest).expect("the stove is warm");
+    assert_eq!(run.health, run.max);
+}
+
+#[test]
 fn a_stored_fight_goes_on_where_it_was() {
     let mut run = start(CookId::Moss, 11);
     run.choose(Choice::Door(0)).expect("the door opens");

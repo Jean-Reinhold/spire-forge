@@ -70,7 +70,7 @@ impl Run {
         left: u8,
         source: Source,
     ) -> Result<(), Refusal> {
-        if !self.deck.iter().any(|card| self.suits(wish, card)) {
+        if !self.has_card_for(wish) {
             return Err(Refusal::DoesNotFit);
         }
         self.pick = Some(Pick { wish, left, source });
