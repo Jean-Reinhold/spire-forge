@@ -275,9 +275,13 @@ fn loot(run: &Run, loot: &Loot, grip: Option<Grip>) -> Html {
             section.sheet.glass {
                 h1 { "The table is empty" }
                 p.coins {
-                    (sign("coins"))
-                    b { "+" (loot.coins + loot.tips) }
-                    " coins" @if loot.tips > 0 { small { " with " (loot.tips) " as a tip" } }
+                    @if loot.coins + loot.tips > 0 {
+                        (sign("coins"))
+                        b { "+" (loot.coins + loot.tips) }
+                        " coins" @if loot.tips > 0 { small { " with " (loot.tips) " as a tip" } }
+                    } @else {
+                        "The guests left no coins."
+                    }
                 }
                 @if !loot.tools.is_empty() {
                     @if loot.tools.len() > 1 { h2 { "Take one of them along" } }
