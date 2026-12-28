@@ -4,10 +4,11 @@
 //! disagree. A text has a little markup for the shell: `[Edge]` is a word that can be
 //! explained, and `{+9}` or `{-3}` is a number that is higher or lower than usual.
 
-use crate::content::cards::{Cond, Count, Do, Kind, N, Pile, State, To};
+use crate::content::cards::{Cond, Count, Do, N, Pile, State, To};
 use crate::content::guests::Deed;
 use crate::content::sauces::SauceId;
 use crate::content::status::Status as S;
+use crate::content::words::meaning;
 use crate::fight::{Card, Fight};
 
 /// What the text of a card depends on.
@@ -22,10 +23,7 @@ pub fn card(card: &Card, fight: Option<&Fight>) -> String {
     let writer = Writer { card: Some(card), fight };
     let def = card.def();
     let does = fight.map_or(def.does, |fight| fight.effects_of(card));
-    let mut text = match def.kind {
-        Kind::Habit => does.iter().map(habit).collect::<Vec<_>>().join(" "),
-        _ => writer.sentences(does),
-    };
+    let mut text = writer.sentences(does);
     if !def.nags.is_empty() {
         let nags = writer.sentences(def.nags);
         add(&mut text, &format!("At the end of your turn in your hand: {nags}"));
@@ -117,12 +115,29 @@ fn counted(what: Count) -> &'static str {
     }
 }
 
-/// A habit gives one status, and its text says it all.
-fn habit(effect: &Do) -> String {
-    match effect {
-        Do::Gain(status, N::Is(amount)) => status.text(*amount),
-        effect => Writer { card: None, fight: None }.sentence(effect),
+/// Puts the words of the rules into brackets in a text that was written by hand. Such a word
+/// starts with a capital letter.
+pub fn marked(text: &str) -> String {
+    let mut out = String::with_capacity(text.len() + 16);
+    let mut rest = text;
+    while let Some(start) = rest.find(|sign: char| sign.is_ascii_uppercase()) {
+        let (before, from) = rest.split_at(start);
+        let end = from.find(|sign: char| !sign.is_ascii_alphabetic()).unwrap_or(from.len());
+        let (word, after) = from.split_at(end);
+        out.push_str(before);
+        // In the middle of a word, or in brackets already.
+        let inside = out.ends_with(|sign: char| sign == '[' || sign.is_alphanumeric());
+        if !inside && meaning(word).is_some() {
+            out.push('[');
+            out.push_str(word);
+            out.push(']');
+        } else {
+            out.push_str(word);
+        }
+        rest = after;
     }
+    out.push_str(rest);
+    out
 }
 
 impl Writer<'_> {
@@ -131,7 +146,11 @@ impl Writer<'_> {
     }
 
     fn sentence(&self, effect: &Do) -> String {
-        format!("{}.", capital(&self.clause(effect)))
+        match effect {
+            // Habits and the like: the sentence of the status says it all.
+            Do::Gain(status, N::Is(amount)) if !status.is_word() => marked(&status.text(*amount)),
+            effect => format!("{}.", capital(&self.clause(effect))),
+        }
     }
 
     fn clauses(&self, effects: &[Do]) -> String {
@@ -392,15 +411,22 @@ fn condition(cond: Cond) -> String {
 fn deed(deed: &Deed) -> Option<String> {
     Some(match *deed {
         Deed::Hit(..) => return None,
-        Deed::HitPer(_, status) => format!("One hit for each of [{}].", status.name()),
+        Deed::HitPer(_, S::Candles) => "One hit for each candle.".to_owned(),
+        Deed::HitPer(..) => "One hit for each thing in the pot.".to_owned(),
         Deed::Block(amount) => format!("Gets {amount} [Block]."),
         Deed::BlockAll(amount) => format!("Gives all guests {amount} [Block]."),
         Deed::HealAll(amount) => format!("Heals {amount} health of all guests."),
+        Deed::Gain(S::Candles, count) => format!("Lights {count} candles again."),
+        Deed::Gain(S::Collects, 1) => "Puts another thing into the pot.".to_owned(),
+        Deed::Gain(S::Collects, count) => format!("Puts {count} more things into the pot."),
+        // Its own peculiarity: the sentence of the status says it all.
+        Deed::Gain(status, amount) if !status.is_word() => marked(&status.text(amount)),
         Deed::Gain(status, amount) => format!("Gets {amount} [{}].", status.name()),
         Deed::GainAll(status, amount) => {
             format!("Gives all guests {amount} [{}].", status.name())
         }
         Deed::Lose(S::ShutTight) => "Opens.".to_owned(),
+        Deed::Lose(S::Collects) => "Then the pot is empty.".to_owned(),
         Deed::Lose(status) => format!("Loses all [{}].", status.name()),
         Deed::Give(status, amount) => format!("Gives you {amount} [{}].", status.name()),
         Deed::Mess(id, count, to) => {
@@ -448,7 +474,8 @@ mod tests {
             text(C::Juggling, None),
             "Draw 2 cards. If you have 5 [plates] or more, draw 4 cards instead."
         );
-        assert!(text(C::MorningHone, None).ends_with(" Edge at the start of your turn."));
+        assert!(text(C::MorningHone, None).ends_with(" [Edge] at the start of your turn."));
+        assert_eq!(marked("Heat for [Edge], and an Oven."), "[Heat] for [Edge], and an Oven.");
         assert_eq!(plain("Get {+9} [Block]."), "Get 9 Block.");
     }
 
