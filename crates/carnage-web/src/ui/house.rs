@@ -356,10 +356,8 @@ fn small_stove(run: &Run, stove: &SmallStove, grip: Option<Grip>) -> Html {
                                         @if health > 0 {
                                             span.text { "Heal " (health) " health." }
                                             small.line { "Soup from a real pot." }
-                                        } @else if run.health == run.max {
-                                            small.why { "You are not hurt." }
                                         } @else {
-                                            small.why { "Your Serving Hatch lets a draught in, and it is too cold to sit down." }
+                                            small.why { "You are not hurt." }
                                         }
                                     }
                                 }

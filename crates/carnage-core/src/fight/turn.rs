@@ -132,8 +132,11 @@ impl Fight {
         if self.uses(T::CakeBoard) {
             self.later(Step::Layer(Layer::Sponge));
         }
-        for (tool, status, amount) in [(T::SaltShaker, S::Salted, 2), (T::OpenKitchen, S::Anger, 1)]
-        {
+        for (tool, status, amount) in [
+            (T::SaltShaker, S::Salted, 2),
+            (T::OpenKitchen, S::Anger, 1),
+            (T::ServingHatch, S::Anger, 2),
+        ] {
             if self.uses(tool) {
                 self.give_all_later(status, amount);
             }

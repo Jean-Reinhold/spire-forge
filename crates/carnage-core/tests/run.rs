@@ -202,9 +202,6 @@ fn nobody_rests_for_nothing() {
     assert_eq!((run.rest(), run.choose(Choice::Rest)), (0, Err(Refusal::NotNow)));
     run.health = run.max - 5;
     assert_eq!(run.rest(), 5);
-    run.tools.push(ToolId::ServingHatch);
-    assert_eq!((run.rest(), run.choose(Choice::Rest)), (0, Err(Refusal::NotNow)));
-    run.tools.pop();
     run.choose(Choice::Rest).expect("the stove is warm");
     assert_eq!(run.health, run.max);
 }

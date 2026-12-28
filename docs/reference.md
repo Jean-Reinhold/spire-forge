@@ -334,7 +334,7 @@ They work by themselves for the rest of the run.
 | <img src="../assets/tools/big-stove.svg" width="40" alt=""> | **The Big Stove** | You have 1 more Heat in every turn. You cannot stoke the fire. |
 | <img src="../assets/tools/open-kitchen.svg" width="40" alt=""> | **Open Kitchen** | You have 1 more Heat in every turn. Guests start every fight with 1 Anger. |
 | <img src="../assets/tools/long-table.svg" width="40" alt=""> | **The Long Table** | You have 2 more burners. You draw until you hold 4 cards. |
-| <img src="../assets/tools/serving-hatch.svg" width="40" alt=""> | **Serving Hatch** | You draw until you hold 6 cards. You cannot rest at the small stove. |
+| <img src="../assets/tools/serving-hatch.svg" width="40" alt=""> | **Serving Hatch** | You draw until you hold 6 cards. Guests start every fight with 2 Anger. |
 | <img src="../assets/tools/golden-fork.svg" width="40" alt=""> | **Golden Fork** | You have 1 more Heat in every turn. You cannot eat after a fight. |
 | <img src="../assets/tools/cash-register.svg" width="40" alt=""> | **Cash Register** | You have 1 more Heat in every turn. Guests leave no coins. |
 | <img src="../assets/tools/old-chimney.svg" width="40" alt=""> | **Old Chimney** | You have 1 more Heat in every turn. Every fight starts with 2 Soot in your draw pile. |

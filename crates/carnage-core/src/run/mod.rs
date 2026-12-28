@@ -447,12 +447,8 @@ impl Run {
 
     // The small stove
 
-    /// Health that the small stove gives back now. Nothing for somebody who is not hurt, or
-    /// who carries a Serving Hatch.
+    /// Health that the small stove gives back now. Nothing for somebody who is not hurt.
     pub fn rest(&self) -> i32 {
-        if self.has(T::ServingHatch) {
-            return 0;
-        }
         let percent = if self.stars >= 3 { REST.1 } else { REST.0 };
         (self.max * percent / 100).min(self.max - self.health)
     }
