@@ -4,7 +4,7 @@
 //! Numbers come from the tables where that is possible, so a change of the balance does not
 //! break a test.
 
-use carnage_core::content::cards::{CardId as C, Layer, Meaning, State};
+use carnage_core::content::cards::{CardId as C, Do, Layer, Meaning, N, State};
 use carnage_core::content::cooks::CookId;
 use carnage_core::content::guests::{Deed, GuestId as G};
 use carnage_core::content::sauces::SauceId;
@@ -443,7 +443,10 @@ fn a_loud_noise_makes_a_souffle_fall_together() {
     end(&mut fight);
     fight.guests[0].body.block = 0;
     let before = fight.guests[0].body.health;
-    let hit = 32;
+    let hit = match C::PrimeRib.def().dish.map(|dish| dish.done) {
+        Some([Do::Hit(_, N::Is(hit))]) => *hit,
+        other => panic!("{other:?} is no hit"),
+    };
     assert_eq!(hurt(&mut fight, serve), hit + (before - hit) / 2);
     assert!(!fight.guests[0].body.has(S::LightAsAir));
 }
