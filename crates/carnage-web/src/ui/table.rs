@@ -408,12 +408,17 @@ fn pan(fight: &Fight, place: usize, dish: &Dish, cold: u8, look: Look) -> Html {
 
 // The hand
 
+/// How far a card is from the middle of the hand, counted in cards.
+fn from_middle(place: usize, count: usize) -> f32 {
+    place as f32 - (count as f32 - 1.0) / 2.0
+}
+
 fn hand(fight: &Fight, look: Look) -> Html {
     let count = fight.hand.len();
     html! {
         section.hand data-zone data-key="hand" style={ "--n:" (count.max(1)) } aria-label="Your hand" {
             @for (place, card) in fight.hand.iter().enumerate() {
-                @let from = place as f32 - (count as f32 - 1.0) / 2.0;
+                @let from = from_middle(place, count);
                 @let taken = look.grip == Some(Grip::Card(card.uid));
                 @let ready = fight.can_play(card).is_ok();
                 button type="button" class={ (card_class(card)) } data-key={ "c" (card.uid) } data-card=(card.uid)
@@ -472,8 +477,18 @@ fn low(fight: &Fight, busy: bool) -> Html {
 // What the player holds
 
 fn held(fight: &Fight, grip: Grip, choose: bool) -> Html {
+    // The buttons stand over the thing that they are for.
+    let (what, place) = match grip {
+        Grip::Card(uid) => {
+            let count = fight.hand.len();
+            let place = fight.hand.iter().position(|card| card.uid == uid).unwrap_or(0);
+            ("card", format!("--n:{count};--d:{:.1}", from_middle(place, count)))
+        }
+        Grip::Dish(_) => ("dish", format!("--rows:{}", fight.stove.len().div_ceil(2))),
+        Grip::Sauce(_) => ("sauce", String::new()),
+    };
     html! {
-        aside.held data-key="held" {
+        aside.held data-key="held" data-for=(what) style=(place) {
             @match grip {
                 Grip::Card(uid) => {
                     @if let Some(card) = card_in_hand(fight, uid) {

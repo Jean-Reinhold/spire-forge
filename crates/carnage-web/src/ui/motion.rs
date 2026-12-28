@@ -39,6 +39,9 @@ pub struct Places(HashMap<u32, (Element, DomRect)>);
 /// One moment of a movement: names and values of styles.
 type Frame<'a> = &'a [(&'a str, &'a str)];
 
+/// The place, size and angle that the style sheet gives to an element.
+const HOME: Frame = &[];
+
 struct Timing {
     ms: f64,
     delay: f64,
@@ -194,7 +197,7 @@ impl Motion {
         let size = format!("{:.3}", from.width() / to.width());
         animate(
             card,
-            &[&[("translate", &start), ("scale", &size)], &[("translate", "0 0"), ("scale", "1")]],
+            &[&[("translate", &start), ("scale", &size)], HOME],
             &Timing { ms: FLIGHT * 0.8, delay: 0.0, easing: "cubic-bezier(.2,.8,.3,1)" },
             None,
         );
@@ -204,16 +207,14 @@ impl Motion {
         let source = (!way.is_empty()).then(|| find(root, way)).flatten();
         let timing = Timing { ms: FLIGHT, delay, easing: "cubic-bezier(.2,.9,.3,1.1)" };
         let Some(source) = source else {
-            let frames: &[Frame] = &[&[("scale", ".4"), ("opacity", "0")], &[("scale", "1")]];
+            let frames: &[Frame] = &[&[("scale", ".4"), ("opacity", "0")], HOME];
             animate(card, frames, &timing, None);
             return;
         };
         let ((ax, ay), (bx, by)) = (center(&source.get_bounding_client_rect()), center(to));
         let start = format!("{:.0}px {:.0}px", ax - bx, ay - by);
-        let frames: &[Frame] = &[
-            &[("translate", &start), ("scale", ".25"), ("rotate", "-25deg")],
-            &[("translate", "0 0"), ("scale", "1"), ("rotate", "0deg")],
-        ];
+        let frames: &[Frame] =
+            &[&[("translate", &start), ("scale", ".25"), ("rotate", "-25deg")], HOME];
         animate(card, frames, &timing, None);
     }
 

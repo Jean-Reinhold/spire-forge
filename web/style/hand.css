@@ -1,0 +1,578 @@
+/* The hand, what the player holds, questions, and everything that flies over the table. */
+
+.hand {
+  --card: var(--hand-card);
+  /* From one card to the next. Many cards lie closer together. */
+  --step: min(
+    var(--card) * 0.94,
+    (var(--hand-wide) - var(--card)) / max(1, var(--n) - 1)
+  );
+
+  position: relative;
+  z-index: 3;
+  grid-area: hand;
+}
+
+.hand .card {
+  position: absolute;
+  z-index: calc(1 + var(--i));
+  bottom: calc(var(--card) * -0.32 - var(--dd) * 0.13rem);
+  left: calc(50% + var(--d) * var(--step) - var(--card) / 2);
+  overflow: visible;
+  box-shadow:
+    -0.3em 0.2em 0.7em rgb(15 10 16 / 35%),
+    0 0.22em 0 rgb(31 23 32 / 55%);
+  rotate: calc(var(--d) * 1.7deg);
+  transform-origin: 50% 100%;
+  transition:
+    scale 0.15s var(--ease),
+    translate 0.15s var(--ease),
+    rotate 0.15s var(--ease),
+    filter 0.2s;
+  touch-action: none;
+}
+
+/* The corners, because the card itself does not cut anything off here. */
+.hand .card > .name {
+  border-radius: 0.6em 0.6em 0 0;
+}
+
+/* A card that somebody looks at comes up and gets larger. */
+.hand .card[aria-pressed="true"],
+#ui:not([data-device="mouse"], [data-device="touch"]) .hand .card:focus {
+  z-index: 40;
+  rotate: 0deg;
+  scale: 1.34;
+  translate: 0 calc(var(--card) * -0.36);
+}
+
+.hand .card[aria-pressed="true"] {
+  outline: 0.2em solid var(--butter);
+  outline-offset: 0;
+}
+
+@media (hover: hover) {
+  #ui[data-device="mouse"]:not([data-dragging]) .hand .card:hover {
+    z-index: 41;
+    rotate: 0deg;
+    scale: 1.34;
+    translate: 0 calc(var(--card) * -0.36);
+  }
+
+  /* The place that the card has left still belongs to it. */
+  #ui[data-device="mouse"] .hand .card:hover::after {
+    content: "";
+    position: absolute;
+    inset: 90% 0 auto;
+    height: 40%;
+  }
+}
+
+.hand .card[data-off] {
+  filter: saturate(0.55) brightness(0.74);
+}
+
+.hand .card[data-off]:is(:hover, :focus, [aria-pressed="true"]) {
+  filter: saturate(0.8) brightness(0.92);
+}
+
+.table[data-busy] .hand .card {
+  filter: brightness(0.62);
+}
+
+.hand .card.dragged,
+.burner.dragged {
+  z-index: 60;
+  pointer-events: none;
+  transition: none;
+}
+
+.hand .card.dragged {
+  rotate: 0deg;
+  scale: 1.06;
+}
+
+/* The card that is played now */
+.played {
+  --card: calc(var(--hand-card) * 1.1);
+
+  position: absolute;
+  z-index: 8;
+  top: 46%;
+  left: 40%;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+/* Heat and the draw pile on the left, the end of the turn and the other piles on the right */
+
+.low {
+  position: absolute;
+  z-index: 4;
+  right: var(--right);
+  bottom: var(--bottom);
+  left: var(--left);
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: 0.5rem 0.9rem;
+  pointer-events: none;
+}
+
+.low > * {
+  pointer-events: auto;
+}
+
+.heat {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 5.6rem;
+  height: 5.6rem;
+}
+
+.heat > :is(img, b) {
+  grid-area: 1 / 1;
+}
+
+.heat img {
+  width: 100%;
+  filter: drop-shadow(0 0 1rem rgb(216 67 47 / 60%));
+}
+
+.heat b {
+  z-index: 1;
+  margin-top: 1.5rem;
+  color: #fff;
+  font: 400 2.5rem / 1 var(--title);
+  text-shadow:
+    0 0 4px var(--ink),
+    0 2px 0 var(--ink);
+  animation: pop 0.35s;
+}
+
+.stack {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.7rem;
+  height: 3.7rem;
+  border: 1px solid var(--rim);
+  border-radius: 1rem;
+  background: rgb(62 47 72 / 88%);
+}
+
+.stack img {
+  width: 2.5rem;
+}
+
+.stack b {
+  position: absolute;
+  right: -0.4rem;
+  bottom: -0.35rem;
+  min-width: 1.5rem;
+  padding: 0 0.35rem;
+  border-radius: 99rem;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.5rem;
+  text-align: center;
+  animation: pop 0.3s;
+}
+
+.stack.discard {
+  grid-column: 5;
+  grid-row: 2;
+}
+
+.stack.gone {
+  grid-column: 4;
+  grid-row: 2;
+}
+
+.heat,
+.stack.draw {
+  grid-row: 1 / span 2;
+}
+
+.end {
+  display: grid;
+  grid-column: 4 / -1;
+  grid-row: 1;
+  justify-items: center;
+  min-width: 9.4rem;
+  padding: 0.65rem 1.3rem 0.7rem;
+  border: 1px solid rgb(255 246 223 / 40%);
+  border-radius: 1.5rem;
+  background: linear-gradient(rgb(112 80 116 / 95%), rgb(62 47 80 / 95%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 30%),
+    0 0.5rem 1.4rem rgb(15 10 16 / 40%);
+  line-height: 1.15;
+  text-align: center;
+  transition: scale 0.15s var(--ease);
+}
+
+.end span {
+  font: 400 1.25rem / 1.1 var(--title);
+}
+
+.end small {
+  color: var(--dim);
+  font-weight: 500;
+}
+
+.end .bad {
+  color: var(--less);
+  font-weight: 700;
+}
+
+/* Nothing in the hand can be played any more, so this is what goes on. */
+.end[data-ready]:not([aria-disabled="true"]) {
+  border-color: #ffe9a8;
+  background: linear-gradient(#fbdc84, var(--butter) 52%, #e2a93a);
+  color: var(--ink);
+}
+
+.end[data-ready]:not([aria-disabled="true"]) small {
+  color: #4a3528;
+}
+
+.end[data-ready]:not([aria-disabled="true"]) .bad {
+  color: #8c1d1d;
+}
+
+.end[aria-disabled="true"] {
+  opacity: 0.6;
+}
+
+@media (hover: hover) {
+  .end:not([aria-disabled="true"]):hover {
+    scale: 1.04;
+  }
+}
+
+/* What the player holds: a few buttons next to it */
+
+.held {
+  position: absolute;
+  z-index: 45;
+  display: grid;
+  gap: 0.6rem;
+  animation: rise-in 0.18s var(--ease);
+}
+
+.held .acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.held :is(.choose, .why) {
+  padding: 0.4rem 0.9rem;
+  border-radius: 99rem;
+  background: rgb(31 23 32 / 90%);
+  font-weight: 600;
+  text-align: center;
+}
+
+.held .choose {
+  color: var(--butter);
+}
+
+.held .button:not(.main) {
+  background: rgb(73 53 82 / 96%);
+}
+
+.held .button.burn {
+  background: rgb(133 44 48 / 97%);
+}
+
+.drop {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 1px solid var(--rim);
+  border-radius: 50%;
+  background: rgb(35 26 38 / 94%);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+/* Over the card that has come up out of the hand */
+.held[data-for="card"] {
+  bottom: calc(var(--hand-card) * 2.02);
+  left: clamp(
+    9rem,
+    50% + var(--d) * min(var(--hand-card) * 0.94, (var(--hand-wide) - var(--hand-card)) / max(1, var(--n) - 1)),
+    100% - 9rem
+  );
+  grid-template-columns: auto auto;
+  align-items: center;
+  width: max-content;
+  translate: -50% 0;
+}
+
+.held[data-for="card"] .large,
+.held[data-for="dish"] .large {
+  display: none;
+}
+
+.held[data-for="dish"] {
+  z-index: 9;
+  grid-area: stove;
+  grid-template-columns: auto auto;
+  place-self: end center;
+  align-items: center;
+  width: max-content;
+  margin-bottom: calc(clamp(4.4rem, 11.5vh, 7rem) * var(--rows) + 3.7rem * var(--rows) + 1.6rem);
+  position: relative;
+}
+
+.held[data-for="sauce"] {
+  top: calc(var(--top) + 4rem);
+  left: calc(var(--left) + 6rem);
+  width: 19rem;
+  padding: 1rem;
+  border: 1px solid var(--rim);
+  border-radius: 1.3rem;
+  background: rgb(48 36 56 / 97%);
+  box-shadow: 0 1rem 2.6rem rgb(15 10 16 / 50%);
+}
+
+.held[data-for="sauce"] .drop {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.bottle {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  gap: 0.15rem 0.8rem;
+  padding-right: 1.6rem;
+}
+
+.bottle img {
+  grid-row: 1 / span 3;
+  width: 3.6rem;
+}
+
+.bottle strong {
+  font: 400 1.15rem / 1.2 var(--title);
+}
+
+.bottle .line {
+  font-size: 0.86rem;
+}
+
+/* A question that a card asks */
+
+.question.glass {
+  position: absolute;
+  z-index: 48;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  width: max-content;
+  max-width: min(94vw, 66rem);
+  max-height: 86vh;
+  padding: 1.3rem 1.5rem;
+  overflow-y: auto;
+  box-shadow: 0 0 0 100vmax rgb(31 23 32 / 60%);
+  translate: -50% -50%;
+}
+
+/* What flies over the table */
+
+#sky .card {
+  --card: var(--hand-card);
+}
+
+.ghost {
+  position: fixed;
+  margin: 0;
+}
+
+.ghost.card {
+  inset: auto;
+}
+
+.served {
+  position: fixed;
+  width: 4.4rem;
+  height: 4.4rem;
+  margin: -2.2rem 0 0 -2.2rem;
+}
+
+.served img {
+  width: 100%;
+}
+
+.served.mess {
+  width: 5rem;
+  height: 3.2rem;
+  margin: -1.6rem 0 0 -2.5rem;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 0.5rem;
+}
+
+.served.mess img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.rise {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--cream);
+  font: 400 1.9rem / 1 var(--title);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.36rem var(--ink);
+  white-space: nowrap;
+  translate: -50% -50%;
+  animation: rise 1.15s ease-out both;
+}
+
+.rise img {
+  width: 1.7rem;
+}
+
+.rise.hurt {
+  color: #ff7a5c;
+  font-size: 2.5rem;
+}
+
+.rise.blocked {
+  color: #b9dbe6;
+  font-size: 1.5rem;
+}
+
+.rise:is(.fed, .coins, .good) {
+  color: var(--butter);
+}
+
+.rise.healed {
+  color: var(--mint);
+}
+
+.rise.bad {
+  color: #ffc3ae;
+  font-size: 1.6rem;
+}
+
+.rise.leaves {
+  font-size: 2.1rem;
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0.4rem) scale(0.5);
+  }
+
+  16% {
+    opacity: 1;
+    transform: translateY(-0.8rem) scale(1.18);
+  }
+
+  28% {
+    transform: translateY(-1rem) scale(1);
+  }
+
+  72% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-4.2rem);
+  }
+}
+
+[data-calm="yes"] .rise {
+  animation-name: stay;
+}
+
+.banner {
+  position: fixed;
+  top: 24%;
+  left: 50%;
+  padding: 0.3rem 3.4rem;
+  background: linear-gradient(90deg, transparent, rgb(31 23 32 / 82%) 22% 78%, transparent);
+  font: 400 1.8rem / 1.5 var(--title);
+  white-space: nowrap;
+  translate: -50% -50%;
+  animation: stay 1s ease-out both;
+}
+
+@keyframes stay {
+  0% {
+    opacity: 0;
+  }
+
+  18%,
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* What the Mother says */
+
+.mother {
+  position: absolute;
+  z-index: 15;
+  display: grid;
+  grid-template-columns: 4.4rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  width: min(25rem, 92vw);
+  padding: 0.9rem 1.1rem 0.9rem 0.8rem;
+  animation: rise-in 0.35s 0.2s var(--ease) both;
+}
+
+.mother img {
+  grid-row: 1 / span 2;
+  width: 4.4rem;
+}
+
+.mother p {
+  line-height: 1.38;
+}
+
+.mother .button {
+  justify-self: start;
+  min-height: 2.3rem;
+  padding: 0.25rem 1rem;
+  font-size: 0.9rem;
+}
+
+.mother.glass {
+  position: absolute;
+  top: calc(var(--top) + 4.4rem);
+  left: 50%;
+  translate: -50% 0;
+}
+
+.mother.glass:is([data-at="signs"], [data-at="bars"]) {
+  left: calc(var(--left) + 0.4rem);
+  translate: 0 0;
+}
+
+.mother.glass:is([data-at="cook"], [data-at="stove"], [data-at="fire"], [data-at="hand"]) {
+  left: 24%;
+  translate: 0 0;
+}
