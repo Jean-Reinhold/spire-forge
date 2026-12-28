@@ -5,9 +5,11 @@
 //! accordion, plucked strings, pots and a tuba.
 
 mod music;
+mod sfx;
 mod synth;
 
 pub use music::{BARS, Stem, StemRenderer, bar_samples};
+pub use sfx::Sfx;
 
 use synth::{Filter, Noise, samples};
 
