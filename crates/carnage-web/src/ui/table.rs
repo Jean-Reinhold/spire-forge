@@ -376,6 +376,7 @@ fn pan(fight: &Fight, place: usize, dish: &Dish, cold: u8, look: Look) -> Html {
     html! {
         button type="button" class={ "burner " (class) } data-key={ "b" (place) } data-burner=(place)
             data-do=(order(&Command::Take(Grip::Dish(place)))) data-tip aria-pressed=(taken.to_string())
+            aria-disabled=[is_asked(fight)]
             aria-label={ (name) ", " (word) (if next.is_empty() { "" } else { ", " }) (next) }
         {
             span.pan {
@@ -408,6 +409,11 @@ fn pan(fight: &Fight, place: usize, dish: &Dish, cold: u8, look: Look) -> Html {
 
 // The hand
 
+/// While there is a question on the table, nothing behind it reacts.
+pub fn is_asked(fight: &Fight) -> Option<&'static str> {
+    fight.ask.is_some().then_some("true")
+}
+
 /// How far a card is from the middle of the hand, counted in cards.
 fn from_middle(place: usize, count: usize) -> f32 {
     place as f32 - (count as f32 - 1.0) / 2.0
@@ -415,6 +421,7 @@ fn from_middle(place: usize, count: usize) -> f32 {
 
 fn hand(fight: &Fight, look: Look) -> Html {
     let count = fight.hand.len();
+    let off = is_asked(fight);
     html! {
         section.hand data-zone data-key="hand" style={ "--n:" (count.max(1)) } aria-label="Your hand" {
             @for (place, card) in fight.hand.iter().enumerate() {
@@ -424,7 +431,7 @@ fn hand(fight: &Fight, look: Look) -> Html {
                 button type="button" class={ (card_class(card)) } data-key={ "c" (card.uid) } data-card=(card.uid)
                     data-aims[fight.aims(card)] data-off[!ready] aria-pressed=(taken.to_string())
                     style=(format!("--i:{place};--d:{from:.1};--dd:{:.2}", from * from))
-                    data-do=(order(&Command::Take(Grip::Card(card.uid)))) data-tip
+                    data-do=(order(&Command::Take(Grip::Card(card.uid)))) data-tip aria-disabled=[off]
                     aria-label=(card_aloud(card, Some(fight)))
                 {
                     (card_face(card, Some(fight)))

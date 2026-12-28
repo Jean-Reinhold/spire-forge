@@ -13,6 +13,9 @@ use crate::input::listen;
 /// Pixels until a press becomes a drag.
 const SLACK: f64 = 9.0;
 
+/// Cards and pans, unless a question lies over them.
+const THINGS: &str = ":is(.hand .card, .burner[data-do]):not([aria-disabled='true'])";
+
 /// Something that follows the pointer.
 struct Dragged {
     pointer: i32,
@@ -47,7 +50,7 @@ pub fn watch(
     let clicks = Rc::clone(&dropped);
     listen::<PointerEvent>(stage, "pointerdown", true, move |event| {
         clicks.set(false);
-        let thing = closest(&event, ".hand .card, .burner[data-do]");
+        let thing = closest(&event, THINGS);
         let Some(element) = thing.and_then(|thing| thing.dyn_into::<HtmlElement>().ok()) else {
             return;
         };

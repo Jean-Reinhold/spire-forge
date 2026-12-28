@@ -115,6 +115,7 @@ fn run_bar(run: &Run, fight: Option<&Fight>, grip: Option<Grip>) -> Html {
         _ => run.coins,
     };
     let sauces = fight.map_or(&run.sauces, |fight| &fight.sauces);
+    let off = fight.and_then(table::is_asked);
     let hours = run.floor.hours();
     html! {
         header.top data-zone data-key="top" {
@@ -126,7 +127,7 @@ fn run_bar(run: &Run, fight: Option<&Fight>, grip: Option<Grip>) -> Html {
                 @for (place, sauce) in sauces.iter().enumerate() {
                     li data-key={ "sauce" (place) } {
                         @if let Some(sauce) = sauce {
-                            button type="button" data-do=(order(&Command::Take(Grip::Sauce(place)))) data-tip
+                            button type="button" data-do=(order(&Command::Take(Grip::Sauce(place)))) data-tip aria-disabled=[off]
                                 aria-pressed=((grip == Some(Grip::Sauce(place))).to_string()) aria-label=(sauce.def().name)
                             {
                                 (picture("sauces", &slug(sauce)))
@@ -300,6 +301,10 @@ impl Ui {
     /// Everything in it that can take the focus.
     fn stops(&self) -> Vec<HtmlElement> {
         let front = self.front();
+        // A question on the table comes before everything else there.
+        if let Ok(Some(question)) = front.query_selector(".question") {
+            return focus::stops(&question);
+        }
         let mut stops = focus::stops(front);
         if front == &self.stage {
             stops.extend(focus::stops(&self.hint));
