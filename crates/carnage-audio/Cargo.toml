@@ -1,0 +1,12 @@
+[package]
+name = "carnage-audio"
+description = "Synthesises all sound of À la Carnage"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
