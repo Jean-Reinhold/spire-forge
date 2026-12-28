@@ -77,8 +77,9 @@ Everybody in the house is a guest, and every guest tests one habit of the player
 | **Champagne** | In a very good mood | Pours for everybody and makes them stronger |
 | **Fork, Knife** and **Spoon** | The good silver | Each of them does one thing well |
 | **Oyster** | Opens only sometimes | You can hurt it only when it is open |
-| **Fondue** | For four people | Pulls the top card of your deck into the cheese |
+| **Fondue** | For four people | Pulls cards from the top of your deck into the cheese |
 | **The Waiter** | Gone, but still at work | Takes your dishes off the stove too early |
+| **Profiterole** | Rolls in with the Dessert Trolley | Spills cream, and everybody feels better |
 
 ### Big appetites
 
@@ -106,35 +107,13 @@ Everybody in the house is a guest, and every guest tests one habit of the player
 ## The words of the rules
 
 A word has one meaning, and every text uses it for that meaning only. Cards show these words in
-gold.
+gold, and the game explains them. The [reference](reference.md#words) lists them all, from the table
+that the game uses.
 
-| Word | What it does |
-| --- | --- |
-| **Heat** | Cards cost Heat. A cook has 3 in every turn |
-| **Block** | Stops damage. Yours is gone when your next turn starts |
-| **Feed** | Takes hunger away. Block does not stop it. Who does not eat takes half of it as damage |
-| **Edge** | Your next hit deals that much more damage. Every hit takes 1 Edge away |
-| **Anger** | Every hit deals that much more damage |
-| **Burning** | Loses that much health at the end of the turn. Then half of the fire goes out |
-| **Salted** | The next hit deals 3 more damage. Every hit takes 1 away |
-| **Limp** | Its next hit deals half the damage. Every hit takes 1 away |
-| **Stuck** | Does nothing this turn. Its plan waits |
-| **Lid** | The next hit does nothing |
-| **Crust** | Gives that much Block at the end of the turn |
-| **Warm** | Heals that much at the end of the turn. Then there is 1 less |
-| **Chilled** | That much less Heat next turn |
-| **Tangled** | Your next card costs 1 more. Every card takes 1 away |
-| **Foam** | That much of your Block stays when your turn starts. Then half of the foam is gone |
+A few things have a name, but they are not on cards:
 
 | Word | What it is |
 | --- | --- |
-| **Dish** | A card that goes on the stove |
-| **Portion** | How often you can serve a dish |
-| **Habit** | A card that stays and works for the whole fight |
-| **Find** | A small free card from the forest. It is gone when you play it |
-| **Mess** | A useless card that somebody put into your cards. Gone after the fight |
-| **Used up** | The card is gone until the end of the fight |
-| **Toss** | Throw a card from your hand away |
 | **Spice** | Something that you put on a card for the rest of the run |
 | **Tool** | Something that works by itself for the rest of the run |
 | **Sauce** | Works once. Three fit into the apron |
@@ -143,7 +122,7 @@ gold.
 
 ## The voice
 
-- Short sentences. Plain words. No word that a player has to look up, except the ones above.
+- Short sentences. Plain words. No word that a player has to look up, except the words of the rules.
 - Rules never joke. "Deal 7 damage. Get 3 Edge." The joke is in the name and the picture.
 - Descriptions of things can joke, in one line, and they are dry: *"Still warm. Nobody knows why."*
 - Guests do not know that they are food, or they do not want to talk about it.
