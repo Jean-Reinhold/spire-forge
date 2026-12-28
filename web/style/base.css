@@ -41,6 +41,11 @@
   --more: var(--mint);
   --less: #ffab92;
 
+  /* A line in ink around small numbers that lie on a picture. */
+  --outline:
+    1px 0 1px var(--ink), -1px 0 1px var(--ink), 0 1px 1px var(--ink), 0 -1px 1px var(--ink),
+    0 0 3px var(--ink);
+
   --rim: rgb(255 246 223 / 24%);
   --title: Caprasimo, Georgia, serif;
   --ease: cubic-bezier(0.2, 0.8, 0.3, 1);

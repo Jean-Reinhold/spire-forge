@@ -429,7 +429,7 @@
 
 /* What the end of this turn will cost. */
 .bar em {
-  background: repeating-linear-gradient(115deg, var(--cream) 0 0.25rem, var(--salmon) 0.25rem 0.5rem);
+  background: repeating-linear-gradient(115deg, var(--wine) 0 0.25rem, var(--salmon) 0.25rem 0.5rem);
   clip-path: inset(0 0 0 calc(var(--after) / max(var(--part), 0.001) * 100%));
 }
 
@@ -449,9 +449,7 @@
   font-weight: 700;
   line-height: calc(1.05rem - 4px);
   text-align: center;
-  text-shadow:
-    0 0 2px var(--ink),
-    0 1px 1px var(--ink);
+  text-shadow: var(--outline);
 }
 
 .bar.hunger span {
@@ -591,7 +589,7 @@
   position: absolute;
   z-index: 1;
   bottom: 5.4rem;
-  left: min(50% + var(--figure) * 0.4, 100% - 3.8rem);
+  left: min(50% + var(--figure) * 0.4, 100% - 4.9rem);
   width: 5.4rem;
   height: calc(var(--figure) * 0.9);
 }
@@ -620,7 +618,7 @@
   left: 100%;
   font-size: 0.8rem;
   line-height: 1;
-  text-shadow: 0 1px 2px var(--ink);
+  text-shadow: var(--outline);
 }
 
 .pile .dish {
