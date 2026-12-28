@@ -3,13 +3,16 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use carnage_audio::Sfx;
+use carnage_core::content::guests::Rank;
 use carnage_core::fight::{Event, Refusal as Unfit};
 use carnage_core::progress::Unlocked;
-use carnage_core::run::{News as Found, Refusal, Stage};
+use carnage_core::run::{Choice, News as Found, Refusal, Stage};
 use wasm_bindgen::JsCast;
 use wasm_bindgen::prelude::*;
 use web_sys::{Document, Window};
 
+use crate::audio::{Place, Speaker};
 use crate::awake::Awake;
 use crate::flow::{Command, Flow, Grip, News, Now, Page, Slider, Switch};
 use crate::input::{Controls, Device, Wish, listen};
@@ -30,6 +33,8 @@ struct App {
     document: Document,
     controls: Controls,
     ui: Ui,
+    /// None until the player touches the page.
+    speaker: Option<Speaker>,
     awake: Awake,
     settings: Settings,
     flow: Flow,
@@ -52,6 +57,7 @@ pub fn start() -> Result<(), String> {
     let mut app = App {
         controls: Controls::new(&window),
         ui: Ui::new(&document)?,
+        speaker: None,
         awake: Awake::default(),
         window,
         document,
@@ -83,7 +89,8 @@ fn uncover(document: &Document) {
     }
 }
 
-/// Reacts to other tabs, to a controller that is gone, and to the full screen.
+/// Reacts to other tabs, to a controller that is gone, to the full screen, and to the first
+/// touch.
 fn watch_page(app: &Rc<RefCell<App>>) {
     let (window, document) = {
         let app = app.borrow();
@@ -99,6 +106,16 @@ fn watch_page(app: &Rc<RefCell<App>>) {
         if app.flow.run.is_none() {
             app.refresh(&[]);
         }
+    });
+    for name in ["pointerdown", "keydown", "touchend"] {
+        let held = Rc::clone(app);
+        listen::<web_sys::Event>(&window, name, true, move |_| held.borrow_mut().wake_speaker());
+    }
+    let held = Rc::clone(app);
+    listen::<web_sys::Event>(&document, "visibilitychange", true, move |_| {
+        let app = held.borrow();
+        let change = if app.document.hidden() { Speaker::sleep } else { Speaker::wake };
+        app.speaker.iter().for_each(change);
     });
     // An empty battery must not surprise anybody.
     let held = Rc::clone(app);
@@ -165,6 +182,32 @@ fn is_move(command: &Command) -> bool {
     )
 }
 
+/// The sound of a button. What happens at the table has sounds of its own.
+fn sound_of(command: &Command) -> (Sfx, f32) {
+    match command {
+        Command::Open(_) | Command::Back => (Sfx::Page, 0.5),
+        Command::Take(_) | Command::Mark(_) => (Sfx::Card, 0.4),
+        Command::Drop => (Sfx::Card, 0.3),
+        Command::Do(choice) => match choice {
+            Choice::Door(_) => (Sfx::Door, 0.7),
+            Choice::BuyCard(_)
+            | Choice::BuyTool(_)
+            | Choice::BuySauce(_)
+            | Choice::BuySpice(_)
+            | Choice::BuyRemoval => (Sfx::Buy, 0.6),
+            Choice::Eat | Choice::Rest => (Sfx::Heal, 0.6),
+            Choice::Gift(_)
+            | Choice::TakeCard(_)
+            | Choice::TakeTool(_)
+            | Choice::TakeSauce
+            | Choice::TakeThing(_)
+            | Choice::Pick(_) => (Sfx::Find, 0.5),
+            _ => (Sfx::Press, 0.45),
+        },
+        _ => (Sfx::Press, 0.45),
+    }
+}
+
 impl App {
     fn frame(&mut self, now: f64) {
         let dt = if self.last > 0.0 { ((now - self.last) / 1000.0) as f32 } else { 0.0 };
@@ -172,7 +215,9 @@ impl App {
         let dt = dt.clamp(0.0, MOST_SECONDS);
 
         let navigator = self.window.navigator();
-        self.controls.poll(&navigator, dt);
+        if self.controls.poll(&navigator, dt) {
+            self.wake_speaker();
+        }
         self.ui.set_device(self.controls.device());
         for wish in self.controls.wishes() {
             self.grant(wish);
@@ -187,9 +232,58 @@ impl App {
         if self.flow.page().is_none()
             && let Some(events) = self.show.step(dt, self.settings.fast)
         {
+            if let Some(speaker) = &mut self.speaker {
+                speaker.absorb(&events);
+            }
             self.refresh(&events);
         }
         self.awake.set(&navigator, self.flow.run.is_some());
+        if let Some(speaker) = &mut self.speaker {
+            // A sound that fails must not stop the game.
+            let _ = speaker.work();
+        }
+    }
+
+    // Sound
+
+    /// Browsers want a touch before the first sound.
+    fn wake_speaker(&mut self) {
+        if self.speaker.is_none() && !self.settings.muted {
+            self.speaker = Speaker::new().ok();
+            if let Some(speaker) = &mut self.speaker {
+                speaker.tune(&self.settings);
+                speaker.go(place_of(&self.flow));
+            }
+        }
+        if let Some(speaker) = &self.speaker {
+            speaker.wake();
+        }
+    }
+
+    fn play(&mut self, (sound, volume): (Sfx, f32)) {
+        if let Some(speaker) = &mut self.speaker {
+            speaker.play(sound, volume);
+        }
+    }
+
+    /// Changes the music when the player comes to another place.
+    fn change_music(&mut self) {
+        let place = place_of(&self.flow);
+        // Until a fight has ended for the eye, it goes on for the ear.
+        let fights = matches!(place, Place::Fight | Place::Dinner);
+        if self.show.is_running() && !fights {
+            return;
+        }
+        let is_new = self.speaker.as_mut().is_some_and(|speaker| speaker.go(place));
+        let won = self.flow.run.as_ref().is_some_and(|run| match &run.stage {
+            Stage::Over(end) => end.won.is_some(),
+            _ => false,
+        });
+        match place {
+            Place::Dinner if is_new => self.play((Sfx::Dinner, 0.8)),
+            Place::Over if is_new => self.play((if won { Sfx::Feast } else { Sfx::Home }, 0.7)),
+            _ => {}
+        }
     }
 
     // Wishes and commands
@@ -243,7 +337,7 @@ impl App {
 
     fn obey(&mut self, command: Command) {
         match command {
-            Command::Touched => return,
+            Command::Touched => return self.play((Sfx::Touch, 0.5)),
             Command::Slide(slider, value) => return self.slide(slider, value),
             Command::Flip(switch) => return self.flip(switch),
             Command::Fullscreen => return self.toggle_fullscreen(),
@@ -253,7 +347,14 @@ impl App {
             return self.show.hurry();
         }
         let now = Now { seed: (js_sys::Math::random() * 9e15) as u64, day: today() };
+        let sound = sound_of(&command);
         let news = self.flow.obey(command, now);
+        match news {
+            News::Nothing | News::Table => {}
+            News::Refused(Refusal::Fight(Unfit::NeedsTarget)) => self.play(sound),
+            News::Refused(_) => self.play((Sfx::Refuse, 0.5)),
+            _ => self.play(sound),
+        }
         self.tell(news);
     }
 
@@ -328,6 +429,9 @@ impl App {
             Slider::Effects => self.settings.effects = value,
         }
         self.keep_settings();
+        if slider == Slider::Effects {
+            self.play((Sfx::Plate, 0.6));
+        }
     }
 
     fn flip(&mut self, switch: Switch) {
@@ -345,6 +449,8 @@ impl App {
         }
         self.ui.set_calm(self.settings.calm);
         self.keep_settings();
+        self.wake_speaker();
+        self.play((Sfx::Press, 0.45));
         if self.flow.page() == Some(Page::Settings) {
             self.refresh(&[]);
         } else if switch == Switch::Muted {
@@ -354,6 +460,9 @@ impl App {
 
     fn keep_settings(&self) {
         self.flow.vault.keep_settings(&self.settings);
+        if let Some(speaker) = &self.speaker {
+            speaker.tune(&self.settings);
+        }
     }
 
     fn toggle_fullscreen(&self) {
@@ -376,6 +485,19 @@ impl App {
         };
         let shown = ui::content(&self.flow, &self.settings, moment);
         self.ui.show(shown, self.flow.page(), events);
+        self.change_music();
+    }
+}
+
+/// Where the run is, for the music.
+fn place_of(flow: &Flow) -> Place {
+    let Some(run) = &flow.run else { return Place::Title };
+    match &run.stage {
+        Stage::Fight(brawl) if brawl.rank == Rank::Boss => Place::Dinner,
+        Stage::Fight(_) => Place::Fight,
+        Stage::Lunch(_) | Stage::Shop(_) | Stage::Story(_) => Place::Company,
+        Stage::Over(_) => Place::Over,
+        Stage::Doors(_) | Stage::Loot(_) | Stage::Stove(_) | Stage::Pantry(_) => Place::House,
     }
 }
 

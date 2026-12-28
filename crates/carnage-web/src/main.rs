@@ -4,6 +4,7 @@
 //! controls and keeps what the player reached.
 
 mod app;
+mod audio;
 mod awake;
 mod flow;
 mod hints;

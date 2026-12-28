@@ -9,6 +9,7 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
+carnage-audio.workspace = true
 carnage-core.workspace = true
 console_error_panic_hook = "0.1"
 js-sys = "0.3"
@@ -22,18 +23,30 @@ version = "0.3"
 features = [
     "AddEventListenerOptions",
     "Attr",
+    "AudioBuffer",
+    "AudioBufferSourceNode",
+    "AudioContext",
+    "AudioContextState",
+    "AudioDestinationNode",
+    "AudioNode",
+    "AudioParam",
+    "AudioScheduledSourceNode",
+    "BaseAudioContext",
     "CharacterData",
+    "ConvolverNode",
     "CssStyleDeclaration",
     "Document",
     "DocumentFragment",
     "DomRect",
     "DomRectList",
     "DomTokenList",
+    "DynamicsCompressorNode",
     "Element",
     "Event",
     "EventTarget",
     "FocusOptions",
     "FontFaceSet",
+    "GainNode",
     "Gamepad",
     "GamepadButton",
     "GamepadMappingType",
@@ -53,6 +66,7 @@ features = [
     "ScrollIntoViewOptions",
     "ScrollLogicalPosition",
     "ScrollToOptions",
+    "StereoPannerNode",
     "Storage",
     "StorageEvent",
     "StorageManager",
