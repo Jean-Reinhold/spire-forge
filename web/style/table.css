@@ -1,0 +1,965 @@
+/* The table: the bar at the top, cook, stove and guests on one floor, and the hand below. */
+
+:root {
+  --hand-card: clamp(7rem, 18.5vh, 12rem);
+  /* How much of the hand can be seen when nobody looks at it. */
+  --hand-high: calc(var(--hand-card) * 1.2);
+  --hand-wide: min(62vw, 58rem);
+}
+
+#stage > main {
+  position: absolute;
+  inset: 0;
+}
+
+.table {
+  --figure: clamp(7rem, 30vh, 21rem);
+
+  display: grid;
+  grid-template:
+    "top top top" auto
+    "cook stove guests" minmax(0, 1fr)
+    "hand hand hand" var(--hand-high) / minmax(12rem, 1.1fr) auto minmax(0, 3.6fr);
+  gap: 0 1rem;
+  padding: 0 var(--right) 0 var(--left);
+  overflow: hidden;
+}
+
+/* The bar at the top of every page of a run */
+
+.top {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  grid-area: top;
+  align-items: center;
+  gap: 0.4rem 1.2rem;
+  min-height: 3.3rem;
+  margin-top: var(--top);
+  padding: 0.3rem 0.5rem 0.3rem 1.1rem;
+  border: 1px solid var(--rim);
+  border-radius: 1.65rem;
+  background: linear-gradient(rgb(88 62 92 / 88%), rgb(43 36 64 / 90%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 26%),
+    0 0.6rem 1.6rem rgb(15 10 16 / 34%);
+}
+
+.top img {
+  width: 1.7rem;
+  height: 1.7rem;
+  object-fit: contain;
+}
+
+.top b {
+  font-weight: 700;
+}
+
+.purse,
+.purse span {
+  display: flex;
+  align-items: center;
+}
+
+.purse {
+  gap: 1rem;
+  font-size: 1.1rem;
+}
+
+.purse span {
+  gap: 0.3rem;
+}
+
+.purse small {
+  margin-left: -0.25rem;
+  color: var(--dim);
+}
+
+.purse b {
+  display: inline-block;
+  animation: pop 0.35s;
+}
+
+.apron {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 99rem;
+  background: rgb(31 23 32 / 34%);
+}
+
+.apron li {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+}
+
+.apron button {
+  padding: 0.2rem;
+  border-radius: 50%;
+}
+
+.apron button img {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.apron button[aria-pressed="true"] {
+  background: rgb(242 193 78 / 45%);
+}
+
+.apron .free {
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 1.5px dashed rgb(255 246 223 / 38%);
+  border-radius: 50%;
+}
+
+.top .tools {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.35rem;
+  min-width: 0;
+}
+
+.top .tools li {
+  border-radius: 0.5rem;
+}
+
+.top .place {
+  display: grid;
+  line-height: 1.15;
+  text-align: right;
+}
+
+.top .place small {
+  color: var(--dim);
+}
+
+.top nav {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.top nav button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 2.7rem;
+  height: 2.7rem;
+  padding: 0 0.55rem;
+  border-radius: 99rem;
+  background: rgb(255 246 223 / 11%);
+}
+
+.lines {
+  flex-direction: column;
+}
+
+.lines i {
+  width: 1.05rem;
+  height: 0.15rem;
+  border-radius: 1px;
+  background: var(--cream);
+}
+
+/* Guests */
+
+.guests {
+  display: flex;
+  grid-area: guests;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.guest {
+  --tall: var(--figure);
+
+  position: relative;
+  display: grid;
+  flex: 0 1 15rem;
+  grid-template-rows: auto minmax(0, var(--tall)) auto;
+  align-content: end;
+  justify-items: center;
+  min-width: 0;
+  text-align: center;
+}
+
+.guest.big {
+  --tall: calc(var(--figure) * 1.12);
+
+  flex-basis: 18rem;
+}
+
+.guest.boss {
+  --tall: calc(var(--figure) * 1.42);
+
+  flex-basis: 25rem;
+}
+
+/* A figure is as large as its row allows, and it stands on the floor. */
+.figure {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 0;
+}
+
+.figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.guest .figure {
+  animation: breathing 3.4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+.guest:nth-child(even) .figure {
+  animation-duration: 4.1s;
+}
+
+@keyframes breathing {
+  50% {
+    transform: scale(1.012, 0.985);
+  }
+}
+
+/* Somebody who leaves the table makes room for the others. */
+.guest.gone {
+  overflow: hidden;
+  pointer-events: none;
+  animation: leave 0.9s 0.25s both;
+}
+
+.guest.gone.full .figure img {
+  animation: hop 0.5s 0.1s both;
+}
+
+.guest.gone :is(.signs, .plate) {
+  visibility: hidden;
+}
+
+@keyframes leave {
+  0% {
+    max-width: 25rem;
+    opacity: 1;
+  }
+
+  55% {
+    max-width: 25rem;
+    opacity: 0;
+    translate: 0 1.4rem;
+  }
+
+  100% {
+    visibility: hidden;
+    max-width: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes hop {
+  40% {
+    translate: 0 -1.2rem;
+  }
+}
+
+/* The signs over a guest: large for now, small for what comes after that. */
+
+.signs {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  margin-bottom: 0.2rem;
+}
+
+.sign {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 0.7rem;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.sign.now {
+  padding: 0.22rem 0.55rem;
+  font-size: 1.32rem;
+  animation: rise-in 0.3s var(--ease);
+}
+
+.sign.then {
+  padding: 0.12rem 0.4rem;
+  background: #cdbfa8;
+  font-size: 0.88rem;
+}
+
+.sign b {
+  font-family: var(--title);
+  font-weight: 400;
+}
+
+.sign img {
+  width: 1.35em;
+  height: 1.35em;
+}
+
+.sign > small {
+  margin-left: -0.25em;
+  align-self: flex-end;
+  font-size: 0.62em;
+  font-weight: 700;
+}
+
+.sign .mess img {
+  width: 1.7em;
+  height: 1.1em;
+  border: 1.5px solid var(--ink);
+  border-radius: 0.2em;
+  object-fit: cover;
+}
+
+.sign .up {
+  position: relative;
+  padding-right: 0.28em;
+}
+
+/* Up: a guest gives something to itself. */
+.sign .up::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  border: 0.2em solid transparent;
+  border-top: 0;
+  border-bottom: 0.3em solid var(--basil);
+}
+
+.sign .off {
+  position: relative;
+}
+
+.sign .off::after {
+  content: "";
+  position: absolute;
+  inset: 45% -5%;
+  height: 0.16em;
+  border-radius: 1em;
+  background: var(--tomato);
+  rotate: -40deg;
+}
+
+/* Name, bars and marks under a figure */
+
+.plate {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  width: min(100%, 12rem);
+  min-height: 5.6rem;
+  align-content: start;
+  padding-inline: 0.3rem;
+  font-size: 0.86rem;
+}
+
+.plate .name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 0.4rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-shadow: 0 1px 3px var(--ink);
+}
+
+.plate .name small {
+  padding: 0.05rem 0.4rem 0.1rem;
+  border-radius: 99rem;
+  background: var(--mint);
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.bars {
+  position: relative;
+  display: grid;
+  gap: 0.18rem;
+  width: 100%;
+}
+
+.bar {
+  position: relative;
+  display: block;
+  height: 1.05rem;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 99rem;
+  background: #3d3140;
+}
+
+.bar i,
+.bar em {
+  position: absolute;
+  inset: 0;
+  scale: var(--part) 1;
+  transform-origin: 0 50%;
+  transition: scale 0.35s var(--ease);
+}
+
+.bar i {
+  background: var(--tomato);
+}
+
+/* What the end of this turn will cost. */
+.bar em {
+  background: repeating-linear-gradient(115deg, var(--cream) 0 0.25rem, var(--salmon) 0.25rem 0.5rem);
+  clip-path: inset(0 0 0 calc(var(--after) / max(var(--part), 0.001) * 100%));
+}
+
+.bar.hunger {
+  height: 0.92rem;
+}
+
+.bar.hunger i {
+  background: var(--mustard);
+}
+
+.bar span {
+  position: relative;
+  display: block;
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: calc(1.05rem - 4px);
+  text-align: center;
+  text-shadow:
+    0 0 2px var(--ink),
+    0 1px 1px var(--ink);
+}
+
+.bar.hunger span {
+  font-size: 0.68rem;
+  line-height: calc(0.92rem - 4px);
+}
+
+.bar small {
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+.block {
+  position: absolute;
+  z-index: 1;
+  top: -0.55rem;
+  left: -0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  animation: pop 0.3s;
+}
+
+.block > * {
+  grid-area: 1 / 1;
+}
+
+.block img {
+  width: 100%;
+}
+
+.block b {
+  color: #fff;
+  font-size: 0.86rem;
+  text-shadow:
+    0 0 3px var(--ink),
+    0 0 3px var(--ink);
+}
+
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.1rem 0.25rem;
+}
+
+.mark {
+  position: relative;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.mark img {
+  width: 1.55rem;
+}
+
+.mark b {
+  position: absolute;
+  right: -0.1rem;
+  bottom: -0.15rem;
+  min-width: 0.95rem;
+  padding: 0 0.15rem;
+  border-radius: 99rem;
+  background: var(--ink);
+  color: var(--mint);
+  font-size: 0.7rem;
+  line-height: 0.95rem;
+  text-align: center;
+}
+
+.mark.bad b {
+  color: var(--less);
+}
+
+/* Who can be chosen */
+
+.table[data-aims] .guest:not(.gone) .figure,
+[data-dragging="aims"] .guest:not(.gone) .figure {
+  filter: drop-shadow(0 0 0.1rem var(--butter)) drop-shadow(0 0 0.7rem rgb(242 193 78 / 75%));
+}
+
+.table[data-aims] .guest:not(.gone) {
+  cursor: pointer;
+}
+
+.guest[data-over] .figure img,
+.table[data-aims] .guest:focus .figure img {
+  scale: 1.07;
+  transform-origin: 50% 100%;
+}
+
+@media (hover: hover) {
+  .table[data-aims] .guest:not(.gone):hover .figure img {
+    scale: 1.07;
+    transform-origin: 50% 100%;
+  }
+}
+
+.figure img {
+  transition: scale 0.16s var(--ease);
+}
+
+/* The cook */
+
+.cook {
+  position: relative;
+  display: grid;
+  grid-area: cook;
+  grid-template-rows: minmax(0, calc(var(--figure) * 1.14)) auto auto;
+  align-content: end;
+  justify-items: center;
+  min-height: 0;
+}
+
+.cake,
+.pile {
+  position: absolute;
+  z-index: 1;
+  right: -1.2rem;
+  bottom: 5.4rem;
+  width: 5.4rem;
+  height: calc(var(--figure) * 0.9);
+}
+
+.cake > img,
+.cake .layer,
+.pile .dish {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+.cake > img {
+  bottom: -0.9rem;
+}
+
+.cake .layer {
+  bottom: calc(0.15rem + var(--i) * 1.05rem);
+  animation: drop-on 0.3s var(--ease);
+}
+
+.cake .layer b {
+  position: absolute;
+  top: 54%;
+  left: 100%;
+  font-size: 0.8rem;
+  line-height: 1;
+  text-shadow: 0 1px 2px var(--ink);
+}
+
+.pile .dish {
+  bottom: calc(var(--i) * 0.55rem - 1.2rem);
+  translate: calc((var(--i) - 4) * (var(--i) - 7) * 0.022rem) 0;
+  animation: drop-on 0.25s var(--ease);
+}
+
+.pile > b {
+  position: absolute;
+  bottom: -1.6rem;
+  left: 50%;
+  padding: 0 0.5rem;
+  border-radius: 99rem;
+  background: var(--ink);
+  font-size: 0.95rem;
+  translate: -50% 0;
+}
+
+.pile.high > b {
+  background: var(--tomato);
+}
+
+.pile.high .dish {
+  animation: wobble 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes drop-on {
+  from {
+    opacity: 0;
+    translate: 0 -2rem;
+  }
+}
+
+@keyframes wobble {
+  from {
+    rotate: -1.6deg;
+  }
+
+  to {
+    rotate: 1.6deg;
+  }
+}
+
+.mushrooms {
+  display: flex;
+  gap: 0.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.mushrooms li {
+  position: relative;
+  width: 2.5rem;
+  height: 1.7rem;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 0.45rem;
+}
+
+.mushrooms img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mushrooms li:not(.known) img {
+  filter: grayscale(0.7) brightness(0.55);
+}
+
+.mushrooms b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--title);
+  font-weight: 400;
+}
+
+/* The stove */
+
+.stove {
+  display: flex;
+  grid-area: stove;
+  align-items: flex-end;
+  align-self: end;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+  padding: 0.7rem 0.8rem 0.6rem;
+  border: 3px solid var(--ink);
+  border-radius: 1.2rem 1.2rem 0.6rem 0.6rem;
+  background: linear-gradient(#6f7c87, #4b5660);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 30%),
+    0 0.6rem 1.4rem rgb(15 10 16 / 45%);
+}
+
+.burners {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem 0.7rem;
+}
+
+.burner {
+  --pan: clamp(4.4rem, 11.5vh, 7rem);
+
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.18rem;
+  width: calc(var(--pan) + 0.6rem);
+  min-height: calc(var(--pan) + 2.6rem);
+  color: var(--cream);
+  text-align: center;
+}
+
+/* A free burner is a ring that glows when a dish wants to go there. */
+.burner.empty::before {
+  content: "";
+  width: var(--pan);
+  height: var(--pan);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(circle, #2a2127 28%, #473a41 30% 40%, #2a2127 42% 54%, #473a41 56% 66%, #2a2127 68%);
+}
+
+.burner.wanted::before,
+[data-dragging="free"] .burner.empty::before {
+  background: radial-gradient(circle, #40232a 28%, var(--tomato) 30% 40%, #40232a 42% 54%, var(--salmon) 56% 66%, #40232a 68%);
+  box-shadow: 0 0 1.2rem rgb(216 67 47 / 60%);
+}
+
+.pan {
+  position: relative;
+  width: var(--pan);
+  height: var(--pan);
+}
+
+.pan::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 45%;
+  left: 84%;
+  width: 34%;
+  height: 13%;
+  border: 3px solid var(--ink);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: var(--bark);
+  rotate: 28deg;
+}
+
+.pan > img {
+  width: 100%;
+  height: 100%;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.35rem var(--steel);
+  background: var(--steel);
+  object-fit: cover;
+  padding: 0.35rem;
+  clip-path: circle(50%);
+}
+
+.burner[data-do] {
+  z-index: 1;
+  transition: translate 0.16s var(--ease);
+}
+
+.burner[data-do][aria-pressed="true"] {
+  translate: 0 -0.35rem;
+}
+
+.burner[aria-pressed="true"] .pan > img {
+  border-color: var(--butter);
+}
+
+@media (hover: hover) {
+  .burner[data-do]:hover {
+    translate: 0 -0.35rem;
+  }
+}
+
+.burner.done .pan {
+  filter: drop-shadow(0 0 0.7rem rgb(242 193 78 / 85%));
+}
+
+.burner.burnt .pan > img {
+  filter: brightness(0.42) saturate(0.5);
+}
+
+/* One step for every turn: raw, done, burnt. */
+.track {
+  display: flex;
+  gap: 0.14rem;
+  width: 100%;
+  height: 0.5rem;
+}
+
+.track i {
+  flex: 1;
+  border: 1.5px solid var(--ink);
+  border-radius: 99rem;
+  background: var(--mint);
+  opacity: 0.6;
+}
+
+.track i.ready {
+  background: var(--butter);
+}
+
+.track i.burnt {
+  background: var(--tomato);
+}
+
+.track i.here {
+  opacity: 1;
+  outline: 2px solid var(--cream);
+}
+
+.state {
+  display: grid;
+  font-size: 0.84rem;
+  line-height: 1.1;
+}
+
+.state small {
+  color: #e9e2e6;
+  font-size: 0.74rem;
+}
+
+.portions {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0 0.4rem;
+  border: 2px solid var(--ink);
+  border-radius: 99rem;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.burner .spice {
+  position: absolute;
+  top: calc(var(--pan) - 1.6rem);
+  left: 0;
+  width: 1.7rem;
+}
+
+.frost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+}
+
+.frost > * {
+  grid-area: 1 / 1;
+}
+
+.frost b {
+  text-shadow: 0 0 3px var(--ink);
+}
+
+.steam,
+.smoke {
+  position: absolute;
+  inset: -1.2rem 20% auto;
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.steam i,
+.smoke i {
+  width: 0.35rem;
+  height: 1.3rem;
+  border-radius: 99rem;
+  background: rgb(255 246 223 / 65%);
+  animation: steam 1.7s ease-out infinite;
+}
+
+.smoke i {
+  width: 0.6rem;
+  background: rgb(50 40 52 / 85%);
+}
+
+:is(.steam, .smoke) i:nth-child(2) {
+  animation-delay: 0.6s;
+}
+
+:is(.steam, .smoke) i:nth-child(3) {
+  animation-delay: 1.1s;
+}
+
+@keyframes steam {
+  from {
+    opacity: 0;
+    transform: translateY(0.9rem) scaleY(0.5);
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-0.7rem) skewX(14deg);
+  }
+}
+
+/* The door of the oven, where a card becomes Heat. */
+.fire {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  width: 4.9rem;
+  padding: 0.45rem 0.3rem 0.4rem;
+  border: 3px solid var(--ink);
+  border-radius: 1rem 1rem 0.5rem 0.5rem;
+  background: #2a2127;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.fire img {
+  width: 3rem;
+}
+
+.fire small {
+  display: block;
+  color: var(--dim);
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+.fire[data-lit] {
+  background: radial-gradient(circle at 50% 32%, #e8622f, #8f2436 58%, #3a1c28);
+}
+
+.fire[data-lit] small {
+  color: #ffe3c0;
+}
+
+.fire:not([data-lit]) img {
+  filter: grayscale(0.8) brightness(0.6);
+}
+
+.fire[aria-disabled="false"],
+#ui[data-dragging] .fire[data-lit] {
+  box-shadow: 0 0 0 3px var(--butter);
+}
+
+.fire[data-over] {
+  scale: 1.1;
+}
