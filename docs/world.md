@@ -16,9 +16,9 @@ put the fire out. Only the house knows that there is another way.
 
 | Cook | Health | Who | What they have |
 | --- | ---: | --- | --- |
-| **Berta**, the Butcher | 70 | Forty years behind the counter. Never washes her apron | Edge |
-| **Moss**, the Forager | 66 | Goes out before dawn and comes back with something | Finds and mushrooms |
-| **Luc**, the Pastry Chef | 66 | Cries at weddings. Only because of the cake | A cake that grows |
+| **Berta**, the Butcher | 66 | Forty years behind the counter. Never washes her apron | Edge |
+| **Moss**, the Forager | 70 | Goes out before dawn and comes back with something | Finds and mushrooms |
+| **Luc**, the Pastry Chef | 72 | Cries at weddings. Only because of the cake | A cake that grows |
 | **Olli**, the Dishwasher | 72 | Not a cook. Has seen what comes back from the tables | Plates |
 
 ## The house

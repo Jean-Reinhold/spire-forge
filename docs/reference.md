@@ -11,9 +11,9 @@ Do not change it by hand.
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Cook | Health | Starts with | Opens |
 | --- | --- | --- | --- | --- |
-| <img src="../assets/cooks/berta.svg" width="88" alt=""> | **Berta**, The Butcher<br>Sharpens her knife and decides whether one big cut or many small ones are better. | 70 | Leather Belt<br>4 × Kitchen Knife, 4 × Pot Lid, 1 × Whetstone, 1 × Sunday Roast | From the start. |
-| <img src="../assets/cooks/moss.svg" width="88" alt=""> | **Moss**, The Forager<br>Finds small free cards. Some of them are mushrooms, and nobody knows them yet. | 66 | Rucksack<br>4 × Walking Stick, 4 × Thick Coat, 1 × Basket, 1 × Mushroom Soup | Finish one run, in any way. |
-| <img src="../assets/cooks/luc.svg" width="88" alt=""> | **Luc**, The Pastry Chef<br>Builds a cake. The higher a layer sits, the more it does. A bite knocks one off. | 66 | Cake Board<br>4 × Rolling Pin, 4 × Flour Cloud, 1 × Sponge Cake, 1 × Cut the Cake | Reach the Kitchen. |
+| <img src="../assets/cooks/berta.svg" width="88" alt=""> | **Berta**, The Butcher<br>Sharpens her knife and decides whether one big cut or many small ones are better. | 66 | Leather Belt<br>4 × Kitchen Knife, 4 × Pot Lid, 1 × Whetstone, 1 × Sunday Roast | From the start. |
+| <img src="../assets/cooks/moss.svg" width="88" alt=""> | **Moss**, The Forager<br>Finds small free cards. Some of them are mushrooms, and nobody knows them yet. | 70 | Rucksack<br>4 × Walking Stick, 4 × Thick Coat, 1 × Basket, 1 × Mushroom Soup | Finish one run, in any way. |
+| <img src="../assets/cooks/luc.svg" width="88" alt=""> | **Luc**, The Pastry Chef<br>Builds a cake. The higher a layer sits, the more it does. A bite knocks one off. | 72 | Cake Board<br>4 × Rolling Pin, 4 × Flour Cloud, 1 × Sponge Cake, 1 × Cut the Cake | Reach the Kitchen. |
 | <img src="../assets/cooks/olli.svg" width="88" alt=""> | **Olli**, The Dishwasher<br>Piles up plates to throw or wash them. At ten plates the pile falls on everybody. | 72 | Rubber Duck<br>4 × Wet Towel, 4 × Rubber Gloves, 1 × Stack Up, 1 × Frisbee | Reach the Dining Hall. |
 
 ## Words
