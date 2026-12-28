@@ -4,6 +4,7 @@ use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 
+use carnage_core::content::tools::ToolId;
 use carnage_core::rng::Rng;
 use maud::Html;
 
@@ -69,10 +70,17 @@ fn name_of(flow: &Flow) -> String {
     format!("{stage}{}", if run.pick.is_some() { " pick" } else { "" })
 }
 
-/// Somebody who can take a lot, so that a random player comes far.
-fn feed_well(flow: &mut Flow) {
+/// Somebody who can take a lot, so that a random player comes far. A few odd tools show
+/// whether every page knows their rules.
+fn feed_well(flow: &mut Flow, rng: &mut Rng) {
     if let Some(run) = &mut flow.run {
-        (run.health, run.max, run.coins) = (9_000, 9_000, run.coins.max(400));
+        (run.health, run.max, run.coins) = (8_000, 9_000, run.coins.max(400));
+        for _ in 0..3 {
+            let tool = rng.pick(ToolId::ALL);
+            if !run.tools.contains(&tool) {
+                run.tools.push(tool);
+            }
+        }
         flow.vault.keep_run(run, flow.day);
     }
 }
@@ -115,7 +123,7 @@ fn every_button_does_something_on_every_page() {
                 _ => {}
             }
             if matches!(command, Command::Start | Command::Daily | Command::Again) {
-                feed_well(&mut flow);
+                feed_well(&mut flow, &mut rng);
             }
         }
     }
@@ -158,7 +166,7 @@ fn a_reload_changes_nothing() {
         let drawer = Drawer::default();
         let mut flow = Flow::new(Vault::on(drawer.clone()));
         flow.obey(Command::Start, Now { seed, ..NOW });
-        feed_well(&mut flow);
+        feed_well(&mut flow, &mut rng);
         for step in 0..900 {
             let mut all = buttons(&flow);
             all.retain(|command| {
