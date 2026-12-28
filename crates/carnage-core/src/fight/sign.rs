@@ -44,7 +44,7 @@ pub struct Signs {
 impl Fight {
     /// The signs of all guests, with nothing for those who left.
     pub fn signs(&self) -> Vec<Signs> {
-        let felt = self.rehearse();
+        let felt = self.rehearse().felt;
         (0..self.guests.len())
             .map(
                 |guest| {
@@ -56,21 +56,26 @@ impl Fight {
 
     /// The damage before Block that arrives if the turn ends now.
     pub fn incoming(&self) -> i32 {
-        self.rehearse().iter().map(|(_, damage)| damage).sum()
+        self.rehearse().felt.iter().map(|(_, damage)| damage).sum()
     }
 
-    /// Plays the turn of the guests on a copy, and says who hits how hard.
-    fn rehearse(&self) -> Vec<(usize, i32)> {
+    /// The health that the cook gets or loses if the turn ends now.
+    pub fn outlook(&self) -> i32 {
+        self.rehearse().body.health - PLENTY - self.body.health
+    }
+
+    /// Plays the turn of the guests on a copy, where the cook cannot fall.
+    fn rehearse(&self) -> Self {
         let mut copy = self.clone();
         copy.watched = false;
         copy.rehearsal = true;
         copy.ask = None;
         copy.queue.clear();
-        copy.body.max = PLENTY;
-        copy.body.health = PLENTY;
+        copy.body.max += PLENTY;
+        copy.body.health += PLENTY;
         copy.later(Step::EndTurn);
         copy.run();
-        copy.felt
+        copy
     }
 
     fn signs_of(&self, guest: usize, felt: &[(usize, i32)]) -> Signs {
